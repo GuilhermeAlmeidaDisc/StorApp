@@ -1,0 +1,99 @@
+
+.pagina-sobre {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 55px 35px;
+    background: #ffffff;
+    border-radius: 18px;
+}
+
+.sobre-intro {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 45px;
+}
+
+.sobre-intro h1 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #ff5c00;
+    margin-bottom: 18px;
+}
+
+.sobre-intro p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #626262;
+}
+
+.sobre-conteudo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.sobre-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-top: 5px solid #ff5c00;
+    border-radius: 12px;
+    padding: 28px 24px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.sobre-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+}
+
+.sobre-card h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #292929;
+    margin-bottom: 15px;
+}
+
+.sobre-card p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #666666;
+    margin: 0;
+}
+
+.sobre-final {
+    margin-top: 35px;
+    padding: 35px;
+    background: #fff2e9;
+    border-radius: 14px;
+    border-left: 6px solid #ff5c00;
+}
+
+.sobre-final h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #d94b00;
+    margin-bottom: 14px;
+}
+
+.sobre-final p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555555;
+    margin: 0;
+}
+
+@media (max-width: 850px) {
+    .sobre-conteudo {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-sobre {
+        margin: 20px 12px;
+        padding: 35px 20px;
+    }
+
+    .sobre-intro h1 {
+        font-size: 32px;
+    }
+}

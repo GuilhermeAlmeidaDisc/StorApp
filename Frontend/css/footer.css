@@ -1,0 +1,44 @@
+.redes {
+  display: flex;
+  justify-content: center;
+  gap: clamp(15px, 5vw, 60px);
+  padding: 20px;
+  text-decoration: none;
+}
+
+.redes a {
+  width: 45px;
+  height: 45px;
+  background: #222;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  transition: 0.3s;
+  text-decoration: none;
+  z-index: 10;
+}
+.redes a:hover {
+  transform: scale(1.5);
+}
+.whatsapp:hover {
+  background: #25d366;
+}
+.instagram:hover {
+  background: linear-gradient(
+    45deg,
+    #f58529,
+    #feda77,
+    #dd2a7b,
+    #8134af,
+    #515bd4
+  );
+}
+.youtube:hover {
+  background: #ff0000;
+}
+.twitter:hover {
+  background: #000000;
+}

@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/reset.css" />
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="../css/modals.css" />
+    <link rel="stylesheet" href="../css/footer.css" />
+    <link rel="stylesheet" href="../css/contato.css" />
+
+    <title>Contato | StorAPP</title>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="header-container">
+        <a href="home.html" class="logo">
+          <span class="logo-icon">
+            <i class="fa-solid fa-store"></i>
+          </span>
+          <span>StorAPP</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="home.html">Início</a>
+          <a href="servicos.html">Serviços</a>
+          <a href="contato.html" class="active">Contato</a>
+          <a href="colaborador.html">Seja um profissional</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="btn-entrar" id="btnEntrar" type="button">
+            <i class="fa-regular fa-user"></i>
+            Entrar
+          </button>
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO -->
+    <main>
+      <!-- INTRODUÇÃO -->
+      <section class="contato-hero">
+        <div class="container">
+          <span class="contato-tag">
+            <i class="fa-regular fa-comments"></i>
+            FALE CONOSCO
+          </span>
+
+          <h1>
+            Estamos aqui para
+            <span>ajudar você.</span>
+          </h1>
+
+          <p>
+            Tem alguma dúvida, sugestão ou precisa de suporte? Entre em contato
+            com nossa equipe. Será um prazer atender você.
+          </p>
+        </div>
+      </section>
+
+      <!-- INFORMAÇÕES E FORMULÁRIO -->
+      <section class="contato-section">
+        <div class="container">
+          <div class="row g-4">
+            <!-- INFORMAÇÕES DE CONTATO -->
+            <div class="col-lg-5">
+              <div class="contato-info">
+                <h2>Vamos conversar?</h2>
+
+                <p class="info-descricao">
+                  Escolha o canal que preferir ou envie sua mensagem pelo
+                  formulário ao lado.
+                </p>
+
+                <div class="info-item">
+                  <div class="info-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+
+                  <div>
+                    <h3>E-mail</h3>
+                    <p>Entre em contato por e-mail</p>
+
+                    <a href="mailto:contato@storapp.com">
+                      contato@storapp.com
+                    </a>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <div class="info-icon">
+                    <i class="fa-solid fa-phone"></i>
+                  </div>
+
+                  <div>
+                    <h3>Telefone</h3>
+                    <p>Fale diretamente com nossa equipe</p>
+
+                    <a href="tel:+5511999999999"> (11) 99999-9999 </a>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <div class="info-icon">
+                    <i class="fa-regular fa-clock"></i>
+                  </div>
+
+                  <div>
+                    <h3>Atendimento</h3>
+                    <p>Segunda a sexta-feira</p>
+                    <span>Das 9h às 18h</span>
+                  </div>
+                </div>
+
+                <div class="contato-social">
+                  <h3>Acompanhe nossas redes</h3>
+
+                  <div class="social-links">
+                    <a
+                      href="https://instagram.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram"
+                    >
+                      <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a
+                      href="https://wa.me/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="WhatsApp"
+                    >
+                      <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+
+                    <a
+                      href="https://www.tiktok.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="TikTok"
+                    >
+                      <i class="fa-brands fa-tiktok"></i>
+                    </a>
+
+                    <a
+                      href="https://www.youtube.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="YouTube"
+                    >
+                      <i class="fa-brands fa-youtube"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FORMULÁRIO -->
+            <div class="col-lg-7">
+              <div class="contato-form-card">
+                <div class="form-header">
+                  <span class="form-tag"> MENSAGEM </span>
+
+                  <h2>Envie sua mensagem</h2>
+
+                  <p>
+                    Preencha os campos abaixo e conte para nós como podemos
+                    ajudar.
+                  </p>
+                </div>
+
+                <form id="formContato">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="nome" class="form-label">
+                        Nome completo
+                      </label>
+
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="nome"
+                        name="nome"
+                        placeholder="Seu nome"
+                        autocomplete="name"
+                        required
+                      />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="email" class="form-label"> E-mail </label>
+
+                      <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        placeholder="seu@email.com"
+                        autocomplete="email"
+                        required
+                      />
+                    </div>
+
+                    <div class="col-12">
+                      <label for="assunto" class="form-label"> Assunto </label>
+
+                      <select
+                        class="form-select"
+                        id="assunto"
+                        name="assunto"
+                        required
+                      >
+                        <option value="" selected disabled>
+                          Selecione um assunto
+                        </option>
+
+                        <option value="duvida">Dúvidas gerais</option>
+
+                        <option value="suporte">Suporte técnico</option>
+
+                        <option value="conta">Minha conta</option>
+
+                        <option value="seguranca">
+                          Segurança e privacidade
+                        </option>
+
+                        <option value="sugestao">Sugestões e melhorias</option>
+
+                        <option value="outro">Outro assunto</option>
+                      </select>
+                    </div>
+
+                    <div class="col-12">
+                      <label for="mensagem" class="form-label">
+                        Sua mensagem
+                      </label>
+
+                      <textarea
+                        class="form-control"
+                        id="mensagem"
+                        name="mensagem"
+                        rows="5"
+                        maxlength="2000"
+                        placeholder="Escreva sua mensagem aqui..."
+                        required
+                      ></textarea>
+
+                      <div class="contador">
+                        <span id="contadorCaracteres">0</span>
+                        / 2000 caracteres
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <button type="submit" class="btn-enviar">
+                        Enviar mensagem
+                        <i class="fa-solid fa-arrow-right"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <p class="form-privacidade">
+                    <i class="fa-solid fa-lock"></i>
+                    Seus dados devem ser utilizados somente para tratar sua
+                    solicitação.
+                  </p>
+
+                  <div
+                    id="mensagemStatus"
+                    class="mensagem-status"
+                    role="status"
+                    aria-live="polite"
+                  ></div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAMADA FINAL -->
+      <section class="contato-final">
+        <div class="container">
+          <div class="final-card">
+            <div class="final-icon">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <div>
+              <h2>Precisa de ajuda?</h2>
+
+              <p>
+                Nossa equipe está pronta para ouvir você e encontrar a melhor
+                solução.
+              </p>
+            </div>
+
+            <a href="mailto:contato@storapp.com" class="btn-final">
+              Fale com a equipe
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RODAPÉ ORIGINAL -->
+    <footer class="pe">
+      <div class="redes">
+        <a
+          href="https://wa.me/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="whatsapp icone"
+        >
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <a
+          href="https://instagram.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="instagram icone"
+        >
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a
+          href="https://www.tiktok.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tiktok icone"
+        >
+          <i class="fa-brands fa-tiktok"></i>
+        </a>
+
+        <a
+          href="https://twitter.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="twitter icone"
+        >
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+
+        <a
+          href="https://www.youtube.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="youtube icone"
+        >
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+      </div>
+    </footer>
+
+    <div
+      class="custom-modal"
+      id="loginModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tituloLogin"
+    >
+      <div class="custom-modal-content">
+        <button type="button" class="fechar" aria-label="Fechar janela">
+          &times;
+        </button>
+
+        <h2 id="tituloLogin">Bem-vindo de volta!</h2>
+
+        <p>Entre na sua conta para continuar.</p>
+
+        <form id="formLogin" novalidate>
+          <label for="EmailLogin">E-mail</label>
+
+          <input
+            type="email"
+            name="Email"
+            id="EmailLogin"
+            placeholder="Digite seu e-mail"
+            autocomplete="email"
+            required
+          />
+
+          <label for="SenhaLogin">Senha</label>
+
+          <input
+            type="password"
+            name="Senha"
+            id="SenhaLogin"
+            placeholder="Digite sua senha"
+            autocomplete="current-password"
+            required
+          />
+
+          <button type="submit" class="btnSubmit" id="btnSubmitLogin">
+            Entrar
+          </button>
+        </form>
+
+        <p>Não tem uma conta?</p>
+
+        <a href="#" id="abrirCadastro"> Cadastre-se </a>
+      </div>
+    </div>
+
+    <!-- =========================
+         MODAL DE CADASTRO
+    ========================== -->
+    <div
+      class="custom-modal"
+      id="cadastroModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tituloCadastro"
+    >
+      <div class="custom-modal-content">
+        <button type="button" class="fechar" aria-label="Fechar janela">
+          &times;
+        </button>
+
+        <h2 id="tituloCadastro">Crie sua conta</h2>
+
+        <p>Preencha os dados para começar.</p>
+
+        <form id="formCadastro" novalidate>
+          <label for="EmailCadastro">E-mail</label>
+
+          <input
+            type="email"
+            name="email"
+            id="EmailCadastro"
+            placeholder="Digite seu e-mail"
+            autocomplete="email"
+            required
+          />
+
+          <label for="SenhaCadastro">Senha</label>
+
+          <input
+            type="password"
+            name="senha"
+            id="SenhaCadastro"
+            placeholder="Crie uma senha"
+            autocomplete="new-password"
+            required
+          />
+
+          <label for="ConfirmarSenhaCadastro">Confirmar senha</label>
+
+          <input
+            type="password"
+            name="confirmarSenha"
+            id="ConfirmarSenhaCadastro"
+            placeholder="Digite a senha novamente"
+            autocomplete="new-password"
+            required
+          />
+
+          <button type="submit" class="btnSubmit" id="btnSubmitCadastro">
+            Cadastrar
+          </button>
+        </form>
+
+        <p>Já possui uma conta?</p>
+
+        <a href="#" id="voltarLogin"> Voltar para o login </a>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/view/login.js" defer></script>
+    <script src="../js/view/contato.js" defer></script>
+  </body>
+</html>

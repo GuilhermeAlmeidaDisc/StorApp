@@ -1,0 +1,164 @@
+.pagina-termos {
+  padding: 50px 8%;
+}
+
+.termos-intro {
+  text-align: center;
+  margin: 0 auto 50px;
+  max-width: 850px;
+}
+
+.termos-intro > i {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.termos-intro h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.termos-intro p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+.termos-intro span {
+  font-size: 14px;
+  color: #666;
+}
+
+.termos-conteudo {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.termo-item {
+  padding: 25px;
+  margin-bottom: 20px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.termo-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.termo-item h2 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.termo-item h2 i {
+  margin-right: 10px;
+}
+
+.termo-item p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* BOTÃO DE CONTATO */
+
+.btn-contato {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  background-color: #ff5c00;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.btn-contato:hover {
+  background-color: #d94e00;
+  color: white;
+}
+
+/* FINAL DA PÁGINA */
+
+.termos-final {
+  max-width: 1000px;
+  margin: 40px auto 0;
+  padding: 35px;
+  text-align: center;
+  background-color: #f5f5f5;
+  border-radius: 15px;
+}
+
+.termos-final > i {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.termos-final h2 {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.termos-final p {
+  line-height: 1.7;
+}
+
+.btn-voltar {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 25px;
+  border-radius: 8px;
+  background-color: #ff5c00;
+  color: white;
+  text-decoration: none;
+}
+
+.btn-voltar:hover {
+  background-color: #d94e00;
+  color: white;
+}
+
+/* RODAPÉ */
+
+.rodape-termos {
+  margin-top: 50px;
+  padding: 25px;
+  text-align: center;
+  background-color: #111;
+  color: white;
+}
+
+.rodape-termos p {
+  margin: 0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+  .pagina-termos {
+    padding: 30px 5%;
+  }
+
+  .termos-intro h1 {
+    font-size: 30px;
+  }
+
+  .termos-intro p {
+    font-size: 16px;
+  }
+
+  .termo-item {
+    padding: 20px;
+  }
+
+  .termo-item h2 {
+    font-size: 19px;
+  }
+
+  .termos-final {
+    padding: 25px 15px;
+  }
+}

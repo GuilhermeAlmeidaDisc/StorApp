@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/reset.css" />
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="../css/modals.css" />
+    <link rel="stylesheet" href="../css/footer.css" />
+    <link rel="stylesheet" href="../css/Sobre.css" />
+    <title>Sobre</title>
+  </head>
+  <body>
+    <header class="header">
+        <div class="header-container">
+
+            <a href="home.html" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-store"></i>
+                </span>
+                <span>StorAPP</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="home.html">Início</a>
+                <a href="servicos.html">Serviços</a>
+                <a href="contato.html">Contato</a>
+                <a href="colaborador.html">Seja um profissional</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn-entrar" id="btnEntrar" type="button">
+                    <i class="fa-regular fa-user"></i>
+                    Entrar
+                </button>
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Abrir menu"
+                    aria-expanded="false"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+        </div>
+    </header>
+    <main class="pagina-seguranca pagina-sobre">
+      <section class="sobre-intro">
+        <h1 class="TextosGrandesSobre">Sobre o StorAPP</h1>
+
+        <p class="Textos">
+          Conectando pessoas, criando oportunidades e facilitando a contratação
+          de serviços em nossa comunidade.
+        </p>
+      </section>
+
+      <section class="sobre-conteudo">
+        <article class="sobre-card">
+          <h2>Nossa história</h2>
+
+          <p>
+            O StorAPP é um projeto desenvolvido por alunos do SENAC Taboão da
+            Serra, com a proposta de aproximar profissionais e pessoas que
+            precisam contratar serviços.
+          </p>
+        </article>
+
+        <article class="sobre-card">
+          <h2>Nosso objetivo</h2>
+
+          <p>
+            Nosso objetivo é facilitar o acesso a oportunidades de trabalho,
+            ajudando profissionais a divulgar suas habilidades e clientes a
+            encontrar serviços de forma prática e acessível.
+          </p>
+        </article>
+
+        <article class="sobre-card">
+          <h2>Para quem é o StorAPP?</h2>
+
+          <p>
+            A plataforma é voltada tanto para profissionais que desejam
+            conquistar novos clientes quanto para pessoas que procuram serviços
+            para suas necessidades do dia a dia.
+          </p>
+        </article>
+      </section>
+
+      <section class="sobre-final">
+        <h2>Nosso compromisso</h2>
+
+        <p>
+          Queremos incentivar a valorização dos profissionais, facilitar
+          conexões e contribuir para o desenvolvimento da comunidade por meio da
+          tecnologia.
+        </p>
+      </section>
+    </main>
+    <footer></footer>
+    <div
+        class="custom-modal"
+        id="loginModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloLogin">
+
+        <div class="custom-modal-content">
+
+            <button
+                type="button"
+                class="fechar"
+                aria-label="Fechar janela">
+                &times;
+            </button>
+
+            <h2 id="tituloLogin">Bem-vindo de volta!</h2>
+
+            <p>Entre na sua conta para continuar.</p>
+
+            <form id="formLogin" novalidate>
+
+                <label for="EmailLogin">E-mail</label>
+
+                <input
+                    type="email"
+                    name="Email"
+                    id="EmailLogin"
+                    placeholder="Digite seu e-mail"
+                    autocomplete="email"
+                    required>
+
+
+                <label for="SenhaLogin">Senha</label>
+
+                <input
+                    type="password"
+                    name="Senha"
+                    id="SenhaLogin"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required>
+
+
+                <button
+                    type="submit"
+                    class="btnSubmit"
+                    id="btnSubmitLogin">
+                    Entrar
+                </button>
+
+            </form>
+
+            <p>Não tem uma conta?</p>
+
+            <a href="#" id="abrirCadastro">
+                Cadastre-se
+            </a>
+
+        </div>
+    </div>
+
+
+    <!-- =========================
+         MODAL DE CADASTRO
+    ========================== -->
+    <div
+        class="custom-modal"
+        id="cadastroModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloCadastro">
+
+        <div class="custom-modal-content">
+
+            <button
+                type="button"
+                class="fechar"
+                aria-label="Fechar janela">
+                &times;
+            </button>
+
+            <h2 id="tituloCadastro">Crie sua conta</h2>
+
+            <p>Preencha os dados para começar.</p>
+
+            <form id="formCadastro" novalidate>
+
+                <label for="EmailCadastro">E-mail</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    id="EmailCadastro"
+                    placeholder="Digite seu e-mail"
+                    autocomplete="email"
+                    required>
+
+
+                <label for="SenhaCadastro">Senha</label>
+
+                <input
+                    type="password"
+                    name="senha"
+                    id="SenhaCadastro"
+                    placeholder="Crie uma senha"
+                    autocomplete="new-password"
+                    required>
+
+
+                <label for="ConfirmarSenhaCadastro">Confirmar senha</label>
+
+                <input
+                    type="password"
+                    name="confirmarSenha"
+                    id="ConfirmarSenhaCadastro"
+                    placeholder="Digite a senha novamente"
+                    autocomplete="new-password"
+                    required>
+
+
+                <button
+                    type="submit"
+                    class="btnSubmit"
+                    id="btnSubmitCadastro">
+                    Cadastrar
+                </button>
+
+            </form>
+
+            <p>Já possui uma conta?</p>
+
+            <a href="#" id="voltarLogin">
+                Voltar para o login
+            </a>
+
+        </div>
+    </div>
+    <script src="../js/view/login.js" defer></script>
+  </body>
+</html>

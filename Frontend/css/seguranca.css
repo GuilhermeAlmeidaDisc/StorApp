@@ -1,0 +1,178 @@
+.pagina-seguranca {
+  padding: 50px 8%;
+}
+
+/* =========================
+   INTRODUÇÃO
+========================= */
+
+.seguranca-intro {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.seguranca-intro i {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.seguranca-intro h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.seguranca-intro p {
+  max-width: 750px;
+  margin: 0 auto;
+  font-size: 18px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.dicas-seguranca {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card-seguranca {
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid #ddd;
+  text-align: center;
+  background-color: white;
+  transition: 0.3s;
+}
+
+.card-seguranca:hover {
+  transform: translateY(-5px);
+}
+
+.card-seguranca i {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.card-seguranca h2 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.card-seguranca p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.Textos {
+  color: black;
+}
+
+.TextosGrandes {
+  color: black;
+}
+.TextosBaixo {
+  color: rgb(255, 255, 255);
+}
+
+.boas-praticas {
+  max-width: 1200px;
+  margin: 60px auto 0;
+  padding: 40px;
+  border-radius: 15px;
+  background-color: #000000;
+}
+
+.boas-praticas-texto {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.boas-praticas i {
+  font-size: 35px;
+}
+
+.boas-praticas h2 {
+  margin: 15px 0;
+}
+
+.boas-praticas p {
+  line-height: 1.6;
+}
+
+.boas-praticas ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 25px;
+}
+
+.boas-praticas li {
+  margin: 12px 0;
+}
+
+.boas-praticas li i {
+  font-size: 15px;
+  margin-right: 10px;
+}
+
+.alerta-seguranca {
+  max-width: 1200px;
+  margin: 40px auto 0;
+
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  padding: 30px;
+
+  border-radius: 15px;
+  border: 2px solid #ddd;
+}
+
+.alerta-seguranca > i {
+  font-size: 45px;
+}
+
+.alerta-seguranca h2 {
+  margin-bottom: 10px;
+}
+
+.alerta-seguranca p {
+  margin: 0;
+  line-height: 1.6;
+}
+.seguranca-intro i,
+.card-seguranca i,
+.boas-praticas i,
+.alerta-seguranca > i {
+  color: #2563EB;
+}
+
+@media (max-width: 900px) {
+  .dicas-seguranca {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .pagina-seguranca {
+    padding: 30px 5%;
+  }
+
+  .dicas-seguranca {
+    grid-template-columns: 1fr;
+  }
+
+  .seguranca-intro h1 {
+    font-size: 30px;
+  }
+
+  .alerta-seguranca {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+}

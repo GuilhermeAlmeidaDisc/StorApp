@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Serviços | StorAPP</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/servicos.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/responsividade.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/modals.css">
+
+    <script src="../js/view/menu.js" defer></script>
+    <script src="../js/view/login.js"></script>
+  </head>
+
+  <body>
+    <!-- CABEÇALHO -->
+    
+<header class="header">
+    <div class="header-container">
+
+        <a href="home.html" class="logo">
+            <span class="logo-icon">
+                <i class="fa-solid fa-store"></i>
+            </span>
+            <span>StorAPP</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="home.html">Início</a>
+            <a href="servicos.html" class="active">Serviços</a>
+            <a href="contato.html">Contato</a>
+            <a href="colaborador.html">Seja um profissional</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn-entrar" id="btnEntrar" type="button">
+                <i class="fa-regular fa-user"></i>
+                Entrar
+            </button>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Abrir menu"
+                aria-controls="navLinks"
+                aria-expanded="false"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+    </div>
+</header>
+
+
+    <main>
+      <!-- BUSCA -->
+      <section class="hero">
+        <div class="container hero-content">
+          <span class="hero-tag">
+            <i class="fa-solid fa-location-dot"></i>
+            SERVIÇOS NA SUA REGIÃO
+          </span>
+
+          <h1>Encontre o profissional ideal</h1>
+
+          <p class="hero-description">
+            Compare avaliações, encontre especialistas perto de você e contrate
+            serviços com mais praticidade e confiança.
+          </p>
+
+          <form class="search-box" id="formBuscaServicos">
+            <div class="search-field">
+              <i class="fa-solid fa-magnifying-glass"></i>
+
+              <div class="search-field-content">
+                <label for="campoBusca"> Qual serviço você precisa? </label>
+
+                <input
+                  id="campoBusca"
+                  type="search"
+                  placeholder="Ex.: eletricista, limpeza..."
+                />
+              </div>
+            </div>
+
+            <div class="search-field search-location">
+              <i class="fa-solid fa-location-dot"></i>
+
+              <div class="search-field-content">
+                <label for="campoLocalizacao"> Onde você precisa? </label>
+
+                <input
+                  id="campoLocalizacao"
+                  type="text"
+                  placeholder="Digite seu bairro ou CEP"
+                />
+              </div>
+            </div>
+
+            <button class="btn-buscar" type="submit">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              Buscar profissionais
+            </button>
+          </form>
+
+          <div class="trust-items">
+            <span>
+              <i class="fa-solid fa-shield-halved"></i>
+              Mais confiança na contratação
+            </span>
+
+            <span>
+              <i class="fa-solid fa-star"></i>
+              Avaliações de clientes
+            </span>
+
+            <span>
+              <i class="fa-solid fa-location-dot"></i>
+              Profissionais por proximidade
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORIAS -->
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <h2>Explore por categoria</h2>
+              <p>Encontre o serviço ideal para sua necessidade.</p>
+            </div>
+
+            <a href="#profissionais" class="text-link">
+              Ver profissionais
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="category-grid">
+            <button class="category-card" data-categoria="Manutenção">
+              <span class="category-icon">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+              </span>
+              <span>Manutenção</span>
+            </button>
+
+            <button class="category-card" data-categoria="Tecnologia">
+              <span class="category-icon">
+                <i class="fa-solid fa-laptop"></i>
+              </span>
+              <span>Tecnologia</span>
+            </button>
+
+            <button class="category-card" data-categoria="Design">
+              <span class="category-icon">
+                <i class="fa-solid fa-palette"></i>
+              </span>
+              <span>Design</span>
+            </button>
+
+            <button class="category-card" data-categoria="Limpeza">
+              <span class="category-icon">
+                <i class="fa-solid fa-broom"></i>
+              </span>
+              <span>Limpeza</span>
+            </button>
+
+            <button class="category-card" data-categoria="Educação">
+              <span class="category-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </span>
+              <span>Educação</span>
+            </button>
+
+            <button class="category-card" data-categoria="Beleza">
+              <span class="category-icon">
+                <i class="fa-solid fa-scissors"></i>
+              </span>
+              <span>Beleza</span>
+            </button>
+
+            <button class="category-card" data-categoria="Construção">
+              <span class="category-icon">
+                <i class="fa-solid fa-trowel-bricks"></i>
+              </span>
+              <span>Construção</span>
+            </button>
+
+            <button class="category-card" data-categoria="Transporte">
+              <span class="category-icon">
+                <i class="fa-solid fa-truck"></i>
+              </span>
+              <span>Transporte</span>
+            </button>
+
+            <button class="category-card" data-categoria="Outros">
+              <span class="category-icon">
+                <i class="fa-solid fa-ellipsis"></i>
+              </span>
+              <span>Outros</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFISSIONAIS -->
+      <section class="professionals-section" id="profissionais">
+        <div class="container">
+          <div class="section-heading professional-heading">
+            <div>
+              <h2>Profissionais recomendados</h2>
+              <p>Compare especialistas e escolha o melhor para você.</p>
+            </div>
+
+            <span class="professional-count" id="contadorResultados">
+              <i class="fa-solid fa-circle-check"></i>
+              6 profissionais encontrados
+            </span>
+          </div>
+
+          <!-- FILTROS -->
+          <div class="filters">
+            <div class="filter-select">
+              <i class="fa-solid fa-layer-group"></i>
+
+              <select id="filtroCategoria" aria-label="Filtrar categoria">
+                <option value="">Todas as categorias</option>
+                <option value="Manutenção">Manutenção</option>
+                <option value="Tecnologia">Tecnologia</option>
+                <option value="Limpeza">Limpeza</option>
+                <option value="Design">Design</option>
+                <option value="Educação">Educação</option>
+                <option value="Beleza">Beleza</option>
+                <option value="Construção">Construção</option>
+                <option value="Transporte">Transporte</option>
+              </select>
+            </div>
+
+            <div class="filter-select">
+              <i class="fa-solid fa-star"></i>
+
+              <select id="filtroAvaliacao" aria-label="Filtrar avaliação">
+                <option value="0">Todas as avaliações</option>
+                <option value="4">4 estrelas ou mais</option>
+                <option value="4.5">4,5 estrelas ou mais</option>
+                <option value="4.8">4,8 estrelas ou mais</option>
+              </select>
+            </div>
+
+            <div class="filter-select">
+              <i class="fa-solid fa-location-dot"></i>
+
+              <select id="filtroDistancia" aria-label="Filtrar distância">
+                <option value="10">Até 10 km</option>
+                <option value="3">Até 3 km</option>
+                <option value="5">Até 5 km</option>
+                <option value="20">Até 20 km</option>
+              </select>
+            </div>
+
+            <label class="availability-filter">
+              <input type="checkbox" id="filtroDisponivel" />
+              <i class="fa-regular fa-calendar-check"></i>
+              Disponível hoje
+            </label>
+          </div>
+
+          <!-- LISTA DE CARDS -->
+          <div class="professionals-grid" id="listaProfissionais">
+            <article
+              class="professional-card"
+              data-categoria="Manutenção"
+              data-avaliacao="4.9"
+              data-distancia="2.4"
+              data-disponivel="true"
+              data-nome="Marcos Oliveira eletricista"
+            >
+              <div class="professional-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80"
+                  alt="Profissional de serviços elétricos"
+                  loading="lazy"
+                />
+
+                <span class="photo-tag">
+                  <i class="fa-solid fa-circle-check"></i>
+                  Exemplo demonstrativo
+                </span>
+
+                <button
+                  class="favorite-button"
+                  type="button"
+                  aria-label="Favoritar Marcos Oliveira"
+                >
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+
+              <div class="professional-info">
+                <div class="professional-top">
+                  <div>
+                    <h3 class="professional-name">Marcos Oliveira</h3>
+                    <p class="professional-category">Eletricista residencial</p>
+                  </div>
+
+                  <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    4,9 <small>(42)</small>
+                  </div>
+                </div>
+
+                <div class="professional-details">
+                  <span><i class="fa-solid fa-location-dot"></i> 2,4 km</span>
+                  <span><i class="fa-solid fa-clock"></i> Disponível hoje</span>
+                </div>
+
+                <p class="professional-description">
+                  Instalações, manutenção e reparos elétricos residenciais.
+                </p>
+
+                <div class="professional-footer">
+                  <div>
+                    <p class="price-label">Preço inicial</p>
+                    <p class="price">R$ 80,00</p>
+                  </div>
+
+                  <button
+                    class="btn-profile"
+                    type="button"
+                    data-profissional="Marcos Oliveira"
+                  >
+                    Ver perfil <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="professional-card"
+              data-categoria="Limpeza"
+              data-avaliacao="4.8"
+              data-distancia="3.1"
+              data-disponivel="true"
+              data-nome="Ana Costa limpeza"
+            >
+              <div class="professional-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80"
+                  alt="Profissional de limpeza"
+                  loading="lazy"
+                />
+
+                <span class="photo-tag">
+                  <i class="fa-solid fa-circle-check"></i>
+                  Exemplo demonstrativo
+                </span>
+
+                <button
+                  class="favorite-button"
+                  type="button"
+                  aria-label="Favoritar Ana Costa"
+                >
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+
+              <div class="professional-info">
+                <div class="professional-top">
+                  <div>
+                    <h3 class="professional-name">Ana Costa</h3>
+                    <p class="professional-category">Limpeza residencial</p>
+                  </div>
+
+                  <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    4,8 <small>(31)</small>
+                  </div>
+                </div>
+
+                <div class="professional-details">
+                  <span><i class="fa-solid fa-location-dot"></i> 3,1 km</span>
+                  <span><i class="fa-solid fa-clock"></i> Disponível hoje</span>
+                </div>
+
+                <p class="professional-description">
+                  Limpeza residencial, organização e limpeza pós-obra.
+                </p>
+
+                <div class="professional-footer">
+                  <div>
+                    <p class="price-label">Preço inicial</p>
+                    <p class="price">R$ 120,00</p>
+                  </div>
+
+                  <button
+                    class="btn-profile"
+                    type="button"
+                    data-profissional="Ana Costa"
+                  >
+                    Ver perfil <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="professional-card"
+              data-categoria="Tecnologia"
+              data-avaliacao="4.9"
+              data-distancia="4.6"
+              data-disponivel="true"
+              data-nome="Rafael Santos informática computador"
+            >
+              <div class="professional-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=700&q=80"
+                  alt="Técnico de informática trabalhando"
+                  loading="lazy"
+                />
+
+                <span class="photo-tag">
+                  <i class="fa-solid fa-circle-check"></i>
+                  Exemplo demonstrativo
+                </span>
+
+                <button
+                  class="favorite-button"
+                  type="button"
+                  aria-label="Favoritar Rafael Santos"
+                >
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+
+              <div class="professional-info">
+                <div class="professional-top">
+                  <div>
+                    <h3 class="professional-name">Rafael Santos</h3>
+                    <p class="professional-category">Técnico de informática</p>
+                  </div>
+
+                  <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    4,9 <small>(27)</small>
+                  </div>
+                </div>
+
+                <div class="professional-details">
+                  <span><i class="fa-solid fa-location-dot"></i> 4,6 km</span>
+                  <span><i class="fa-solid fa-clock"></i> Disponível hoje</span>
+                </div>
+
+                <p class="professional-description">
+                  Manutenção de computadores, formatação e redes.
+                </p>
+
+                <div class="professional-footer">
+                  <div>
+                    <p class="price-label">Preço inicial</p>
+                    <p class="price">R$ 90,00</p>
+                  </div>
+
+                  <button
+                    class="btn-profile"
+                    type="button"
+                    data-profissional="Rafael Santos"
+                  >
+                    Ver perfil <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="professional-card"
+              data-categoria="Construção"
+              data-avaliacao="4.6"
+              data-distancia="7.2"
+              data-disponivel="false"
+              data-nome="Carlos Mendes pedreiro construção"
+            >
+              <div class="professional-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80"
+                  alt="Profissional trabalhando em construção"
+                  loading="lazy"
+                />
+
+                <span class="photo-tag">
+                  <i class="fa-solid fa-circle-check"></i>
+                  Exemplo demonstrativo
+                </span>
+
+                <button
+                  class="favorite-button"
+                  type="button"
+                  aria-label="Favoritar Carlos Mendes"
+                >
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+
+              <div class="professional-info">
+                <div class="professional-top">
+                  <div>
+                    <h3 class="professional-name">Carlos Mendes</h3>
+                    <p class="professional-category">Pedreiro</p>
+                  </div>
+
+                  <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    4,6 <small>(18)</small>
+                  </div>
+                </div>
+
+                <div class="professional-details">
+                  <span><i class="fa-solid fa-location-dot"></i> 7,2 km</span>
+                  <span><i class="fa-solid fa-calendar"></i> Sob consulta</span>
+                </div>
+
+                <p class="professional-description">
+                  Reformas, assentamento de pisos e revestimentos.
+                </p>
+
+                <div class="professional-footer">
+                  <div>
+                    <p class="price-label">Preço inicial</p>
+                    <p class="price">R$ 150,00</p>
+                  </div>
+
+                  <button
+                    class="btn-profile"
+                    type="button"
+                    data-profissional="Carlos Mendes"
+                  >
+                    Ver perfil <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="professional-card"
+              data-categoria="Design"
+              data-avaliacao="4.7"
+              data-distancia="8.5"
+              data-disponivel="true"
+              data-nome="Juliana Lima design gráfico"
+            >
+              <div class="professional-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=700&q=80"
+                  alt="Designer trabalhando em projeto"
+                  loading="lazy"
+                />
+
+                <span class="photo-tag">
+                  <i class="fa-solid fa-circle-check"></i>
+                  Exemplo demonstrativo
+                </span>
+
+                <button
+                  class="favorite-button"
+                  type="button"
+                  aria-label="Favoritar Juliana Lima"
+                >
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+
+              <div class="professional-info">
+                <div class="professional-top">
+                  <div>
+                    <h3 class="professional-name">Juliana Lima</h3>
+                    <p class="professional-category">Designer gráfica</p>
+                  </div>
+
+                  <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    4,7 <small>(24)</small>
+                  </div>
+                </div>
+
+                <div class="professional-details">
+                  <span><i class="fa-solid fa-location-dot"></i> 8,5 km</span>
+                  <span><i class="fa-solid fa-clock"></i> Disponível hoje</span>
+                </div>
+
+                <p class="professional-description">
+                  Identidade visual, logotipos e materiais digitais.
+                </p>
+
+                <div class="professional-footer">
+                  <div>
+                    <p class="price-label">Preço inicial</p>
+                    <p class="price">R$ 100,00</p>
+                  </div>
+
+                  <button
+                    class="btn-profile"
+                    type="button"
+                    data-profissional="Juliana Lima"
+                  >
+                    Ver perfil <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="professional-card"
+              data-categoria="Manutenção"
+              data-avaliacao="4.5"
+              data-distancia="9.4"
+              data-disponivel="false"
+              data-nome="Pedro Almeida encanador hidráulica"
+            >
+              <div class="professional-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=700&q=80"
+                  alt="Ferramentas para serviços hidráulicos"
+                  loading="lazy"
+                />
+
+                <span class="photo-tag">
+                  <i class="fa-solid fa-circle-check"></i>
+                  Exemplo demonstrativo
+                </span>
+
+                <button
+                  class="favorite-button"
+                  type="button"
+                  aria-label="Favoritar Pedro Almeida"
+                >
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+
+              <div class="professional-info">
+                <div class="professional-top">
+                  <div>
+                    <h3 class="professional-name">Pedro Almeida</h3>
+                    <p class="professional-category">Encanador</p>
+                  </div>
+
+                  <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    4,5 <small>(16)</small>
+                  </div>
+                </div>
+
+                <div class="professional-details">
+                  <span><i class="fa-solid fa-location-dot"></i> 9,4 km</span>
+                  <span><i class="fa-solid fa-calendar"></i> Sob consulta</span>
+                </div>
+
+                <p class="professional-description">
+                  Reparos hidráulicos, vazamentos e instalações.
+                </p>
+
+                <div class="professional-footer">
+                  <div>
+                    <p class="price-label">Preço inicial</p>
+                    <p class="price">R$ 75,00</p>
+                  </div>
+
+                  <button
+                    class="btn-profile"
+                    type="button"
+                    data-profissional="Pedro Almeida"
+                  >
+                    Ver perfil <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="empty-state" id="estadoVazio">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <h3>Nenhum profissional encontrado</h3>
+            <p>Tente mudar a busca ou ampliar os filtros.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEJA UM PROFISSIONAL -->
+      <section class="cta" id="seja-profissional">
+        <div class="container">
+          <div class="cta-box">
+            <div>
+              <h2>Ofereça seus serviços no StorAPP</h2>
+              <p>Conecte-se a novos clientes e divulgue seu trabalho.</p>
+            </div>
+
+            <button
+              class="btn-profissional"
+              id="btnCadastrarProfissional"
+              type="button"
+            >
+              Quero ser profissional
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section class="section como-funciona" id="como-funciona">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <h2>Contratar ficou mais fácil</h2>
+              <p>Encontre, compare e escolha o profissional ideal.</p>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="category-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </span>
+              <h3>1. Encontre</h3>
+              <p>Pesquise o serviço de que você precisa.</p>
+            </div>
+
+            <div class="step-card">
+              <span class="category-icon">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </span>
+              <h3>2. Compare</h3>
+              <p>Analise avaliações, preços e distância.</p>
+            </div>
+
+            <div class="step-card">
+              <span class="category-icon">
+                <i class="fa-solid fa-handshake"></i>
+              </span>
+              <h3>3. Contrate</h3>
+              <p>Escolha o profissional ideal para você.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+      <div class="container footer-content">
+        <a href="home.html" class="logo">
+          <span class="logo-icon">
+            <i class="fa-solid fa-store"></i>
+          </span>
+          <span>StorAPP</span>
+        </a>
+
+        <p>© 2026 StorAPP. Todos os direitos reservados.</p>
+
+        <div class="footer-links">
+          <a href="#">Privacidade</a>
+          <a href="#">Termos de uso</a>
+          <a href="#">Contato</a>
+        </div>
+      </div>
+    </footer>
+    <div
+        class="custom-modal"
+        id="loginModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloLogin">
+
+        <div class="custom-modal-content">
+
+            <button
+                type="button"
+                class="fechar"
+                aria-label="Fechar janela">
+                &times;
+            </button>
+
+            <h2 id="tituloLogin">Bem-vindo de volta!</h2>
+
+            <p>Entre na sua conta para continuar.</p>
+
+            <form id="formLogin" novalidate>
+
+                <label for="EmailLogin">E-mail</label>
+
+                <input
+                    type="email"
+                    name="Email"
+                    id="EmailLogin"
+                    placeholder="Digite seu e-mail"
+                    autocomplete="email"
+                    required>
+
+
+                <label for="SenhaLogin">Senha</label>
+
+                <input
+                    type="password"
+                    name="Senha"
+                    id="SenhaLogin"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required>
+
+
+                <button
+                    type="submit"
+                    class="btnSubmit"
+                    id="btnSubmitLogin">
+                    Entrar
+                </button>
+
+            </form>
+
+            <p>Não tem uma conta?</p>
+
+            <a href="#" id="abrirCadastro">
+                Cadastre-se
+            </a>
+
+        </div>
+    </div>
+
+
+    <!-- =========================
+         MODAL DE CADASTRO
+    ========================== -->
+    <div
+        class="custom-modal"
+        id="cadastroModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloCadastro">
+
+        <div class="custom-modal-content">
+
+            <button
+                type="button"
+                class="fechar"
+                aria-label="Fechar janela">
+                &times;
+            </button>
+
+            <h2 id="tituloCadastro">Crie sua conta</h2>
+
+            <p>Preencha os dados para começar.</p>
+
+            <form id="formCadastro" novalidate>
+
+                <label for="EmailCadastro">E-mail</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    id="EmailCadastro"
+                    placeholder="Digite seu e-mail"
+                    autocomplete="email"
+                    required>
+
+
+                <label for="SenhaCadastro">Senha</label>
+
+                <input
+                    type="password"
+                    name="senha"
+                    id="SenhaCadastro"
+                    placeholder="Crie uma senha"
+                    autocomplete="new-password"
+                    required>
+
+
+                <label for="ConfirmarSenhaCadastro">Confirmar senha</label>
+
+                <input
+                    type="password"
+                    name="confirmarSenha"
+                    id="ConfirmarSenhaCadastro"
+                    placeholder="Digite a senha novamente"
+                    autocomplete="new-password"
+                    required>
+
+
+                <button
+                    type="submit"
+                    class="btnSubmit"
+                    id="btnSubmitCadastro">
+                    Cadastrar
+                </button>
+
+            </form>
+
+            <p>Já possui uma conta?</p>
+
+            <a href="#" id="voltarLogin">
+                Voltar para o login
+            </a>
+
+        </div>
+    </div>
+  </body>
+</html>

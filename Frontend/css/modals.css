@@ -1,0 +1,338 @@
+
+/* ========================================
+   MODAIS DE AUTENTICAÇÃO - STORAPP
+======================================== */
+
+.custom-modal,
+.custom-modal button,
+.custom-modal input {
+    font-family: "Playfair Display", serif;
+}
+
+.custom-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(3, 12, 22, 0.82);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.custom-modal.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* CONTEÚDO */
+
+.custom-modal-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+
+    padding: 42px 38px;
+
+    background: #0b1f33;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+
+    transform: translateY(25px) scale(0.96);
+    transition: transform 0.3s ease;
+}
+
+.custom-modal.active .custom-modal-content {
+    transform: translateY(0) scale(1);
+}
+
+/* BOTÃO FECHAR */
+
+.fechar {
+    position: absolute;
+    top: 15px;
+    right: 19px;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #aebdca;
+    background: rgba(255, 255, 255, 0.06);
+    border: none;
+    border-radius: 50%;
+
+    font-size: 25px;
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.fechar:hover {
+    color: #fff;
+    background: #ff5c00;
+    transform: rotate(90deg);
+}
+
+/* ÍCONE PRINCIPAL */
+
+.modal-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 20px;
+
+    color: #ff5c00;
+    background: rgba(255, 92, 0, 0.12);
+
+    border: 1px solid rgba(255, 92, 0, 0.25);
+    border-radius: 18px;
+
+    font-size: 25px;
+}
+
+/* TÍTULOS */
+
+.modal-subtitle {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #ff7a32;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.custom-modal h2 {
+    margin: 0;
+
+    color: #fff;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.modal-description {
+    margin: 10px 0 25px;
+
+    color: #aebdca;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* FORMULÁRIO */
+
+.custom-modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+
+    margin-top: 20px;
+    text-align: left;
+}
+
+.modal-input-group {
+    width: 100%;
+}
+
+.modal-input-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #e7edf3;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.modal-input-wrapper {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+}
+
+.modal-input-wrapper > i:first-child {
+    position: absolute;
+    left: 15px;
+
+    color: #8295a8;
+    font-size: 15px;
+
+    pointer-events: none;
+}
+
+.modal-input-wrapper input {
+    width: 100%;
+    height: 49px;
+
+    padding: 0 45px;
+
+    color: #fff;
+    background: #132d46;
+
+    border: 1px solid #29445d;
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+
+    transition: border 0.25s, box-shadow 0.25s;
+}
+
+.modal-input-wrapper input::placeholder {
+    color: #8295a8;
+}
+
+.modal-input-wrapper input:focus {
+    border-color: #ff5c00;
+    box-shadow: 0 0 0 3px rgba(255, 92, 0, 0.12);
+}
+
+/* MOSTRAR SENHA */
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    color: #8295a8;
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.toggle-password:hover {
+    color: #ff7a32;
+}
+
+/* BOTÃO PRINCIPAL */
+
+.btnSubmit {
+    width: 100%;
+    min-height: 49px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 7px;
+    padding: 12px 20px;
+
+    color: #fff;
+    background: #ff5c00;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.25s, transform 0.25s,
+                box-shadow 0.25s;
+}
+
+.btnSubmit:hover {
+    background: #e65300;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(255, 92, 0, 0.25);
+}
+
+.btnSubmit:active {
+    transform: translateY(0);
+}
+
+/* RODAPÉ */
+
+.modal-footer-text {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+
+    margin-top: 25px;
+
+    color: #aebdca;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+.modal-footer-text a {
+    color: #ff7a32;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: color 0.2s;
+}
+
+.modal-footer-text a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 480px) {
+    .custom-modal {
+        padding: 12px;
+    }
+
+    .custom-modal-content {
+        padding: 38px 22px 28px;
+        border-radius: 14px;
+    }
+
+    .custom-modal h2 {
+        font-size: 23px;
+    }
+
+    .modal-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 21px;
+    }
+}

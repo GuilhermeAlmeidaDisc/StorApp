@@ -1,0 +1,158 @@
+.servicos {
+  padding: 70px 5%;
+  background-color: #f5f7fa;
+}
+
+.servicos h2 {
+  text-align: center;
+  color: #0b1f33;
+  margin-bottom: 40px;
+}
+
+/* ÁREA DO CARROSSEL */
+
+#carouselServicos {
+  position: relative;
+  padding: 0 70px;
+  overflow: hidden;
+}
+
+/* GRID */
+
+.servicos-grid {
+  display: flex;
+  gap: 25px;
+
+  transition: transform 0.5s ease;
+}
+
+/* CARD */
+
+.servico-card {
+  min-width: calc((100% - 50px) / 3);
+  height: 330px;
+
+  position: relative;
+
+  border-radius: 18px;
+  overflow: hidden;
+
+  background-color: #0b1f33;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+
+  transition: 0.3s;
+}
+
+.servico-card:hover {
+  transform: translateY(-7px);
+}
+
+/* IMAGEM */
+
+.servico-card img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: 0.4s;
+}
+
+.servico-card:hover img {
+  transform: scale(1.08);
+}
+
+/* NOME */
+
+.servico-card h3 {
+  position: absolute;
+
+  bottom: 20px;
+  left: 20px;
+
+  z-index: 2;
+
+  color: white;
+
+  font-size: 1.5rem;
+}
+
+/* ESCURECER PARTE INFERIOR */
+
+.servico-card::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(transparent 45%, rgba(11, 31, 51, 0.9));
+}
+
+/* SETAS */
+
+.seta {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #0b1f33;
+  color: white;
+
+  transition: 0.3s;
+}
+
+.seta:hover {
+  background-color: #ff6b00;
+  transform: scale(1.1);
+}
+
+.servicos-grid {
+  display: flex;
+  gap: 25px;
+  transition: transform 0.5s ease;
+}
+
+.servico-card {
+  flex: 0 0 calc((100% - 50px) / 3);
+}
+
+/* SETAS FORA DAS IMAGENS */
+
+#carouselServicos .carousel-control-prev,
+#carouselServicos .carousel-control-next {
+  width: 70px; /* igual ao padding lateral do carrossel */
+  opacity: 1; /* o Bootstrap deixa 0.5 por padrão */
+}
+
+#carouselServicos .carousel-control-prev {
+  left: 0;
+}
+
+#carouselServicos .carousel-control-next {
+  right: 0;
+}
+
+@media (max-width: 576px) {
+  #carouselServicos {
+    padding: 0 45px;
+  }
+
+  #carouselServicos .carousel-control-prev,
+  #carouselServicos .carousel-control-next {
+    width: 45px;
+  }
+
+  .seta {
+    width: 38px;
+    height: 38px;
+  }
+}

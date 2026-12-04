@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StorAPP | Encontre o profissional ideal</title>
+
+    <meta name="description"
+        content="Encontre profissionais qualificados para os serviços que você precisa com o StorAPP.">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS do projeto -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/modals.css">
+    <link rel="stylesheet" href="../css/responsividade.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/header.css">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         CABEÇALHO
+    ========================== -->
+    
+<!-- CABEÇALHO -->
+<header class="header">
+    <div class="header-container">
+
+        <a href="home.html" class="logo">
+            <span class="logo-icon">
+                <i class="fa-solid fa-store"></i>
+            </span>
+            <span>StorAPP</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="home.html" class="active">Início</a>
+            <a href="servicos.html">Serviços</a>
+            <a href="contato.html">Contato</a>
+            <a href="colaborador.html">Seja um profissional</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button class="btn-entrar" id="btnEntrar" type="button">
+                <i class="fa-regular fa-user"></i>
+                Entrar
+            </button>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Abrir menu"
+                aria-controls="navLinks"
+                aria-expanded="false"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+    </div>
+</header>
+
+
+    <main>
+
+        <!-- =========================
+             HERO
+        ========================== -->
+        <section class="home-hero">
+
+            <div class="home-hero-content">
+
+                <span class="home-eyebrow">
+                    <i class="fa-solid fa-sparkles"></i>
+                    SEU PRÓXIMO SERVIÇO COMEÇA AQUI
+                </span>
+
+                <h1>
+                    O profissional certo para
+                    <span>resolver o que você precisa.</span>
+                </h1>
+
+                <p>
+                    Encontre especialistas, compare opções e descubra profissionais
+                    preparados para transformar suas ideias em realidade.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="servicos.html" class="home-btn-primary">
+                        Explorar serviços
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="colaborador.html" class="home-btn-secondary">
+                        Sou profissional
+                    </a>
+
+                </div>
+
+                <div class="hero-trust">
+
+                    <div class="trust-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div>
+                        <strong>Praticidade para você</strong>
+                        <span>Encontre serviços em um só lugar.</span>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="home-hero-visual">
+
+                <div class="hero-decoration decoration-one"></div>
+                <div class="hero-decoration decoration-two"></div>
+
+                <div class="hero-image-frame">
+                    <img
+                        src="../../../imagens/imagens/hero.png"
+                        alt="Ilustração representando os serviços disponíveis no StorAPP">
+                </div>
+
+                <div class="floating-card floating-card-top">
+
+                    <div class="floating-icon icon-blue">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+
+                    <div>
+                        <strong>Encontre</strong>
+                        <span>O que você precisa</span>
+                    </div>
+
+                </div>
+
+                <div class="floating-card floating-card-bottom">
+
+                    <div class="floating-icon icon-orange">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+
+                    <div>
+                        <strong>Conecte-se</strong>
+                        <span>Com profissionais</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             BENEFÍCIOS
+        ========================== -->
+        <section class="home-benefits" aria-label="Vantagens do StorAPP">
+
+            <div class="benefit-item">
+
+                <div class="benefit-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+
+                <div>
+                    <h3>Busca simplificada</h3>
+                    <p>Encontre serviços sem complicação.</p>
+                </div>
+
+            </div>
+
+
+            <div class="benefit-item">
+
+                <div class="benefit-icon">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+
+                <div>
+                    <h3>Mais opções</h3>
+                    <p>Descubra profissionais de diferentes áreas.</p>
+                </div>
+
+            </div>
+
+
+            <div class="benefit-item">
+
+                <div class="benefit-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div>
+                    <h3>Mais praticidade</h3>
+                    <p>Comece sua busca em poucos passos.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CATEGORIAS
+        ========================== -->
+        <section class="home-categories">
+
+            <div class="home-section-heading">
+
+                <div>
+                    <span class="section-kicker">ENCONTRE O QUE PRECISA</span>
+
+                    <h2>Explore por categoria</h2>
+
+                    <p>
+                        Escolha uma área e encontre serviços para o seu dia a dia.
+                    </p>
+                </div>
+
+                <a href="servicos.html" class="home-see-all">
+                    Ver todos os serviços
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="category-grid">
+
+                <a href="servicos.html" class="category-card">
+
+                    <div class="category-icon category-blue">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+
+                    <h3>Tecnologia</h3>
+                    <p>Sites, programação e suporte</p>
+
+                    <span class="category-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <a href="servicos.html" class="category-card">
+
+                    <div class="category-icon category-orange">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+
+                    <h3>Reparos</h3>
+                    <p>Manutenção e instalações</p>
+
+                    <span class="category-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <a href="servicos.html" class="category-card">
+
+                    <div class="category-icon category-green">
+                        <i class="fa-solid fa-paintbrush"></i>
+                    </div>
+
+                    <h3>Design</h3>
+                    <p>Criação visual e identidade</p>
+
+                    <span class="category-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <a href="servicos.html" class="category-card">
+
+                    <div class="category-icon category-purple">
+                        <i class="fa-solid fa-house"></i>
+                    </div>
+
+                    <h3>Casa e reformas</h3>
+                    <p>Cuidados e melhorias</p>
+
+                    <span class="category-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             COMO FUNCIONA
+        ========================== -->
+        <section class="home-how" id="como-funciona">
+
+            <div class="home-how-intro">
+
+                <span class="section-kicker">SIMPLES ASSIM</span>
+
+                <h2>Seu serviço em três passos</h2>
+
+                <p>
+                    Uma experiência direta para conectar você ao serviço ideal.
+                </p>
+
+            </div>
+
+
+            <div class="steps-grid">
+
+                <article class="step-card">
+
+                    <span class="step-number">01</span>
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+
+                    <h3>Encontre</h3>
+
+                    <p>
+                        Explore as categorias e descubra o serviço que atende
+                        à sua necessidade.
+                    </p>
+
+                </article>
+
+
+                <article class="step-card">
+
+                    <span class="step-number">02</span>
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+
+                    <h3>Compare</h3>
+
+                    <p>
+                        Conheça as opções disponíveis e escolha a que faz
+                        mais sentido para você.
+                    </p>
+
+                </article>
+
+
+                <article class="step-card">
+
+                    <span class="step-number">03</span>
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+
+                    <h3>Conecte-se</h3>
+
+                    <p>
+                        Dê o próximo passo para realizar seu serviço
+                        com mais praticidade.
+                    </p>
+
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             CHAMADA PARA PROFISSIONAIS
+        ========================== -->
+        <section class="home-cta" id="seja-profissional">
+
+            <div class="cta-content">
+
+                <span>FAÇA PARTE DO STORAPP</span>
+
+                <h2>
+                    Seu próximo projeto começa com uma boa conexão.
+                </h2>
+
+                <p>
+                    Encontre serviços ou apresente seu trabalho para novas oportunidades.
+                </p>
+
+            </div>
+
+
+            <div class="cta-actions">
+
+                <a href="servicos.html" class="cta-btn-light">
+                    Encontrar serviços
+                </a>
+
+                <a href="colaborador.html" class="cta-btn-outline">
+                    Quero oferecer serviços
+                </a>
+
+            </div>
+
+            <div class="cta-circle"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         RODAPÉ
+    ========================== -->
+    <footer class="home-footer">
+
+        <div class="footer-brand">
+
+            <a href="home.html" class="footer-logo">
+
+                <img
+                    src="../../../imagens/imagens/logo.png"
+                    alt="Logo StorAPP">
+
+                <span>StorAPP</span>
+
+            </a>
+
+            <p>Conectando pessoas a soluções.</p>
+
+        </div>
+
+
+        <div class="footer-copy">
+            <p>&copy; 2026 StorAPP. Todos os direitos reservados.</p>
+        </div>
+
+
+        <a href="contato.html" class="footer-contact">
+            Entre em contato
+        </a>
+
+    </footer>
+
+
+    <div
+        class="custom-modal"
+        id="loginModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloLogin">
+
+        <div class="custom-modal-content">
+
+            <button
+                type="button"
+                class="fechar"
+                aria-label="Fechar janela">
+                &times;
+            </button>
+
+            <h2 id="tituloLogin">Bem-vindo de volta!</h2>
+
+            <p>Entre na sua conta para continuar.</p>
+
+            <form id="formLogin" novalidate>
+
+                <label for="EmailLogin">E-mail</label>
+
+                <input
+                    type="email"
+                    name="Email"
+                    id="EmailLogin"
+                    placeholder="Digite seu e-mail"
+                    autocomplete="email"
+                    required>
+
+
+                <label for="SenhaLogin">Senha</label>
+
+                <input
+                    type="password"
+                    name="Senha"
+                    id="SenhaLogin"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required>
+
+
+                <button
+                    type="submit"
+                    class="btnSubmit"
+                    id="btnSubmitLogin">
+                    Entrar
+                </button>
+
+            </form>
+
+            <p>Não tem uma conta?</p>
+
+            <a href="#" id="abrirCadastro">
+                Cadastre-se
+            </a>
+
+        </div>
+    </div>
+
+
+    <!-- =========================
+         MODAL DE CADASTRO
+    ========================== -->
+    <div
+        class="custom-modal"
+        id="cadastroModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloCadastro">
+
+        <div class="custom-modal-content">
+
+            <button
+                type="button"
+                class="fechar"
+                aria-label="Fechar janela">
+                &times;
+            </button>
+
+            <h2 id="tituloCadastro">Crie sua conta</h2>
+
+            <p>Preencha os dados para começar.</p>
+
+            <form id="formCadastro" novalidate>
+
+                <label for="EmailCadastro">E-mail</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    id="EmailCadastro"
+                    placeholder="Digite seu e-mail"
+                    autocomplete="email"
+                    required>
+
+
+                <label for="SenhaCadastro">Senha</label>
+
+                <input
+                    type="password"
+                    name="senha"
+                    id="SenhaCadastro"
+                    placeholder="Crie uma senha"
+                    autocomplete="new-password"
+                    required>
+
+
+                <label for="ConfirmarSenhaCadastro">Confirmar senha</label>
+
+                <input
+                    type="password"
+                    name="confirmarSenha"
+                    id="ConfirmarSenhaCadastro"
+                    placeholder="Digite a senha novamente"
+                    autocomplete="new-password"
+                    required>
+
+
+                <button
+                    type="submit"
+                    class="btnSubmit"
+                    id="btnSubmitCadastro">
+                    Cadastrar
+                </button>
+
+            </form>
+
+            <p>Já possui uma conta?</p>
+
+            <a href="#" id="voltarLogin">
+                Voltar para o login
+            </a>
+
+        </div>
+    </div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script src="../js/view/login.js" defer></script>
+    <script src="../js/view/menu.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+@media (min-width: 769px) {
+  .menu {
+    display: none;
+  }
+  .menu-toggle {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  .img-logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .navbar-nav {
+    display: none;
+  }
+  .menu {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 1000;
+  }
+  .menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+  .menu ul li {
+    list-style: none;
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+  .menu a {
+    font-size: 2rem;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+  .menu a:hover {
+    color: #ff5c00;
+    transform: scale(1.1);
+  }
+  .menu-toggle {
+    display: block;
+    font-size: 24px;
+    background: none;
+    border: none;
+    color: rgb(95, 46, 46);
+    cursor: pointer;
+  }
+  .menu-toggle:hover {
+    color: #ff5c00;
+  }
+  .menu.active {
+    opacity: 1;
+    pointer-events: auto;
+    min-height: 100vh;
+    min-width: 100vw;
+    background: black;
+    color: white;
+  }
+  #search {
+    display: flex;
+  }
+  .servicos {
+    padding: 50px 20px;
+  }
+
+  .servicos-grid {
+    grid-template-columns: 1fr;
+    padding: 10px 45px 50px;
+  }
+
+  .servico-card {
+    height: 320px;
+  }
+
+  .servicos-header h2 {
+    font-size: 1.8rem;
+  }
+}
