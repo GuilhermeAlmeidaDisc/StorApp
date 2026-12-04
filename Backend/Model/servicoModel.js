@@ -1,7 +1,5 @@
-
 const { conexao } = require('../connection/db.js');
 
-// Cadastrar um serviço
 async function cadastrar(dados) {
     const {
         colaborador_id,
@@ -36,7 +34,6 @@ async function cadastrar(dados) {
     return resultado.insertId;
 }
 
-// Listar todos os serviços de um colaborador
 async function listarPorColaborador(colaboradorId) {
     const [resultado] = await conexao.execute(
         `SELECT
@@ -61,7 +58,6 @@ async function listarPorColaborador(colaboradorId) {
     return resultado;
 }
 
-// Buscar um serviço específico pertencente ao colaborador
 async function buscarPorIdDoColaborador(servicoId, colaboradorId) {
     const [resultado] = await conexao.execute(
         `SELECT
@@ -86,7 +82,6 @@ async function buscarPorIdDoColaborador(servicoId, colaboradorId) {
     return resultado[0];
 }
 
-// Atualizar um serviço
 async function atualizar(servicoId, colaboradorId, dados) {
     const {
         categoria_id,
@@ -119,7 +114,6 @@ async function atualizar(servicoId, colaboradorId, dados) {
     return resultado.affectedRows;
 }
 
-// Desativar um serviço sem apagá-lo do banco
 async function desativar(servicoId, colaboradorId) {
     const [resultado] = await conexao.execute(
         `UPDATE servicos
@@ -133,7 +127,6 @@ async function desativar(servicoId, colaboradorId) {
     return resultado.affectedRows;
 }
 
-// Listar serviços ativos disponíveis para clientes
 async function listarAtivos(filtros = {}) {
     const {
         categoriaId,
@@ -191,7 +184,6 @@ async function listarAtivos(filtros = {}) {
     return resultado;
 }
 
-// Buscar um serviço ativo pelo ID para visualização pública
 async function buscarAtivoPorId(servicoId) {
     const [resultado] = await conexao.execute(
         `SELECT
