@@ -2,7 +2,7 @@
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 
-const usuarioModel = require('../Model/usuarioModel.js');
+const usuarioModel = require('../models/usuarioModel.js');
 const colaboradorServices = require('./colaboradorServices.js');
 const { conexao } = require('../connection/db.js');
 

@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const enderecoController = require("../Controller/enderecoController.js");
+const enderecoController = require("../controllers/enderecoController.js");
 
 const { autenticar } = require("../Middleware/autenticar.js");
 const { autorizarTipo } = require("../Middleware/autorizarTipo.js");

@@ -2,8 +2,8 @@ const { conexao } = require('../connection/db.js');
 
 const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
-const disponibilidadeModel = require('../Model/disponibilidadeModel');
-const colaboradorModel = require('../Model/colaboradorModel');
+const disponibilidadeModel = require('../models/disponibilidadeModel.js');
+const colaboradorModel = require('../models/colaboradorModel.js');
 
 function validarId(id, campo = 'ID') {
     if (id === undefined || id === null || String(id).trim() === '' || !Number.isInteger(Number(id)) || Number(id) <= 0) {

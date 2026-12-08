@@ -2,11 +2,11 @@ const { conexao } = require('../connection/db.js');
 
 const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
-const pedidoModel = require('../Model/pedidoModel.js');
-const pedidoStatusHistoricoModel = require('../Model/pedidoStatusHistoricoModel.js');
-const servicoModel = require('../Model/servicoModel.js');
-const enderecoModel = require('../Model/enderecoModel.js');
-const colaboradorModel = require('../Model/colaboradorModel.js');
+const pedidoModel = require('../models/pedidoModel.js');
+const pedidoStatusHistoricoModel = require('../models/pedidoStatusHistoricoModel.js');
+const servicoModel = require('../models/servicoModel.js');
+const enderecoModel = require('../models/enderecoModel.js');
+const colaboradorModel = require('../models/colaboradorModel.js');
 
 async function executarTransacao(callback) {
     const conexaoTransacao = await conexao.getConnection();

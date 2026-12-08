@@ -1,9 +1,9 @@
 
 const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
-const servicoModel = require('../Model/servicoModel.js');
-const colaboradorModel = require('../Model/colaboradorModel.js');
-const categoriaModel = require('../Model/categoriaModel.js');
+const servicoModel = require('../models/servicoModel.js');
+const colaboradorModel = require('../models/colaboradorModel.js');
+const categoriaModel = require('../models/categoriaModel.js');
 
 // Validar IDs
 function validarId(id, campo = 'ID') {

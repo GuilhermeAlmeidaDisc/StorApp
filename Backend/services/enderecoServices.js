@@ -1,6 +1,6 @@
 const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
-const enderecoModel = require('../Model/enderecoModel.js');
+const enderecoModel = require('../models/enderecoModel.js');
 
 function validarId(id, campo = 'ID') {
     if (id === undefined || id === null || String(id).trim() === '' || !Number.isInteger(Number(id)) || Number(id) <= 0) {

@@ -24,8 +24,6 @@ CREATE TABLE disponibilidades (
         ON DELETE CASCADE
 );
 
-Garanta também que a coluna pedido_id na tabela avaliacoes tenha uma restrição UNIQUE. Assim, o próprio banco impede avaliações duplicadas para o mesmo pedido.
-
 SHOW INDEX FROM avaliacoes;
 
 ALTER TABLE avaliacoes

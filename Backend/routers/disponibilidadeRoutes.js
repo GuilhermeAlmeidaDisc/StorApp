@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 
-const disponibilidadeController = require('../Controller/disponibilidadeController.js');
+const disponibilidadeController = require('../controllers/disponibilidadeController.js');
 const { autenticar } = require('../Middleware/autenticar.js');
 
 router.get('/colaborador/:id', autenticar, disponibilidadeController.listarPorColaborador);

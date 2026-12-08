@@ -5,8 +5,8 @@ const crypto = require('crypto');
 
 const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
-const usuarioModel = require('../Model/usuarioModel.js');
-const recuperacaoSenhaModel = require('../Model/recuperacaoSenhaModel.js');
+const usuarioModel = require('../models/usuarioModel.js');
+const recuperacaoSenhaModel = require('../models/recuperacaoSenhaModel.js');
 const emailServices = require('./emailServices.js');
 
 

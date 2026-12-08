@@ -2,7 +2,7 @@
 const express = require('express');
 const router = express.Router();
 
-const colaboradorController = require('../Controller/colaboradorController.js');
+const colaboradorController = require('../controllers/colaboradorController.js');
 
 const { autenticar } = require('../Middleware/autenticar.js');
 const { autorizarTipo } = require('../Middleware/autorizarTipo.js');

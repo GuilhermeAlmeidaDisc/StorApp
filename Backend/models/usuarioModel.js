@@ -1,4 +1,3 @@
-
 const { conexao } = require('../connection/db.js');
 
 async function buscarPorEmail(email) {

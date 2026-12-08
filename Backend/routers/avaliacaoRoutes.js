@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 
-const avaliacaoController = require('../Controller/avaliacaoController.js');
+const avaliacaoController = require('../controllers/avaliacaoController.js');
 
 const { autenticar } = require('../Middleware/autenticar.js');
 const { autorizarTipo } = require('../Middleware/autorizarTipo.js');

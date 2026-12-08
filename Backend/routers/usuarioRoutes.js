@@ -1,9 +1,9 @@
 const express = require("express");
 const router = express.Router();
 
-const usuarioController = require("../Controller/usuarioController.js");
+const usuarioController = require("../controllers/usuarioController.js");
 
-const recuperacaoSenhaController = require('../Controller/recuperacaoSenhaController.js');
+const recuperacaoSenhaController = require('../controllers/recuperacaoSenhaController.js');
 
 const { autenticar } = require("../Middleware/autenticar.js");
 

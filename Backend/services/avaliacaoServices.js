@@ -2,9 +2,9 @@ const { conexao } = require('../connection/db.js');
 
 const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
-const avaliacaoModel = require('../Model/avaliacaoModel.js');
-const pedidoModel = require('../Model/pedidoModel.js');
-const colaboradorModel = require('../Model/colaboradorModel.js');
+const avaliacaoModel = require('../models/avaliacaoModel.js');
+const pedidoModel = require('../models/pedidoModel.js');
+const colaboradorModel = require('../models/colaboradorModel.js');
 
 function validarId(id, campo = 'ID') {
     if (id === undefined || id === null || String(id).trim() === '' || !Number.isInteger(Number(id)) || Number(id) <= 0) {
