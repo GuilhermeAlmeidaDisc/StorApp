@@ -1,16 +1,62 @@
 
+const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
+
 const servicoModel = require('../Model/servicoModel.js');
 const colaboradorModel = require('../Model/colaboradorModel.js');
+const categoriaModel = require('../Model/categoriaModel.js');
 
-// Validar ID
+// Validar IDs
 function validarId(id, campo = 'ID') {
-    if (!Number.isInteger(id) || id <= 0) {
-        throw new Error(`${campo} inválido.`);
+    if (
+        id === undefined ||
+        id === null ||
+        typeof id === 'boolean' ||
+        typeof id === 'object' ||
+        String(id).trim() === ''
+    ) {
+        throw new ErroAplicacao(
+            `${campo} inválido.`,
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
+
+    const idNumerico = Number(id);
+
+    if (!Number.isInteger(idNumerico) || idNumerico <= 0) {
+        throw new ErroAplicacao(
+            `${campo} inválido.`,
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
+    return idNumerico;
 }
 
-// Validar dados de um serviço
+// Validar categoria
+async function validarCategoria(categoriaId) {
+    const id = validarId(categoriaId, 'ID da categoria');
+
+    const categoria = await categoriaModel.buscarPorId(id);
+
+    if (!categoria) {
+        throw new ErroAplicacao(
+            'Categoria não encontrada.',
+            CODIGOS_ERRO.NAO_ENCONTRADO
+        );
+    }
+
+    return categoria;
+}
+
+// Validar dados do serviço
 function validarDadosServico(dados) {
+    if (!dados || typeof dados !== 'object' || Array.isArray(dados)) {
+        throw new ErroAplicacao(
+            'Dados do serviço inválidos.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
     const {
         categoria_id,
         titulo,
@@ -19,16 +65,23 @@ function validarDadosServico(dados) {
         preco
     } = dados;
 
-    if (!Number.isInteger(categoria_id) || categoria_id <= 0) {
-        throw new Error('Categoria inválida.');
-    }
+    const categoriaId = validarId(
+        categoria_id,
+        'ID da categoria'
+    );
 
     if (typeof titulo !== 'string' || !titulo.trim()) {
-        throw new Error('O título do serviço é obrigatório.');
+        throw new ErroAplicacao(
+            'O título do serviço é obrigatório.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     if (titulo.trim().length > 150) {
-        throw new Error('O título deve ter no máximo 150 caracteres.');
+        throw new ErroAplicacao(
+            'O título deve ter no máximo 150 caracteres.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     if (
@@ -36,18 +89,34 @@ function validarDadosServico(dados) {
         descricao !== null &&
         typeof descricao !== 'string'
     ) {
-        throw new Error('A descrição deve ser um texto.');
+        throw new ErroAplicacao(
+            'A descrição deve ser um texto.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
+    if (
+        typeof descricao === 'string' &&
+        descricao.trim().length > 2000
+    ) {
+        throw new ErroAplicacao(
+            'A descrição deve ter no máximo 2000 caracteres.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     const tiposPermitidos = ['fixo', 'hora', 'orcamento'];
 
     if (!tiposPermitidos.includes(tipo_preco)) {
-        throw new Error('Tipo de preço inválido.');
+        throw new ErroAplicacao(
+            'Tipo de preço inválido.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     if (tipo_preco === 'orcamento') {
         return {
-            categoria_id,
+            categoria_id: categoriaId,
             titulo: titulo.trim(),
             descricao: descricao?.trim() || null,
             tipo_preco,
@@ -55,20 +124,33 @@ function validarDadosServico(dados) {
         };
     }
 
+    if (
+        typeof preco === 'boolean' ||
+        typeof preco === 'object' ||
+        preco === undefined ||
+        preco === null ||
+        String(preco).trim() === ''
+    ) {
+        throw new ErroAplicacao(
+            'Informe um preço válido e não negativo.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
     const precoNumerico = Number(preco);
 
     if (
-        preco === undefined ||
-        preco === null ||
-        preco === '' ||
         !Number.isFinite(precoNumerico) ||
         precoNumerico < 0
     ) {
-        throw new Error('Informe um preço válido e não negativo.');
+        throw new ErroAplicacao(
+            'Informe um preço válido e não negativo.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     return {
-        categoria_id,
+        categoria_id: categoriaId,
         titulo: titulo.trim(),
         descricao: descricao?.trim() || null,
         tipo_preco,
@@ -78,12 +160,15 @@ function validarDadosServico(dados) {
 
 // Buscar colaborador pelo usuário autenticado
 async function obterColaborador(usuarioId) {
-    validarId(usuarioId, 'ID do usuário');
+    const id = validarId(usuarioId, 'ID do usuário');
 
-    const colaborador = await colaboradorModel.buscarPorUsuarioId(usuarioId);
+    const colaborador = await colaboradorModel.buscarPorUsuarioId(id);
 
     if (!colaborador) {
-        throw new Error('Perfil de colaborador não encontrado.');
+        throw new ErroAplicacao(
+            'Perfil de colaborador não encontrado.',
+            CODIGOS_ERRO.NAO_ENCONTRADO
+        );
     }
 
     return colaborador;
@@ -94,6 +179,8 @@ async function cadastrarServico(usuarioId, dados) {
     const colaborador = await obterColaborador(usuarioId);
 
     const dadosValidados = validarDadosServico(dados);
+
+    await validarCategoria(dadosValidados.categoria_id);
 
     const idServico = await servicoModel.cadastrar({
         ...dadosValidados,
@@ -117,15 +204,18 @@ async function listarMeusServicos(usuarioId) {
 async function buscarMeuServico(usuarioId, servicoId) {
     const colaborador = await obterColaborador(usuarioId);
 
-    validarId(servicoId, 'ID do serviço');
+    const id = validarId(servicoId, 'ID do serviço');
 
     const servico = await servicoModel.buscarPorIdDoColaborador(
-        servicoId,
+        id,
         colaborador.id
     );
 
     if (!servico) {
-        throw new Error('Serviço não encontrado.');
+        throw new ErroAplicacao(
+            'Serviço não encontrado.',
+            CODIGOS_ERRO.NAO_ENCONTRADO
+        );
     }
 
     return servico;
@@ -135,27 +225,32 @@ async function buscarMeuServico(usuarioId, servicoId) {
 async function atualizarMeuServico(usuarioId, servicoId, dados) {
     const colaborador = await obterColaborador(usuarioId);
 
-    validarId(servicoId, 'ID do serviço');
+    const id = validarId(servicoId, 'ID do serviço');
 
     const servicoExistente = await servicoModel.buscarPorIdDoColaborador(
-        servicoId,
+        id,
         colaborador.id
     );
 
     if (!servicoExistente) {
-        throw new Error('Serviço não encontrado.');
+        throw new ErroAplicacao(
+            'Serviço não encontrado.',
+            CODIGOS_ERRO.NAO_ENCONTRADO
+        );
     }
 
     const dadosValidados = validarDadosServico(dados);
 
+    await validarCategoria(dadosValidados.categoria_id);
+
     await servicoModel.atualizar(
-        servicoId,
+        id,
         colaborador.id,
         dadosValidados
     );
 
     return await servicoModel.buscarPorIdDoColaborador(
-        servicoId,
+        id,
         colaborador.id
     );
 }
@@ -164,50 +259,72 @@ async function atualizarMeuServico(usuarioId, servicoId, dados) {
 async function desativarMeuServico(usuarioId, servicoId) {
     const colaborador = await obterColaborador(usuarioId);
 
-    validarId(servicoId, 'ID do serviço');
+    const id = validarId(servicoId, 'ID do serviço');
 
     const servicoExistente = await servicoModel.buscarPorIdDoColaborador(
-        servicoId,
+        id,
         colaborador.id
     );
 
     if (!servicoExistente) {
-        throw new Error('Serviço não encontrado.');
+        throw new ErroAplicacao(
+            'Serviço não encontrado.',
+            CODIGOS_ERRO.NAO_ENCONTRADO
+        );
     }
 
-    if (servicoExistente.ativo === 0) {
-        throw new Error('Este serviço já está desativado.');
+    if (Number(servicoExistente.ativo) === 0) {
+        throw new ErroAplicacao(
+            'Este serviço já está desativado.',
+            CODIGOS_ERRO.CONFLITO
+        );
     }
 
-    await servicoModel.desativar(servicoId, colaborador.id);
+    await servicoModel.desativar(id, colaborador.id);
 
     return {
-        id: servicoId,
+        id,
         mensagem: 'Serviço desativado com sucesso.'
     };
 }
 
 // Listar serviços disponíveis para clientes
 async function listarServicosDisponiveis(filtros = {}) {
-    const categoriaId = filtros.categoriaId === undefined ||
-        filtros.categoriaId === null ||
-        filtros.categoriaId === ''
-        ? null
-        : Number(filtros.categoriaId);
-
-    if (
-        categoriaId !== null &&
-        (!Number.isInteger(categoriaId) || categoriaId <= 0)
-    ) {
-        throw new Error('Categoria inválida.');
+    if (!filtros || typeof filtros !== 'object' || Array.isArray(filtros)) {
+        throw new ErroAplicacao(
+            'Filtros inválidos.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    const termo = filtros.termo === undefined
-        ? null
-        : filtros.termo;
+    const categoriaId =
+        filtros.categoriaId === undefined ||
+        filtros.categoriaId === null ||
+        filtros.categoriaId === ''
+            ? null
+            : validarId(filtros.categoriaId, 'ID da categoria');
+
+    if (categoriaId !== null) {
+        await validarCategoria(categoriaId);
+    }
+
+    const termo =
+        filtros.termo === undefined || filtros.termo === null
+            ? null
+            : filtros.termo;
 
     if (termo !== null && typeof termo !== 'string') {
-        throw new Error('O termo de pesquisa deve ser um texto.');
+        throw new ErroAplicacao(
+            'O termo de pesquisa deve ser um texto.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
+    if (termo !== null && termo.trim().length > 100) {
+        throw new ErroAplicacao(
+            'A pesquisa ultrapassou o limite de 100 caracteres.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     const limite = filtros.limite === undefined
@@ -219,11 +336,17 @@ async function listarServicosDisponiveis(filtros = {}) {
         : Number(filtros.offset);
 
     if (!Number.isInteger(limite) || limite < 1 || limite > 100) {
-        throw new Error('O limite deve estar entre 1 e 100.');
+        throw new ErroAplicacao(
+            'O limite deve estar entre 1 e 100.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     if (!Number.isInteger(offset) || offset < 0) {
-        throw new Error('O deslocamento é inválido.');
+        throw new ErroAplicacao(
+            'O deslocamento é inválido.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     return await servicoModel.listarAtivos({
@@ -234,14 +357,17 @@ async function listarServicosDisponiveis(filtros = {}) {
     });
 }
 
-// Consultar serviço disponível publicamente
+// Buscar serviço disponível
 async function buscarServicoDisponivel(servicoId) {
-    validarId(servicoId, 'ID do serviço');
+    const id = validarId(servicoId, 'ID do serviço');
 
-    const servico = await servicoModel.buscarAtivoPorId(servicoId);
+    const servico = await servicoModel.buscarAtivoPorId(id);
 
     if (!servico) {
-        throw new Error('Serviço não encontrado.');
+        throw new ErroAplicacao(
+            'Serviço não encontrado.',
+            CODIGOS_ERRO.NAO_ENCONTRADO
+        );
     }
 
     return servico;

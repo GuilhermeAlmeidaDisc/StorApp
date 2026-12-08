@@ -1,13 +1,30 @@
+const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
 const { Resend } = require('resend');
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+function validarDados(email, codigo) {
+    if (typeof email !== 'string' || !email.trim() || (typeof codigo !== 'string' && typeof codigo !== 'number')) {
+        throw new ErroAplicacao(
+            'E-mail ou código de recuperação inválido.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+    if (!/^\d{6}$/.test(String(codigo))) {
+        throw new ErroAplicacao(
+            'O código de recuperação deve possuir 6 dígitos.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+}
+}
+
 async function enviarCodigoRecuperacao(email, codigo) {
+    validarDados(email, codigo);
     try {
         const resposta = await resend.emails.send({
             from: 'StorApp <onboarding@resend.dev>',
-            to: email,
+            to: email.trim(),
             subject: 'Recuperação de senha - StorApp',
             html: `
                 <div style="font-family: Arial, sans-serif; max-width: 500px; margin: auto;">
@@ -36,7 +53,7 @@ async function enviarCodigoRecuperacao(email, codigo) {
 
     } catch (erro) {
         console.error('Erro ao enviar e-mail:', erro.message);
-        throw new Error('Não foi possível enviar o e-mail de recuperação.');
+        throw new ErroAplicacao('Não foi possível enviar o e-mail de recuperação.', CODIGOS_ERRO.ERRO_INTERNO);
     }
 }
 

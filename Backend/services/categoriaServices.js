@@ -1,14 +1,18 @@
+const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
 const categoriaModel = require('../Model/categoriaModel.js');
 
-// Validar ID
-function validarId(id) {
-    if (!Number.isInteger(id) || id <= 0) {
-        throw new Error('ID da categoria inválido.');
+function validarId(id, campo = 'ID') {
+    if (id === undefined || id === null || String(id).trim() === '' || !Number.isInteger(Number(id)) || Number(id) <= 0) {
+        throw new ErroAplicacao(
+            `${campo} inválido.`,
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
+
+    return Number(id);
 }
 
-// Gerar slug automaticamente a partir do nome
 function gerarSlug(nome) {
     return nome
         .normalize('NFD')
@@ -19,16 +23,15 @@ function gerarSlug(nome) {
         .replace(/^-+|-+$/g, '');
 }
 
-// Validar e normalizar os dados
 function validarDados(dados) {
     if (!dados || typeof dados !== 'object' || Array.isArray(dados)) {
-        throw new Error('Dados da categoria inválidos.');
+        throw new ErroAplicacao('Dados da categoria inválidos.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     const { nome, slug, icone } = dados;
 
     if (typeof nome !== 'string' || !nome.trim()) {
-        throw new Error('O nome da categoria é obrigatório.');
+        throw new ErroAplicacao('O nome da categoria é obrigatório.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     const nomeNormalizado = nome.trim();
@@ -40,7 +43,7 @@ function validarDados(dados) {
             : null;
 
     if (!slugNormalizado) {
-        throw new Error('O slug da categoria é inválido.');
+        throw new ErroAplicacao('O slug da categoria é inválido.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     if (
@@ -48,7 +51,7 @@ function validarDados(dados) {
         icone !== null &&
         typeof icone !== 'string'
     ) {
-        throw new Error('O ícone deve ser um texto.');
+    throw new ErroAplicacao('O ícone deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     return {
@@ -58,7 +61,6 @@ function validarDados(dados) {
     };
 }
 
-// Cadastrar categoria
 async function cadastrarCategoria(dados) {
     const dadosValidados = validarDados(dados);
 
@@ -67,7 +69,7 @@ async function cadastrarCategoria(dados) {
     );
 
     if (categoriaExistente) {
-        throw new Error('Já existe uma categoria com esse slug.');
+        throw new ErroAplicacao('Já existe uma categoria com esse slug.', CODIGOS_ERRO.CONFLITO);
     }
 
     const id = await categoriaModel.cadastrar(dadosValidados);
@@ -75,32 +77,29 @@ async function cadastrarCategoria(dados) {
     return await categoriaModel.buscarPorId(id);
 }
 
-// Listar todas as categorias
 async function listarCategorias() {
     return await categoriaModel.listarTodas();
 }
 
-// Buscar categoria pelo ID
 async function buscarCategoria(id) {
     validarId(id);
 
     const categoria = await categoriaModel.buscarPorId(id);
 
     if (!categoria) {
-        throw new Error('Categoria não encontrada.');
+        throw new ErroAplicacao('Categoria não encontrada.', CODIGOS_ERRO.NAO_ENCONTRADO);
     }
 
     return categoria;
 }
 
-// Atualizar categoria
 async function atualizarCategoria(id, dados) {
     validarId(id);
 
     const categoriaExistente = await categoriaModel.buscarPorId(id);
 
     if (!categoriaExistente) {
-        throw new Error('Categoria não encontrada.');
+        throw new ErroAplicacao('Categoria não encontrada.', CODIGOS_ERRO.NAO_ENCONTRADO);
     }
 
     const dadosValidados = validarDados(dados);
@@ -109,8 +108,8 @@ async function atualizarCategoria(id, dados) {
         dadosValidados.slug
     );
 
-    if (categoriaComMesmoSlug && categoriaComMesmoSlug.id !== id) {
-        throw new Error('Já existe uma categoria com esse slug.');
+    if ( categoriaComMesmoSlug && Number(categoriaComMesmoSlug.id) !== Number(id)) {
+        throw new ErroAplicacao('Já existe uma categoria com esse slug.', CODIGOS_ERRO.CONFLITO);
     }
 
     await categoriaModel.atualizar(id, dadosValidados);
@@ -118,14 +117,13 @@ async function atualizarCategoria(id, dados) {
     return await categoriaModel.buscarPorId(id);
 }
 
-// Excluir categoria
 async function excluirCategoria(id) {
     validarId(id);
 
     const categoria = await categoriaModel.buscarPorId(id);
 
     if (!categoria) {
-        throw new Error('Categoria não encontrada.');
+        throw new ErroAplicacao('Categoria não encontrada.', CODIGOS_ERRO.NAO_ENCONTRADO);
     }
 
     await categoriaModel.excluir(id);

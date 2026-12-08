@@ -1,17 +1,21 @@
+const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
 const enderecoModel = require('../Model/enderecoModel.js');
 
-// Validar ID
 function validarId(id, campo = 'ID') {
-    if (!Number.isInteger(id) || id <= 0) {
-        throw new Error(`${campo} inválido.`);
+    if (id === undefined || id === null || String(id).trim() === '' || !Number.isInteger(Number(id)) || Number(id) <= 0) {
+        throw new ErroAplicacao(
+            `${campo} inválido.`,
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
+
+    return Number(id);
 }
 
-// Validar e normalizar os dados do endereço
 function validarDados(dados) {
     if (!dados || typeof dados !== 'object' || Array.isArray(dados)) {
-        throw new Error('Dados do endereço inválidos.');
+        throw new ErroAplicacao('Dados do endereço inválidos.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     const {
@@ -26,33 +30,33 @@ function validarDados(dados) {
 
     // CEP
     if (typeof cep !== 'string') {
-        throw new Error('O CEP é obrigatório.');
+        throw new ErroAplicacao('O CEP é obrigatório.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     const cepNormalizado = cep.replace(/\D/g, '');
 
     if (!/^\d{8}$/.test(cepNormalizado)) {
-        throw new Error('Informe um CEP válido com 8 dígitos.');
+        throw new ErroAplicacao('Informe um CEP válido com 8 dígitos.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     // Rua
     if (typeof rua !== 'string' || !rua.trim()) {
-        throw new Error('A rua é obrigatória.');
+        throw new ErroAplicacao('A rua é obrigatória.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     if (rua.trim().length > 150) {
-        throw new Error('A rua deve ter no máximo 150 caracteres.');
+        throw new ErroAplicacao('A rua deve ter no máximo 150 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     // Número
     if (typeof numero !== 'string' && typeof numero !== 'number') {
-        throw new Error('O número do endereço é obrigatório.');
+        throw new ErroAplicacao('O número do endereço é obrigatório.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     const numeroNormalizado = String(numero).trim();
 
     if (!numeroNormalizado || numeroNormalizado.length > 10) {
-        throw new Error('Informe um número válido com até 10 caracteres.');
+        throw new ErroAplicacao('Informe um número válido com até 10 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     // Complemento
@@ -61,11 +65,11 @@ function validarDados(dados) {
         complemento !== null &&
         typeof complemento !== 'string'
     ) {
-        throw new Error('O complemento deve ser um texto.');
+        throw new ErroAplicacao('O complemento deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     if (complemento && complemento.trim().length > 80) {
-        throw new Error('O complemento deve ter no máximo 80 caracteres.');
+        throw new ErroAplicacao('O complemento deve ter no máximo 80 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     // Bairro
@@ -74,25 +78,25 @@ function validarDados(dados) {
         bairro !== null &&
         typeof bairro !== 'string'
     ) {
-        throw new Error('O bairro deve ser um texto.');
+        throw new ErroAplicacao('O bairro deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     if (bairro && bairro.trim().length > 80) {
-        throw new Error('O bairro deve ter no máximo 80 caracteres.');
+        throw new ErroAplicacao('O bairro deve ter no máximo 80 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     // Cidade
     if (typeof cidade !== 'string' || !cidade.trim()) {
-        throw new Error('A cidade é obrigatória.');
+        throw new ErroAplicacao('A cidade é obrigatória.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     if (cidade.trim().length > 80) {
-        throw new Error('A cidade deve ter no máximo 80 caracteres.');
+        throw new ErroAplicacao('A cidade deve ter no máximo 80 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     // UF
     if (typeof uf !== 'string' || !/^[A-Za-z]{2}$/.test(uf.trim())) {
-        throw new Error('Informe uma UF válida com 2 letras.');
+        throw new ErroAplicacao('Informe uma UF válida com 2 letras.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     return {
@@ -106,7 +110,6 @@ function validarDados(dados) {
     };
 }
 
-// Cadastrar endereço
 async function cadastrarEndereco(usuarioId, dados) {
     validarId(usuarioId, 'ID do usuário');
 
@@ -120,14 +123,12 @@ async function cadastrarEndereco(usuarioId, dados) {
     return await enderecoModel.buscarPorIdDoUsuario(id, usuarioId);
 }
 
-// Listar endereços do cliente
 async function listarMeusEnderecos(usuarioId) {
     validarId(usuarioId, 'ID do usuário');
 
     return await enderecoModel.listarPorUsuario(usuarioId);
 }
 
-// Buscar endereço próprio
 async function buscarMeuEndereco(usuarioId, enderecoId) {
     validarId(usuarioId, 'ID do usuário');
     validarId(enderecoId, 'ID do endereço');
@@ -138,13 +139,12 @@ async function buscarMeuEndereco(usuarioId, enderecoId) {
     );
 
     if (!endereco) {
-        throw new Error('Endereço não encontrado.');
+        throw new ErroAplicacao('Endereço não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
     }
 
     return endereco;
 }
 
-// Atualizar endereço próprio
 async function atualizarMeuEndereco(usuarioId, enderecoId, dados) {
     validarId(usuarioId, 'ID do usuário');
     validarId(enderecoId, 'ID do endereço');
@@ -155,7 +155,7 @@ async function atualizarMeuEndereco(usuarioId, enderecoId, dados) {
     );
 
     if (!enderecoExistente) {
-        throw new Error('Endereço não encontrado.');
+        throw new ErroAplicacao('Endereço não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
     }
 
     const dadosValidados = validarDados(dados);
@@ -172,7 +172,6 @@ async function atualizarMeuEndereco(usuarioId, enderecoId, dados) {
     );
 }
 
-// Desativar endereço próprio
 async function desativarMeuEndereco(usuarioId, enderecoId) {
     validarId(usuarioId, 'ID do usuário');
     validarId(enderecoId, 'ID do endereço');
@@ -183,7 +182,7 @@ async function desativarMeuEndereco(usuarioId, enderecoId) {
     );
 
     if (!enderecoExistente) {
-        throw new Error('Endereço não encontrado.');
+        throw new ErroAplicacao('Endereço não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
     }
 
     await enderecoModel.desativar(enderecoId, usuarioId);

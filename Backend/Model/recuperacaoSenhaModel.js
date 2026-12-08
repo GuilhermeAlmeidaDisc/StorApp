@@ -1,7 +1,10 @@
+
 const { conexao } = require('../connection/db.js');
 
-async function criar(usuarioId, codigoHash, expiraEm) {
-    const [resultado] = await conexao.execute(
+
+// Criar código de recuperação
+async function criar(usuarioId, codigoHash, expiraEm, conexaoTransacao = conexao) {
+    const [resultado] = await conexaoTransacao.execute(
         `INSERT INTO recuperacao_senha
         (usuario_id, codigo_hash, expira_em)
         VALUES (?, ?, ?)`,
@@ -11,6 +14,8 @@ async function criar(usuarioId, codigoHash, expiraEm) {
     return resultado.insertId;
 }
 
+
+// Buscar último código de recuperação ativo
 async function buscarUltimo(usuarioId) {
     const [resultado] = await conexao.execute(
         `SELECT *
@@ -22,22 +27,27 @@ async function buscarUltimo(usuarioId) {
         [usuarioId]
     );
 
-    return resultado[0];
+    return resultado[0] || null;
 }
 
+
+// Marcar código como utilizado
 async function marcarComoUsado(id) {
     const [resultado] = await conexao.execute(
         `UPDATE recuperacao_senha
          SET usado = 1
-         WHERE id = ?`,
+         WHERE id = ?
+         AND usado = 0`,
         [id]
     );
 
     return resultado.affectedRows;
 }
 
-async function invalidarAnteriores(usuarioId) {
-    const [resultado] = await conexao.execute(
+
+// Invalidar códigos anteriores
+async function invalidarAnteriores(usuarioId, conexaoTransacao = conexao) {
+    const [resultado] = await conexaoTransacao.execute(
         `UPDATE recuperacao_senha
          SET usado = 1
          WHERE usuario_id = ?
@@ -49,6 +59,7 @@ async function invalidarAnteriores(usuarioId) {
 }
 
 
+// Incrementar tentativas de utilização
 async function incrementarTentativas(id) {
     const [resultado] = await conexao.execute(
         `UPDATE recuperacao_senha
@@ -65,6 +76,8 @@ async function incrementarTentativas(id) {
     return resultado.affectedRows;
 }
 
+
+// Verificar se o código expirou
 async function codigoExpirado(id) {
     const [resultado] = await conexao.execute(
         `SELECT id
@@ -78,6 +91,7 @@ async function codigoExpirado(id) {
 }
 
 
+// Buscar último código ativo bloqueando o registro para atualização
 async function buscarUltimoParaAtualizar(usuarioId, conexaoTransacao) {
     const [resultado] = await conexaoTransacao.execute(
         `SELECT *
@@ -90,10 +104,11 @@ async function buscarUltimoParaAtualizar(usuarioId, conexaoTransacao) {
         [usuarioId]
     );
 
-    return resultado[0];
+    return resultado[0] || null;
 }
 
 
+// Marcar código como utilizado dentro de uma transação
 async function marcarComoUsadoNaTransacao(id, conexaoTransacao) {
     const [resultado] = await conexaoTransacao.execute(
         `UPDATE recuperacao_senha
@@ -106,6 +121,8 @@ async function marcarComoUsadoNaTransacao(id, conexaoTransacao) {
     return resultado.affectedRows;
 }
 
+
+// Incrementar tentativas dentro de uma transação
 async function incrementarTentativasNaTransacao(id, conexaoTransacao) {
     const [resultado] = await conexaoTransacao.execute(
         `UPDATE recuperacao_senha
@@ -123,18 +140,20 @@ async function incrementarTentativasNaTransacao(id, conexaoTransacao) {
 }
 
 
-async function atualizarSenhaNaTransacao(id, senhaHash, conexaoTransacao) {
+// Atualizar senha do usuário dentro de uma transação
+async function atualizarSenhaNaTransacao(usuarioId, senhaHash, conexaoTransacao) {
     const [resultado] = await conexaoTransacao.execute(
         `UPDATE usuarios
          SET senha_hash = ?
          WHERE id = ?`,
-        [senhaHash, id]
+        [senhaHash, usuarioId]
     );
 
     return resultado.affectedRows;
 }
 
 
+// Verificar expiração dentro de uma transação
 async function codigoExpiradoNaTransacao(id, conexaoTransacao) {
     const [resultado] = await conexaoTransacao.execute(
         `SELECT expira_em <= NOW() AS expirado
@@ -145,6 +164,7 @@ async function codigoExpiradoNaTransacao(id, conexaoTransacao) {
 
     return resultado.length > 0 && Boolean(resultado[0].expirado);
 }
+
 
 module.exports = {
     criar,

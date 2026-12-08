@@ -1,15 +1,12 @@
-
 const { conexao } = require('../connection/db.js');
+
+const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
 const pedidoModel = require('../Model/pedidoModel.js');
 const pedidoStatusHistoricoModel = require('../Model/pedidoStatusHistoricoModel.js');
 const servicoModel = require('../Model/servicoModel.js');
 const enderecoModel = require('../Model/enderecoModel.js');
 const colaboradorModel = require('../Model/colaboradorModel.js');
-
-// ==========================================
-// CONTROLE DE TRANSAÇÕES
-// ==========================================
 
 async function executarTransacao(callback) {
     const conexaoTransacao = await conexao.getConnection();
@@ -33,7 +30,7 @@ async function executarTransacao(callback) {
             try {
                 await conexaoTransacao.rollback();
             } catch (erroRollback) {
-                console.error('ERRO AO EXECUTAR ROLLBACK:', erroRollback);
+                 console.error('Erro ao executar rollback:', erroRollback);
             }
         }
 
@@ -44,38 +41,76 @@ async function executarTransacao(callback) {
     }
 }
 
-// ==========================================
-// VALIDAÇÕES
-// ==========================================
-
-function validarId(id, mensagem) {
-    const numero = Number(id);
-
-    if (!Number.isInteger(numero) || numero <= 0) {
-        throw new Error(mensagem);
+function validarId(id, campo = 'ID') {
+    if (id === undefined || id === null || String(id).trim() === '' || !Number.isInteger(Number(id)) || Number(id) <= 0) {
+        throw new ErroAplicacao(
+            `${campo} inválido.`,
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    return numero;
+    return Number(id);
 }
 
 function validarDataAgendada(data) {
-    if (!data) {
-        throw new Error('A data agendada é obrigatória.');
+    if (typeof data !== 'string') {
+        throw new ErroAplicacao(
+            'A data agendada deve ser informada como texto.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    const dataFormatada = String(data).replace(' ', 'T');
-    const dataConvertida = new Date(dataFormatada);
+    const formato = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/;
+    const partes = data.match(formato);
 
-    if (Number.isNaN(dataConvertida.getTime())) {
-        throw new Error('A data agendada é inválida.');
+    if (!partes) {
+        throw new ErroAplicacao(
+            'A data deve seguir o formato YYYY-MM-DD HH:mm:ss.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    if (dataConvertida <= new Date()) {
-        throw new Error('A data agendada deve ser futura.');
+    const ano = Number(partes[1]);
+    const mes = Number(partes[2]);
+    const dia = Number(partes[3]);
+    const hora = Number(partes[4]);
+    const minuto = Number(partes[5]);
+    const segundo = Number(partes[6]);
+
+    const dataObjeto = new Date(
+        ano,
+        mes - 1,
+        dia,
+        hora,
+        minuto,
+        segundo
+    );
+
+    const dataValida =
+        dataObjeto.getFullYear() === ano &&
+        dataObjeto.getMonth() === mes - 1 &&
+        dataObjeto.getDate() === dia &&
+        dataObjeto.getHours() === hora &&
+        dataObjeto.getMinutes() === minuto &&
+        dataObjeto.getSeconds() === segundo;
+
+    if (!dataValida) {
+        throw new ErroAplicacao(
+            'A data ou o horário informado é inválido.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    return String(data).replace('T', ' ');
+    if (dataObjeto <= new Date()) {
+        throw new ErroAplicacao(
+            'A data agendada deve ser futura.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
+    return data;
 }
+
 
 function validarObservacoes(observacoes) {
     if (
@@ -83,10 +118,10 @@ function validarObservacoes(observacoes) {
         observacoes !== null &&
         typeof observacoes !== 'string'
     ) {
-        throw new Error('As observações devem ser um texto.');
+        throw new ErroAplicacao('As observações devem ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
-    return observacoes || null;
+    return observacoes?.trim() || null;
 }
 
 function validarDadosAcao(dados) {
@@ -95,7 +130,7 @@ function validarDadosAcao(dados) {
         typeof dados !== 'object' ||
         Array.isArray(dados)
     ) {
-        throw new Error('Os dados do pedido são inválidos.');
+        throw new ErroAplicacao('Os dados do pedido são inválidos.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     return dados;
@@ -105,7 +140,7 @@ function validarValorTotal(valor) {
     const numero = Number(valor);
 
     if (!Number.isFinite(numero) || numero <= 0) {
-        throw new Error('O valor informado deve ser maior que zero.');
+        throw new ErroAplicacao('O valor informado deve ser maior que zero.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     return Number(numero.toFixed(2));
@@ -115,15 +150,11 @@ async function obterColaborador(usuarioId) {
     const colaborador = await colaboradorModel.buscarPorUsuarioId(usuarioId);
 
     if (!colaborador) {
-        throw new Error('Perfil de colaborador não encontrado.');
+        throw new ErroAplicacao('Perfil de colaborador não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
     }
 
     return colaborador;
 }
-
-// ==========================================
-// CRIAR PEDIDO
-// ==========================================
 
 async function criarPedido(usuarioId, dados) {
     const clienteId = validarId(
@@ -136,7 +167,7 @@ async function criarPedido(usuarioId, dados) {
         typeof dados !== 'object' ||
         Array.isArray(dados)
     ) {
-        throw new Error('Os dados do pedido são inválidos.');
+        throw new ErroAplicacao('Os dados do pedido são inválidos.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     const servicoId = validarId(
@@ -155,7 +186,7 @@ async function criarPedido(usuarioId, dados) {
     const servico = await servicoModel.buscarAtivoPorId(servicoId);
 
     if (!servico) {
-        throw new Error('Serviço não encontrado ou indisponível.');
+        throw new ErroAplicacao('Serviço não encontrado ou indisponível.', CODIGOS_ERRO.NAO_ENCONTRADO);
     }
 
     const endereco = await enderecoModel.buscarPorIdDoUsuario(
@@ -164,7 +195,7 @@ async function criarPedido(usuarioId, dados) {
     );
 
     if (!endereco) {
-        throw new Error('Endereço não encontrado ou indisponível.');
+        throw new ErroAplicacao('Endereço não encontrado ou indisponível.', CODIGOS_ERRO.NAO_ENCONTRADO);
     }
 
     const colaboradorId = validarId(
@@ -178,7 +209,7 @@ async function criarPedido(usuarioId, dados) {
         valorTotal = Number(servico.preco);
 
         if (!Number.isFinite(valorTotal) || valorTotal <= 0) {
-            throw new Error('O preço do serviço é inválido.');
+            throw new ErroAplicacao('O preço do serviço é inválido.', CODIGOS_ERRO.ERRO_VALIDACAO);
         }
     }
 
@@ -215,10 +246,6 @@ async function criarPedido(usuarioId, dados) {
     return await pedidoModel.buscarPorId(pedidoId);
 }
 
-// ==========================================
-// CONSULTAS DO CLIENTE
-// ==========================================
-
 async function listarMeusPedidosCliente(usuarioId) {
     const clienteId = validarId(
         usuarioId,
@@ -245,15 +272,11 @@ async function buscarMeuPedidoCliente(usuarioId, pedidoId) {
     );
 
     if (!pedido) {
-        throw new Error('Pedido não encontrado.');
+        throw new ErroAplicacao('Pedido não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
     }
 
     return pedido;
 }
-
-// ==========================================
-// CONSULTAS DO COLABORADOR
-// ==========================================
 
 async function listarMeusPedidosColaborador(usuarioId) {
     const idUsuario = validarId(
@@ -285,15 +308,11 @@ async function buscarMeuPedidoColaborador(usuarioId, pedidoId) {
     );
 
     if (!pedido) {
-        throw new Error('Pedido não encontrado.');
+        throw new ErroAplicacao('Pedido não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
     }
 
     return pedido;
 }
-
-// ==========================================
-// HISTÓRICO DO PEDIDO
-// ==========================================
 
 async function listarHistoricoPedido(usuarioId, pedidoId, tipoUsuario) {
     const idUsuario = validarId(
@@ -313,15 +332,11 @@ async function listarHistoricoPedido(usuarioId, pedidoId, tipoUsuario) {
         await buscarMeuPedidoColaborador(idUsuario, idPedido);
 
     } else {
-        throw new Error('Tipo de usuário não autorizado.');
+        throw new ErroAplicacao('Tipo de usuário não autorizado.', CODIGOS_ERRO.NAO_AUTORIZADO);
     }
 
     return await pedidoStatusHistoricoModel.listarPorPedido(idPedido);
 }
-
-// ==========================================
-// ALTERAÇÃO DE STATUS
-// ==========================================
 
 async function executarTransicao(
     usuarioId,
@@ -350,14 +365,14 @@ async function executarTransicao(
 
     if (exigirColaborador) {
         if (tipoUsuario !== 'colaborador') {
-            throw new Error('Tipo de usuário não autorizado.');
+            throw new ErroAplicacao('Tipo de usuário não autorizado.', CODIGOS_ERRO.NAO_AUTORIZADO);
         }
 
         colaborador = await obterColaborador(idUsuario);
     }
 
     if (exigirCliente && tipoUsuario !== 'cliente') {
-        throw new Error('Tipo de usuário não autorizado.');
+        throw new ErroAplicacao('Tipo de usuário não autorizado.', CODIGOS_ERRO.NAO_AUTORIZADO);
     }
 
     const pedidoIdAtualizado = await executarTransacao(
@@ -368,21 +383,21 @@ async function executarTransicao(
             );
 
             if (!pedido) {
-                throw new Error('Pedido não encontrado.');
+                throw new ErroAplicacao('Pedido não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
             }
 
             if (
                 exigirColaborador &&
                 Number(pedido.colaborador_id) !== Number(colaborador.id)
             ) {
-                throw new Error('Pedido não encontrado.');
+                throw new ErroAplicacao('Pedido não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
             }
 
             if (
                 exigirCliente &&
                 Number(pedido.cliente_id) !== idUsuario
             ) {
-                throw new Error('Pedido não encontrado.');
+                throw new ErroAplicacao('Pedido não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
             }
 
             const statusPermitidos = Array.isArray(statusEsperado)
@@ -391,19 +406,20 @@ async function executarTransicao(
 
             if (!statusPermitidos.includes(pedido.status)) {
                 if (novoStatus === 'cancelado') {
-                    throw new Error(
-                        'Não é possível cancelar. O pedido precisa estar pendente ou aceito.'
+                    throw new ErroAplicacao(
+                        'Não é possível cancelar. O pedido precisa estar pendente ou aceito.',
+                        CODIGOS_ERRO.ERRO_VALIDACAO
                     );
                 }
 
-                throw new Error(
-                    `Não é possível realizar esta ação. O pedido precisa estar com status "${statusEsperado}".`
+                throw new ErroAplicacao(
+                    `Não é possível realizar esta ação. O pedido precisa estar com status "${statusPermitidos[0]}".`,
+                    CODIGOS_ERRO.ERRO_VALIDACAO
                 );
             }
 
             let valorTotal;
 
-            // Ao aceitar, verificar o preço do serviço.
             if (novoStatus === 'aceito') {
                 const [servicos] = await conexaoTransacao.execute(
                     `SELECT tipo_preco, preco
@@ -415,8 +431,9 @@ async function executarTransicao(
                 const servico = servicos[0];
 
                 if (!servico) {
-                    throw new Error(
-                        'Serviço associado ao pedido não encontrado.'
+                    throw new ErroAplicacao(
+                        'Serviço associado ao pedido não encontrado.',
+                        CODIGOS_ERRO.NAO_ENCONTRADO
                     );
                 }
 
@@ -424,7 +441,10 @@ async function executarTransicao(
                     valorTotal = Number(servico.preco);
 
                     if (!Number.isFinite(valorTotal) || valorTotal <= 0) {
-                        throw new Error('O preço do serviço é inválido.');
+                        throw new ErroAplicacao(
+                            'O preço do serviço é inválido.',
+                            CODIGOS_ERRO.ERRO_VALIDACAO
+                        );
                     }
 
                 } else {
@@ -432,8 +452,9 @@ async function executarTransicao(
                         valorInformado === undefined ||
                         valorInformado === null
                     ) {
-                        throw new Error(
-                            'Informe o valor combinado para aceitar este pedido.'
+                        throw new ErroAplicacao(
+                            'Informe o valor combinado para aceitar este pedido.',
+                            CODIGOS_ERRO.ERRO_VALIDACAO
                         );
                     }
 
@@ -466,10 +487,6 @@ async function executarTransicao(
     return await pedidoModel.buscarPorId(pedidoIdAtualizado);
 }
 
-// ==========================================
-// ACEITAR PEDIDO
-// ==========================================
-
 async function aceitarPedido(usuarioId, pedidoId, dados = {}) {
     dados = validarDadosAcao(dados);
 
@@ -486,10 +503,6 @@ async function aceitarPedido(usuarioId, pedidoId, dados = {}) {
     );
 }
 
-// ==========================================
-// RECUSAR PEDIDO
-// ==========================================
-
 async function recusarPedido(usuarioId, pedidoId, dados = {}) {
     dados = validarDadosAcao(dados);
 
@@ -503,10 +516,6 @@ async function recusarPedido(usuarioId, pedidoId, dados = {}) {
         true
     );
 }
-
-// ==========================================
-// INICIAR SERVIÇO
-// ==========================================
 
 async function iniciarPedido(usuarioId, pedidoId, dados = {}) {
     dados = validarDadosAcao(dados);
@@ -522,10 +531,6 @@ async function iniciarPedido(usuarioId, pedidoId, dados = {}) {
     );
 }
 
-// ==========================================
-// CONCLUIR SERVIÇO
-// ==========================================
-
 async function concluirPedido(usuarioId, pedidoId, dados = {}) {
     dados = validarDadosAcao(dados);
 
@@ -539,10 +544,6 @@ async function concluirPedido(usuarioId, pedidoId, dados = {}) {
         true
     );
 }
-
-// ==========================================
-// CANCELAR PEDIDO
-// ==========================================
 
 async function cancelarPedido(usuarioId, pedidoId, dados = {}) {
     dados = validarDadosAcao(dados);

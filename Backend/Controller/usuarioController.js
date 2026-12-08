@@ -1,78 +1,7 @@
 
 const usuarioService = require('../services/usuarioServices.js');
 
-// ==========================================
-// TRATAMENTO DE ERROS
-// ==========================================
-
-function responderErro(res, erro, contexto) {
-    const mensagem = erro?.message || '';
-
-    const errosValidacao = [
-        'Nome, email e senha são obrigatórios.',
-        'O nome não pode estar vazio.',
-        'A senha deve ter pelo menos 8 caracteres.',
-        "Tipo de usuário inválido. Deve ser 'cliente' ou 'colaborador'.",
-        'Telefone inválido.',
-        'E-mail e senha são obrigatórios.',
-        'Dados de login inválidos.',
-        'Dados do perfil inválidos.',
-        'Informe pelo menos um campo para atualizar.',
-        'Nome inválido.',
-        'Email inválido.',
-        'O email não pode estar vazio.',
-        'O nome deve ter no máximo 120 caracteres.',
-        'O email deve ter no máximo 150 caracteres.',
-        'Todos os campos de senha são obrigatórios.',
-        'Dados de senha inválidos.',
-        'A nova senha deve ter pelo menos 8 caracteres.',
-        'A confirmação da nova senha não corresponde.',
-        'A nova senha deve ser diferente da senha atual.'
-    ];
-
-    if (errosValidacao.includes(mensagem)) {
-        return res.status(400).json({
-            mensagem
-        });
-    }
-
-    if (
-        mensagem === 'Email já cadastrado.'
-    ) {
-        return res.status(409).json({
-            mensagem
-        });
-    }
-
-    if (
-        mensagem === 'Usuário não encontrado.'
-    ) {
-        return res.status(404).json({
-            mensagem
-        });
-    }
-
-    if (
-        mensagem === 'E-mail ou senha inválidos.' ||
-        mensagem === 'A senha atual está incorreta.'
-    ) {
-        return res.status(401).json({
-            mensagem
-        });
-    }
-
-    if (mensagem === 'Usuário inativo.') {
-        return res.status(403).json({
-            mensagem
-        });
-    }
-
-    console.error(`${contexto}:`, erro);
-
-    return res.status(500).json({
-        mensagem: 'Erro interno ao processar a solicitação.'
-    });
-}
+const { tratarErro } = require('../Middleware/tratarErro.js');
 
 // ==========================================
 // CADASTRAR USUÁRIO
@@ -90,11 +19,7 @@ async function cadastrarUsuario(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(
-            res,
-            erro,
-            'ERRO AO CADASTRAR USUÁRIO'
-        );
+        return tratarErro(erro, res);
     }
 }
 
@@ -118,11 +43,7 @@ async function login(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(
-            res,
-            erro,
-            'ERRO AO REALIZAR LOGIN'
-        );
+        return tratarErro(erro, res);
     }
 }
 
@@ -142,11 +63,7 @@ async function buscarPerfil(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(
-            res,
-            erro,
-            'ERRO AO BUSCAR PERFIL'
-        );
+        return tratarErro(erro, res);
     }
 }
 
@@ -167,11 +84,7 @@ async function atualizarPerfil(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(
-            res,
-            erro,
-            'ERRO AO ATUALIZAR PERFIL'
-        );
+        return tratarErro(erro, res);
     }
 }
 
@@ -199,11 +112,7 @@ async function alterarSenha(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(
-            res,
-            erro,
-            'ERRO AO ALTERAR SENHA'
-        );
+        return tratarErro(erro, res);
     }
 }
 

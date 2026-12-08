@@ -1,5 +1,6 @@
-
 const avaliacaoServices = require('../services/avaliacaoServices.js');
+
+const { tratarErro } = require('../Middleware/tratarErro.js');
 
 async function cadastrarAvaliacao(req, res) {
     try {
@@ -21,38 +22,7 @@ async function cadastrarAvaliacao(req, res) {
         });
 
     } catch (erro) {
-        if (erro.message.includes('inválido')) {
-            return res.status(400).json({
-                mensagem: erro.message
-            });
-        }
-
-        if (erro.message.includes('não encontrado')) {
-            return res.status(404).json({
-                mensagem: erro.message
-            });
-        }
-
-        if (
-            erro.message.includes('autorizado') ||
-            erro.message.includes('concluídos')
-        ) {
-            return res.status(403).json({
-                mensagem: erro.message
-            });
-        }
-
-        if (erro.message.includes('já foi avaliado')) {
-            return res.status(409).json({
-                mensagem: erro.message
-            });
-        }
-
-        console.error('Erro ao cadastrar avaliação:', erro);
-
-        return res.status(500).json({
-            mensagem: 'Erro interno ao cadastrar avaliação.'
-        });
+        tratarErro(erro, res);
     }
 }
 
@@ -71,23 +41,7 @@ async function listarAvaliacoes(req, res) {
         });
 
     } catch (erro) {
-        if (erro.message.includes('inválido')) {
-            return res.status(400).json({
-                mensagem: erro.message
-            });
-        }
-
-        if (erro.message.includes('não encontrado')) {
-            return res.status(404).json({
-                mensagem: erro.message
-            });
-        }
-
-        console.error('Erro ao listar avaliações:', erro);
-
-        return res.status(500).json({
-            mensagem: 'Erro interno ao listar avaliações.'
-        });
+        tratarErro(erro, res);
     }
 }
 

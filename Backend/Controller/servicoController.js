@@ -1,60 +1,7 @@
 
 const servicoServices = require('../services/servicoServices.js');
 
-// Tratar erros conhecidos
-function tratarErro(res, erro, contexto) {
-    const errosValidacao = [
-        'ID inválido.',
-        'ID do usuário inválido.',
-        'ID do serviço inválido.',
-        'Categoria inválida.',
-        'O título do serviço é obrigatório.',
-        'O título deve ter no máximo 150 caracteres.',
-        'A descrição deve ser um texto.',
-        'Tipo de preço inválido.',
-        'Informe um preço válido e não negativo.',
-        'O termo de pesquisa deve ser um texto.',
-        'O limite deve estar entre 1 e 100.',
-        'O deslocamento é inválido.'
-    ];
-
-    if (errosValidacao.includes(erro.message)) {
-        return res.status(400).json({
-            mensagem: erro.message
-        });
-    }
-
-    if (erro.message === 'Perfil de colaborador não encontrado.') {
-        return res.status(403).json({
-            mensagem: erro.message
-        });
-    }
-
-    if (erro.message === 'Serviço não encontrado.') {
-        return res.status(404).json({
-            mensagem: erro.message
-        });
-    }
-
-    if (erro.message === 'Este serviço já está desativado.') {
-        return res.status(409).json({
-            mensagem: erro.message
-        });
-    }
-
-    // Categoria inexistente no banco de dados
-    if (erro.code === 'ER_NO_REFERENCED_ROW_2') {
-        return res.status(400).json({
-            mensagem: 'A categoria informada não existe.'
-        });
-    }
-
-    console.error(`ERRO AO ${contexto}:`, erro);
-
-    return res.status(500).json({
-        mensagem: 'Erro interno ao processar a solicitação do serviço.'
-    });
-}
+const { tratarErro } = require('../Middleware/tratarErro.js');
 
 // Cadastrar serviço
 async function cadastrar(req, res) {
@@ -72,7 +19,7 @@ async function cadastrar(req, res) {
         });
 
     } catch (erro) {
-        return tratarErro(res, erro, 'CADASTRAR SERVIÇO');
+        return tratarErro(erro, res);
     }
 }
 
@@ -92,7 +39,7 @@ async function listarMeus(req, res) {
         });
 
     } catch (erro) {
-        return tratarErro(res, erro, 'LISTAR SERVIÇOS DO COLABORADOR');
+        return tratarErro(erro, res);
     }
 }
 
@@ -113,7 +60,7 @@ async function buscarMeu(req, res) {
         });
 
     } catch (erro) {
-        return tratarErro(res, erro, 'BUSCAR SERVIÇO');
+        return tratarErro(erro, res);
     }
 }
 
@@ -135,7 +82,7 @@ async function atualizarMeu(req, res) {
         });
 
     } catch (erro) {
-        return tratarErro(res, erro, 'ATUALIZAR SERVIÇO');
+        return tratarErro(erro, res);
     }
 }
 
@@ -153,7 +100,7 @@ async function desativarMeu(req, res) {
         return res.status(200).json(resultado);
 
     } catch (erro) {
-        return tratarErro(res, erro, 'DESATIVAR SERVIÇO');
+        return tratarErro(erro, res);
     }
 }
 
@@ -178,7 +125,7 @@ async function listarDisponiveis(req, res) {
         });
 
     } catch (erro) {
-        return tratarErro(res, erro, 'LISTAR SERVIÇOS DISPONÍVEIS');
+        return tratarErro(erro, res);
     }
 }
 
@@ -197,7 +144,7 @@ async function buscarDisponivel(req, res) {
         });
 
     } catch (erro) {
-        return tratarErro(res, erro, 'BUSCAR SERVIÇO DISPONÍVEL');
+        return tratarErro(erro, res);
     }
 }
 

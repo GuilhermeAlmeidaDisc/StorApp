@@ -1,202 +1,272 @@
+
 const { conexao } = require('../connection/db.js');
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
+
+const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
 const usuarioModel = require('../Model/usuarioModel.js');
 const recuperacaoSenhaModel = require('../Model/recuperacaoSenhaModel.js');
 const emailServices = require('./emailServices.js');
 
 
-async function solicitarRecuperacao(email) {
-    if (!email) {
-        throw new Error('Informe o e-mail.');
+// Executar operações dentro de uma transação
+async function executarTransacao(callback) {
+    const conexaoTransacao = await conexao.getConnection();
+
+    let transacaoAtiva = false;
+
+    try {
+        await conexaoTransacao.beginTransaction();
+        transacaoAtiva = true;
+
+        const resultado = await callback(conexaoTransacao);
+
+        await conexaoTransacao.commit();
+        transacaoAtiva = false;
+
+        return resultado;
+
+    } catch (erro) {
+        if (transacaoAtiva) {
+            try {
+                await conexaoTransacao.rollback();
+            } catch (erroRollback) {
+                console.error('Erro ao executar rollback:', erroRollback);
+            }
+        }
+
+        throw erro;
+
+    } finally {
+        conexaoTransacao.release();
+    }
+}
+
+
+// Validar e normalizar e-mail
+function validarEmail(email) {
+    if (
+        typeof email !== 'string' ||
+        !email.trim()
+    ) {
+        throw new ErroAplicacao(
+            'Informe um e-mail válido.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    const usuario = await usuarioModel.buscarPorEmail(email);
+    return email.trim();
+}
+
+
+// Solicitar recuperação de senha
+async function solicitarRecuperacao(email) {
+    email = validarEmail(email);
 
     const mensagemPadrao = {
         mensagem: 'Se o e-mail estiver cadastrado, você receberá um código de recuperação.'
     };
 
-    if (!usuario || usuario.ativo !== 1) {
+    const usuario = await usuarioModel.buscarPorEmail(email);
+
+    if (!usuario || Number(usuario.ativo) !== 1) {
         return mensagemPadrao;
     }
 
-    // Gerar código numérico de 6 dígitos
     const codigo = crypto.randomInt(100000, 1000000).toString();
 
-    // Proteger o código
     const codigoHash = await bcrypt.hash(codigo, 10);
 
-    // Definir validade de 10 minutos
     const expiraEm = new Date(Date.now() + 10 * 60 * 1000)
         .toISOString()
         .slice(0, 19)
         .replace('T', ' ');
 
-    // Invalidar solicitações anteriores
-    await recuperacaoSenhaModel.invalidarAnteriores(usuario.id);
+    const recuperacaoId = await executarTransacao(
+        async (conexaoTransacao) => {
+            await recuperacaoSenhaModel.invalidarAnteriores(
+                usuario.id,
+                conexaoTransacao
+            );
 
-    // Criar nova solicitação
-    const recuperacaoId = await recuperacaoSenhaModel.criar(
-        usuario.id,
-        codigoHash,
-        expiraEm
+            return await recuperacaoSenhaModel.criar(
+                usuario.id,
+                codigoHash,
+                expiraEm,
+                conexaoTransacao
+            );
+        }
     );
 
     try {
-        // Enviar código por e-mail
         await emailServices.enviarCodigoRecuperacao(
             usuario.email,
             codigo
         );
 
     } catch (erro) {
-        // Invalidar código caso o envio falhe
-        await recuperacaoSenhaModel.marcarComoUsado(
-            recuperacaoId
-        );
+        try {
+            await recuperacaoSenhaModel.marcarComoUsado(
+                recuperacaoId
+            );
 
-        throw erro;
+        } catch (erroAtualizacao) {
+            console.error(
+                'Erro ao invalidar código após falha no envio:',
+                erroAtualizacao
+            );
+        }
+
+        throw new ErroAplicacao(
+            'Não foi possível enviar o e-mail de recuperação.',
+            CODIGOS_ERRO.ERRO_INTERNO
+        );
     }
 
     return mensagemPadrao;
 }
 
 
+// Redefinir senha
 async function redefinirSenha(email, codigo, novaSenha, confirmarSenha) {
-    if (!email || !codigo || !novaSenha || !confirmarSenha) {
-        throw new Error('Preencha todos os campos.');
+    email = validarEmail(email);
+
+    if (
+        typeof codigo !== 'string' ||
+        !/^\d{6}$/.test(codigo)
+    ) {
+        throw new ErroAplicacao(
+            'Código inválido ou expirado.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
+    if (
+        typeof novaSenha !== 'string' ||
+        typeof confirmarSenha !== 'string' ||
+        !novaSenha ||
+        !confirmarSenha
+    ) {
+        throw new ErroAplicacao(
+            'Preencha todos os campos.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     if (novaSenha.length < 8) {
-        throw new Error('A senha deve possuir pelo menos 8 caracteres.');
+        throw new ErroAplicacao(
+            'A senha deve possuir pelo menos 8 caracteres.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     if (novaSenha !== confirmarSenha) {
-        throw new Error('As senhas não coincidem.');
+        throw new ErroAplicacao(
+            'As senhas não coincidem.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    // Buscar usuário
     const usuario = await usuarioModel.buscarPorEmail(email);
 
-    if (!usuario || usuario.ativo !== 1) {
-        throw new Error('Código inválido ou expirado.');
+    if (!usuario || Number(usuario.ativo) !== 1) {
+        throw new ErroAplicacao(
+            'Código inválido ou expirado.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    // Gerar hash antes de iniciar a transação
     const senhaHash = await bcrypt.hash(novaSenha, 10);
 
-    let conexaoTransacao;
-    let transacaoAtiva = false;
+    const resultado = await executarTransacao(
+        async (conexaoTransacao) => {
+            const recuperacao =
+                await recuperacaoSenhaModel.buscarUltimoParaAtualizar(
+                    usuario.id,
+                    conexaoTransacao
+                );
 
-    try {
-        // Obter conexão exclusiva
-        conexaoTransacao = await conexao.getConnection();
+            if (!recuperacao) {
+                return {
+                    sucesso: false
+                };
+            }
 
-        // Iniciar transação
-        await conexaoTransacao.beginTransaction();
-        transacaoAtiva = true;
+            const expirado =
+                await recuperacaoSenhaModel.codigoExpiradoNaTransacao(
+                    recuperacao.id,
+                    conexaoTransacao
+                );
 
-        // Buscar e bloquear o código
-        const recuperacao =
-            await recuperacaoSenhaModel.buscarUltimoParaAtualizar(
+            if (expirado) {
+                await recuperacaoSenhaModel.marcarComoUsadoNaTransacao(
+                    recuperacao.id,
+                    conexaoTransacao
+                );
+
+                return {
+                    sucesso: false
+                };
+            }
+
+            if (Number(recuperacao.tentativas) >= 5) {
+                await recuperacaoSenhaModel.marcarComoUsadoNaTransacao(
+                    recuperacao.id,
+                    conexaoTransacao
+                );
+
+                return {
+                    sucesso: false
+                };
+            }
+
+            const codigoValido = await bcrypt.compare(
+                codigo,
+                recuperacao.codigo_hash
+            );
+
+            await recuperacaoSenhaModel.incrementarTentativasNaTransacao(
+                recuperacao.id,
+                conexaoTransacao
+            );
+
+            if (!codigoValido) {
+                return {
+                    sucesso: false
+                };
+            }
+
+            await usuarioModel.atualizarSenhaNaTransacao(
                 usuario.id,
+                senhaHash,
                 conexaoTransacao
             );
 
-        if (!recuperacao) {
-            throw new Error('Código inválido ou expirado.');
-        }
-
-        // Verificar expiração dentro da transação
-        const expirado =
-            await recuperacaoSenhaModel.codigoExpiradoNaTransacao(
-                recuperacao.id,
-                conexaoTransacao
-            );
-
-        if (expirado) {
             await recuperacaoSenhaModel.marcarComoUsadoNaTransacao(
                 recuperacao.id,
                 conexaoTransacao
             );
 
-            await conexaoTransacao.commit();
-            transacaoAtiva = false;
-
-            throw new Error('Código inválido ou expirado.');
+            return {
+                sucesso: true
+            };
         }
+    );
 
-        // Verificar limite de tentativas
-        if (recuperacao.tentativas >= 5) {
-            await recuperacaoSenhaModel.marcarComoUsadoNaTransacao(
-                recuperacao.id,
-                conexaoTransacao
-            );
-
-            await conexaoTransacao.commit();
-            transacaoAtiva = false;
-
-            throw new Error('Código inválido ou expirado.');
-        }
-
-        // Comparar código informado com o hash armazenado
-        const codigoValido = await bcrypt.compare(
-            codigo,
-            recuperacao.codigo_hash
+    if (!resultado.sucesso) {
+        throw new ErroAplicacao(
+            'Código inválido ou expirado.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
         );
-
-        // Registrar tentativa
-        await recuperacaoSenhaModel.incrementarTentativasNaTransacao(
-            recuperacao.id,
-            conexaoTransacao
-        );
-
-        // Código incorreto
-        if (!codigoValido) {
-            await conexaoTransacao.commit();
-            transacaoAtiva = false;
-
-            throw new Error('Código inválido ou expirado.');
-        }
-
-        // Atualizar senha usando a mesma conexão
-        await usuarioModel.atualizarSenhaNaTransacao(
-            usuario.id,
-            senhaHash,
-            conexaoTransacao
-        );
-
-        // Invalidar código de recuperação
-        await recuperacaoSenhaModel.marcarComoUsadoNaTransacao(
-            recuperacao.id,
-            conexaoTransacao
-        );
-
-        // Confirmar todas as alterações
-        await conexaoTransacao.commit();
-        transacaoAtiva = false;
-
-        return {
-            mensagem: 'Senha redefinida com sucesso.'
-        };
-
-    } catch (erro) {
-        // Desfazer alterações em caso de falha
-        if (transacaoAtiva) {
-            await conexaoTransacao.rollback();
-        }
-
-        throw erro;
-
-    } finally {
-        // Liberar conexão
-        if (conexaoTransacao) {
-            conexaoTransacao.release();
-        }
     }
+
+    return {
+        mensagem: 'Senha redefinida com sucesso.'
+    };
 }
+
+
 module.exports = {
     solicitarRecuperacao,
     redefinirSenha

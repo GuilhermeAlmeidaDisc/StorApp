@@ -1,7 +1,25 @@
+const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
 const colaboradorModel = require('../Model/colaboradorModel.js');
 
+function validarId(id, campo = 'ID') {
+    if (id === undefined || id === null || String(id).trim() === '' || !Number.isInteger(Number(id)) || Number(id) <= 0) {
+        throw new ErroAplicacao(
+            `${campo} inválido.`,
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
+    return Number(id);
+}
 async function cadastrarPerfil(dados, conexaoTransacao) {
+    if (!dados || typeof dados !== 'object' || Array.isArray(dados)) {
+        throw new ErroAplicacao(
+            'Dados do perfil inválidos.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
     const {
         usuario_id,
         bio,
@@ -9,24 +27,28 @@ async function cadastrarPerfil(dados, conexaoTransacao) {
         uf
     } = dados;
 
-    if (!Number.isInteger(usuario_id) || usuario_id <= 0) {
-        throw new Error('ID do usuário inválido.');
-    }
+    validarId(usuario_id, 'ID do usuário');
 
     if (!conexaoTransacao) {
-        throw new Error('Conexão da transação não fornecida.');
+        throw new ErroAplicacao('Conexão da transação não fornecida.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     if (bio !== undefined && bio !== null && typeof bio !== 'string') {
-        throw new Error('A biografia deve ser um texto.');
+        throw new ErroAplicacao('A biografia deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     if (cidade !== undefined && cidade !== null && typeof cidade !== 'string') {
-        throw new Error('A cidade deve ser um texto.');
+        throw new ErroAplicacao('A cidade deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     if (uf !== undefined && uf !== null && typeof uf !== 'string') {
-        throw new Error('A UF deve ser um texto.');
+        throw new ErroAplicacao('A UF deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
+    }
+    if (ufTratada && !/^[A-Z]{2}$/.test(ufTratada)) {
+        throw new ErroAplicacao(
+            'A UF deve conter exatamente duas letras.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     const bioTratada = bio?.trim() || null;
@@ -34,11 +56,11 @@ async function cadastrarPerfil(dados, conexaoTransacao) {
     const ufTratada = uf?.trim().toUpperCase() || null;
 
     if (cidadeTratada && cidadeTratada.length > 80) {
-        throw new Error('A cidade deve ter no máximo 80 caracteres.');
+        throw new ErroAplicacao('A cidade deve ter no máximo 80 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     if (ufTratada && ufTratada.length !== 2) {
-        throw new Error('A UF deve possuir exatamente 2 caracteres.');
+        throw new ErroAplicacao('A UF deve possuir exatamente 2 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     const idColaborador = await colaboradorModel.cadastrar(
@@ -62,14 +84,12 @@ async function cadastrarPerfil(dados, conexaoTransacao) {
 
 
 async function buscarMeuPerfil(usuarioId) {
-    if (!Number.isInteger(usuarioId) || usuarioId <= 0) {
-        throw new Error('ID do usuário inválido.');
-    }
+    validarId(usuarioId, 'ID do usuário');
 
     const colaborador = await colaboradorModel.buscarPorUsuarioId(usuarioId);
 
     if (!colaborador) {
-        throw new Error('Perfil de colaborador não encontrado.');
+        throw new ErroAplicacao('Perfil de colaborador não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
     }
 
     return colaborador;
@@ -77,8 +97,13 @@ async function buscarMeuPerfil(usuarioId) {
 
 
 async function atualizarMeuPerfil(usuarioId, dados) {
-    if (!Number.isInteger(usuarioId) || usuarioId <= 0) {
-        throw new Error('ID do usuário inválido.');
+    validarId(usuarioId, 'ID do usuário');
+
+    if (!dados || typeof dados !== 'object' || Array.isArray(dados)) {
+        throw new ErroAplicacao(
+            'Dados do perfil inválidos.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     const { bio, cidade, uf } = dados;
@@ -88,7 +113,7 @@ async function atualizarMeuPerfil(usuarioId, dados) {
         bio !== null &&
         typeof bio !== 'string'
     ) {
-        throw new Error('A biografia deve ser um texto.');
+        throw new ErroAplicacao('A biografia deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     if (
@@ -96,7 +121,7 @@ async function atualizarMeuPerfil(usuarioId, dados) {
         cidade !== null &&
         typeof cidade !== 'string'
     ) {
-        throw new Error('A cidade deve ser um texto.');
+        throw new ErroAplicacao('A cidade deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     if (
@@ -104,7 +129,7 @@ async function atualizarMeuPerfil(usuarioId, dados) {
         uf !== null &&
         typeof uf !== 'string'
     ) {
-        throw new Error('A UF deve ser um texto.');
+        throw new ErroAplicacao('A UF deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     const bioTratada = bio?.trim() || null;
@@ -112,11 +137,17 @@ async function atualizarMeuPerfil(usuarioId, dados) {
     const ufTratada = uf?.trim().toUpperCase() || null;
 
     if (cidadeTratada && cidadeTratada.length > 80) {
-        throw new Error('A cidade deve ter no máximo 80 caracteres.');
+        throw new ErroAplicacao('A cidade deve ter no máximo 80 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
     if (ufTratada && ufTratada.length !== 2) {
-        throw new Error('A UF deve possuir exatamente 2 caracteres.');
+        throw new ErroAplicacao('A UF deve possuir exatamente 2 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
+    }
+    if (ufTratada && !/^[A-Z]{2}$/.test(ufTratada)) {
+        throw new ErroAplicacao(
+            'A UF deve conter exatamente duas letras.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     const colaboradorExistente = await colaboradorModel.buscarPorUsuarioId(
@@ -124,7 +155,7 @@ async function atualizarMeuPerfil(usuarioId, dados) {
     );
 
     if (!colaboradorExistente) {
-        throw new Error('Perfil de colaborador não encontrado.');
+        throw new ErroAplicacao('Perfil de colaborador não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
     }
 
     await colaboradorModel.atualizarPerfil(

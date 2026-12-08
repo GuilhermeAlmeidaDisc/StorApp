@@ -1,52 +1,7 @@
 
 const pedidoServices = require('../services/pedidoServices.js');
 
-function responderErro(res, erro, contexto) {
-    const errosValidacao = [
-        'ID do cliente inválido.',
-        'ID do usuário inválido.',
-        'ID do serviço inválido.',
-        'ID do endereço inválido.',
-        'ID do colaborador inválido.',
-        'ID do pedido inválido.',
-        'A data agendada é obrigatória.',
-        'A data agendada é inválida.',
-        'A data agendada deve ser futura.',
-        'As observações devem ser um texto.',
-        'Os dados do pedido são inválidos.',
-        'O preço do serviço é inválido.',
-        'O valor informado deve ser maior que zero.',
-        'Informe o valor combinado para aceitar este pedido.'
-    ];
-
-    if (errosValidacao.includes(erro.message)) {
-        return res.status(400).json({ mensagem: erro.message });
-    }
-
-    if (
-        erro.message === 'Serviço não encontrado ou indisponível.' ||
-        erro.message === 'Endereço não encontrado ou indisponível.' ||
-        erro.message === 'Pedido não encontrado.' ||
-        erro.message === 'Perfil de colaborador não encontrado.' ||
-        erro.message === 'Serviço associado ao pedido não encontrado.'
-    ) {
-        return res.status(404).json({ mensagem: erro.message });
-    }
-
-    if (
-        erro.message === 'Tipo de usuário não autorizado.' ||
-        erro.message.startsWith('Não é possível realizar esta ação.') ||
-        erro.message.startsWith('Somente pedidos pendentes ou aceitos')
-    ) {
-        return res.status(403).json({ mensagem: erro.message });
-    }
-
-    console.error(`${contexto}:`, erro);
-
-    return res.status(500).json({
-        mensagem: 'Erro interno ao processar a solicitação.'
-    });
-}
+const { tratarErro } = require('../Middleware/tratarErro.js');
 
 // ==========================================
 // CRIAR PEDIDO
@@ -56,7 +11,7 @@ async function criar(req, res) {
     try {
         const pedido = await pedidoServices.criarPedido(
             req.usuario.id,
-            req.body
+            req.body || {}
         );
 
         return res.status(201).json({
@@ -65,7 +20,7 @@ async function criar(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(res, erro, 'ERRO AO CRIAR PEDIDO');
+        return tratarErro(erro, res);
     }
 }
 
@@ -86,7 +41,7 @@ async function listarMeusCliente(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(res, erro, 'ERRO AO LISTAR PEDIDOS DO CLIENTE');
+        return tratarErro(erro, res);
     }
 }
 
@@ -103,7 +58,7 @@ async function buscarMeuCliente(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(res, erro, 'ERRO AO BUSCAR PEDIDO DO CLIENTE');
+        return tratarErro(erro, res);
     }
 }
 
@@ -124,11 +79,7 @@ async function listarMeusColaborador(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(
-            res,
-            erro,
-            'ERRO AO LISTAR PEDIDOS DO COLABORADOR'
-        );
+        return tratarErro(erro, res);
     }
 }
 
@@ -145,11 +96,7 @@ async function buscarMeuColaborador(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(
-            res,
-            erro,
-            'ERRO AO BUSCAR PEDIDO DO COLABORADOR'
-        );
+        return tratarErro(erro, res);
     }
 }
 
@@ -172,7 +119,7 @@ async function listarHistorico(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(res, erro, 'ERRO AO BUSCAR HISTÓRICO');
+        return tratarErro(erro, res);
     }
 }
 
@@ -185,7 +132,7 @@ async function aceitar(req, res) {
         const pedido = await pedidoServices.aceitarPedido(
             req.usuario.id,
             req.params.id,
-            req.body
+            req.body || {}
         );
 
         return res.status(200).json({
@@ -194,7 +141,7 @@ async function aceitar(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(res, erro, 'ERRO AO ACEITAR PEDIDO');
+        return tratarErro(erro, res);
     }
 }
 
@@ -203,7 +150,7 @@ async function recusar(req, res) {
         const pedido = await pedidoServices.recusarPedido(
             req.usuario.id,
             req.params.id,
-            req.body
+            req.body || {}
         );
 
         return res.status(200).json({
@@ -212,7 +159,7 @@ async function recusar(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(res, erro, 'ERRO AO RECUSAR PEDIDO');
+        return tratarErro(erro, res);
     }
 }
 
@@ -221,7 +168,7 @@ async function iniciar(req, res) {
         const pedido = await pedidoServices.iniciarPedido(
             req.usuario.id,
             req.params.id,
-            req.body
+            req.body || {}
         );
 
         return res.status(200).json({
@@ -230,7 +177,7 @@ async function iniciar(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(res, erro, 'ERRO AO INICIAR PEDIDO');
+        return tratarErro(erro, res);
     }
 }
 
@@ -239,7 +186,7 @@ async function concluir(req, res) {
         const pedido = await pedidoServices.concluirPedido(
             req.usuario.id,
             req.params.id,
-            req.body
+            req.body || {}
         );
 
         return res.status(200).json({
@@ -248,7 +195,7 @@ async function concluir(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(res, erro, 'ERRO AO CONCLUIR PEDIDO');
+        return tratarErro(erro, res);
     }
 }
 
@@ -257,7 +204,7 @@ async function cancelar(req, res) {
         const pedido = await pedidoServices.cancelarPedido(
             req.usuario.id,
             req.params.id,
-            req.body
+            req.body || {}
         );
 
         return res.status(200).json({
@@ -266,7 +213,7 @@ async function cancelar(req, res) {
         });
 
     } catch (erro) {
-        return responderErro(res, erro, 'ERRO AO CANCELAR PEDIDO');
+        return tratarErro(erro, res);
     }
 }
 

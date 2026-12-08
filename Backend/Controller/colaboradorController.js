@@ -1,6 +1,9 @@
 
 const colaboradorServices = require('../services/colaboradorServices.js');
 
+const { tratarErro } = require('../Middleware/tratarErro.js');
+
+// Buscar meu perfil profissional
 async function buscarMeuPerfil(req, res) {
     try {
         const usuarioId = req.usuario.id;
@@ -15,27 +18,11 @@ async function buscarMeuPerfil(req, res) {
         });
 
     } catch (erro) {
-        if (erro.message === 'ID do usuário inválido.') {
-            return res.status(400).json({
-                mensagem: erro.message
-            });
-        }
-
-        if (erro.message === 'Perfil de colaborador não encontrado.') {
-            return res.status(404).json({
-                mensagem: erro.message
-            });
-        }
-
-        console.error('ERRO AO BUSCAR PERFIL PROFISSIONAL:', erro);
-
-        return res.status(500).json({
-            mensagem: 'Erro interno ao buscar perfil profissional.'
-        });
+        return tratarErro(erro, res);
     }
 }
 
-
+// Atualizar meu perfil profissional
 async function atualizarMeuPerfil(req, res) {
     try {
         const usuarioId = req.usuario.id;
@@ -51,32 +38,7 @@ async function atualizarMeuPerfil(req, res) {
         });
 
     } catch (erro) {
-        const errosValidacao = [
-            'ID do usuário inválido.',
-            'A biografia deve ser um texto.',
-            'A cidade deve ser um texto.',
-            'A UF deve ser um texto.',
-            'A cidade deve ter no máximo 80 caracteres.',
-            'A UF deve possuir exatamente 2 caracteres.'
-        ];
-
-        if (errosValidacao.includes(erro.message)) {
-            return res.status(400).json({
-                mensagem: erro.message
-            });
-        }
-
-        if (erro.message === 'Perfil de colaborador não encontrado.') {
-            return res.status(404).json({
-                mensagem: erro.message
-            });
-        }
-
-        console.error('ERRO AO ATUALIZAR PERFIL PROFISSIONAL:', erro);
-
-        return res.status(500).json({
-            mensagem: 'Erro interno ao atualizar perfil profissional.'
-        });
+        return tratarErro(erro, res);
     }
 }
 

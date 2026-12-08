@@ -1,12 +1,93 @@
 
 const jwt = require('jsonwebtoken');
-const usuarioModel = require('../Model/usuarioModel.js');
 const bcrypt = require('bcrypt');
-const { conexao } = require('../connection/db.js');
+
+const usuarioModel = require('../Model/usuarioModel.js');
 const colaboradorServices = require('./colaboradorServices.js');
+const { conexao } = require('../connection/db.js');
+
+const {
+    ErroAplicacao,
+    CODIGOS_ERRO
+} = require('../Middleware/erros.js');
+
+// VALIDAR ID
+function validarId(id, campo = 'ID') {
+    if (
+        id === undefined ||
+        id === null ||
+        typeof id === 'boolean' ||
+        typeof id === 'object' ||
+        String(id).trim() === ''
+    ) {
+        throw new ErroAplicacao(
+            `${campo} inválido.`,
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
+    const idNumerico = Number(id);
+
+    if (!Number.isSafeInteger(idNumerico) || idNumerico <= 0) {
+        throw new ErroAplicacao(
+            `${campo} inválido.`,
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
+    return idNumerico;
+}
+
+// VALIDAR EMAIL
+function validarEmail(email) {
+    if (
+        typeof email !== 'string' ||
+        !email.trim() ||
+        email.trim().length > 150
+    ) {
+        throw new ErroAplicacao(
+            'Email inválido.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
+    const emailTratado = email.trim().toLowerCase();
+
+    const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!formatoEmail.test(emailTratado)) {
+        throw new ErroAplicacao(
+            'Informe um email válido.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
+    return emailTratado;
+}
+
+// VALIDAR SENHA
+function validarSenha(senha, campo = 'Senha') {
+    if (typeof senha !== 'string' || senha.length < 8) {
+        throw new ErroAplicacao(
+            `${campo} deve ter pelo menos 8 caracteres.`,
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+}
 
 // CADASTRAR USUÁRIO
 async function cadastrarUsuario(dados) {
+    if (
+        !dados ||
+        typeof dados !== 'object' ||
+        Array.isArray(dados)
+    ) {
+        throw new ErroAplicacao(
+            'Dados do cadastro inválidos.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
     const {
         nome,
         email,
@@ -20,22 +101,32 @@ async function cadastrarUsuario(dados) {
 
     if (
         typeof nome !== 'string' ||
-        typeof email !== 'string' ||
         typeof senha !== 'string'
     ) {
-        throw new Error('Nome, email e senha são obrigatórios.');
+        throw new ErroAplicacao(
+            'Nome, email e senha são obrigatórios.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     const nomeTratado = nome.trim();
-    const emailTratado = email.trim().toLowerCase();
+    const emailTratado = validarEmail(email);
 
     if (!nomeTratado) {
-        throw new Error('O nome não pode estar vazio.');
+        throw new ErroAplicacao(
+            'O nome não pode estar vazio.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    if (senha.length < 8) {
-        throw new Error('A senha deve ter pelo menos 8 caracteres.');
+    if (nomeTratado.length > 120) {
+        throw new ErroAplicacao(
+            'O nome deve ter no máximo 120 caracteres.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
+
+    validarSenha(senha);
 
     const tiposPermitidos = ['cliente', 'colaborador'];
     const tipoUsuario = tipo || 'cliente';
@@ -44,8 +135,9 @@ async function cadastrarUsuario(dados) {
         typeof tipoUsuario !== 'string' ||
         !tiposPermitidos.includes(tipoUsuario)
     ) {
-        throw new Error(
-            "Tipo de usuário inválido. Deve ser 'cliente' ou 'colaborador'."
+        throw new ErroAplicacao(
+            "Tipo de usuário inválido. Deve ser 'cliente' ou 'colaborador'.",
+            CODIGOS_ERRO.ERRO_VALIDACAO
         );
     }
 
@@ -54,26 +146,40 @@ async function cadastrarUsuario(dados) {
         telefone !== null &&
         typeof telefone !== 'string'
     ) {
-        throw new Error('Telefone inválido.');
+        throw new ErroAplicacao(
+            'Telefone inválido.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    const usuarioExistente = await usuarioModel.buscarPorEmail(emailTratado);
+    const telefoneTratado = telefone?.trim() || null;
+
+    const usuarioExistente = await usuarioModel.buscarPorEmail(
+        emailTratado
+    );
 
     if (usuarioExistente) {
-        throw new Error('Email já cadastrado.');
+        throw new ErroAplicacao(
+            'Email já cadastrado.',
+            CODIGOS_ERRO.CONFLITO
+        );
     }
 
     const senhaHash = await bcrypt.hash(senha, 10);
+
     const conexaoTransacao = await conexao.getConnection();
+
+    let transacaoIniciada = false;
 
     try {
         await conexaoTransacao.beginTransaction();
+        transacaoIniciada = true;
 
         const novoUsuario = {
             nome: nomeTratado,
             email: emailTratado,
             senha_hash: senhaHash,
-            telefone: telefone?.trim() || null,
+            telefone: telefoneTratado,
             tipo: tipoUsuario
         };
 
@@ -97,6 +203,7 @@ async function cadastrarUsuario(dados) {
         }
 
         await conexaoTransacao.commit();
+        transacaoIniciada = false;
 
         return {
             id: idUsuario,
@@ -108,10 +215,22 @@ async function cadastrarUsuario(dados) {
         };
 
     } catch (erro) {
-        try {
-            await conexaoTransacao.rollback();
-        } catch (erroRollback) {
-            console.error('ERRO AO DESFAZER TRANSAÇÃO:', erroRollback);
+        if (transacaoIniciada) {
+            try {
+                await conexaoTransacao.rollback();
+            } catch (erroRollback) {
+                console.error(
+                    'Erro ao desfazer transação:',
+                    erroRollback
+                );
+            }
+        }
+
+        if (erro.code === 'ER_DUP_ENTRY') {
+            throw new ErroAplicacao(
+                'Email já cadastrado.',
+                CODIGOS_ERRO.CONFLITO
+            );
         }
 
         throw erro;
@@ -123,23 +242,34 @@ async function cadastrarUsuario(dados) {
 
 // LOGIN
 async function loginUsuario(email, senha) {
-    if (!email || !senha) {
-        throw new Error('E-mail e senha são obrigatórios.');
+    if (
+        typeof email !== 'string' ||
+        typeof senha !== 'string' ||
+        !email.trim() ||
+        !senha
+    ) {
+        throw new ErroAplicacao(
+            'E-mail e senha são obrigatórios.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    if (typeof email !== 'string' || typeof senha !== 'string') {
-        throw new Error('Dados de login inválidos.');
-    }
+    const emailTratado = validarEmail(email);
 
-    const emailTratado = email.trim().toLowerCase();
     const usuario = await usuarioModel.buscarPorEmail(emailTratado);
 
     if (!usuario) {
-        throw new Error('E-mail ou senha inválidos.');
+        throw new ErroAplicacao(
+            'E-mail ou senha inválidos.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     if (Number(usuario.ativo) !== 1) {
-        throw new Error('Usuário inativo.');
+        throw new ErroAplicacao(
+            'Usuário inativo.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     const senhaValida = await bcrypt.compare(
@@ -148,7 +278,14 @@ async function loginUsuario(email, senha) {
     );
 
     if (!senhaValida) {
-        throw new Error('E-mail ou senha inválidos.');
+        throw new ErroAplicacao(
+            'E-mail ou senha inválidos.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
+    if (!process.env.JWT_SECRET) {
+        throw new Error('JWT_SECRET não configurado.');
     }
 
     const token = jwt.sign(
@@ -176,10 +313,15 @@ async function loginUsuario(email, senha) {
 
 // BUSCAR PERFIL
 async function buscarPerfil(id) {
-    const usuario = await usuarioModel.buscarPorId(id);
+    const usuarioId = validarId(id, 'ID do usuário');
+
+    const usuario = await usuarioModel.buscarPorId(usuarioId);
 
     if (!usuario) {
-        throw new Error('Usuário não encontrado.');
+        throw new ErroAplicacao(
+            'Usuário não encontrado.',
+            CODIGOS_ERRO.NAO_ENCONTRADO
+        );
     }
 
     return usuario;
@@ -187,12 +329,17 @@ async function buscarPerfil(id) {
 
 // ATUALIZAR PERFIL
 async function atualizarPerfil(id, dados) {
+    const usuarioId = validarId(id, 'ID do usuário');
+
     if (
         !dados ||
         typeof dados !== 'object' ||
         Array.isArray(dados)
     ) {
-        throw new Error('Dados do perfil inválidos.');
+        throw new ErroAplicacao(
+            'Dados do perfil inválidos.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     const { nome, email, telefone } = dados;
@@ -202,21 +349,30 @@ async function atualizarPerfil(id, dados) {
         email === undefined &&
         telefone === undefined
     ) {
-        throw new Error('Informe pelo menos um campo para atualizar.');
+        throw new ErroAplicacao(
+            'Informe pelo menos um campo para atualizar.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     if (
         nome !== undefined &&
         typeof nome !== 'string'
     ) {
-        throw new Error('Nome inválido.');
+        throw new ErroAplicacao(
+            'Nome inválido.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     if (
         email !== undefined &&
         typeof email !== 'string'
     ) {
-        throw new Error('Email inválido.');
+        throw new ErroAplicacao(
+            'Email inválido.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     if (
@@ -224,13 +380,19 @@ async function atualizarPerfil(id, dados) {
         telefone !== null &&
         typeof telefone !== 'string'
     ) {
-        throw new Error('Telefone inválido.');
+        throw new ErroAplicacao(
+            'Telefone inválido.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    const usuario = await usuarioModel.buscarPorId(id);
+    const usuario = await usuarioModel.buscarPorId(usuarioId);
 
     if (!usuario) {
-        throw new Error('Usuário não encontrado.');
+        throw new ErroAplicacao(
+            'Usuário não encontrado.',
+            CODIGOS_ERRO.NAO_ENCONTRADO
+        );
     }
 
     const nomeTratado = nome !== undefined
@@ -238,82 +400,110 @@ async function atualizarPerfil(id, dados) {
         : usuario.nome;
 
     const emailTratado = email !== undefined
-        ? email.trim().toLowerCase()
+        ? validarEmail(email)
         : usuario.email;
 
     const telefoneTratado = telefone !== undefined
-        ? (telefone?.trim() || null)
+        ? telefone?.trim() || null
         : usuario.telefone;
 
     if (!nomeTratado) {
-        throw new Error('O nome não pode estar vazio.');
-    }
-
-    if (!emailTratado) {
-        throw new Error('O email não pode estar vazio.');
+        throw new ErroAplicacao(
+            'O nome não pode estar vazio.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     if (nomeTratado.length > 120) {
-        throw new Error('O nome deve ter no máximo 120 caracteres.');
-    }
-
-    if (emailTratado.length > 150) {
-        throw new Error('O email deve ter no máximo 150 caracteres.');
+        throw new ErroAplicacao(
+            'O nome deve ter no máximo 120 caracteres.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     if (email !== undefined) {
-        const usuarioEmail = await usuarioModel.buscarPorEmail(emailTratado);
+        const usuarioEmail = await usuarioModel.buscarPorEmail(
+            emailTratado
+        );
 
         if (
             usuarioEmail &&
-            Number(usuarioEmail.id) !== Number(id)
+            Number(usuarioEmail.id) !== usuarioId
         ) {
-            throw new Error('Email já cadastrado.');
+            throw new ErroAplicacao(
+                'Email já cadastrado.',
+                CODIGOS_ERRO.CONFLITO
+            );
         }
     }
 
-    await usuarioModel.atualizarPerfil(id, {
+    await usuarioModel.atualizarPerfil(usuarioId, {
         nome: nomeTratado,
         email: emailTratado,
         telefone: telefoneTratado
     });
 
-    return await usuarioModel.buscarPorId(id);
+    return await usuarioModel.buscarPorId(usuarioId);
 }
 
 // ALTERAR SENHA
-async function alterarSenha(id, senhaAtual, novaSenha, confirmarSenha) {
-    if (!senhaAtual || !novaSenha || !confirmarSenha) {
-        throw new Error('Todos os campos de senha são obrigatórios.');
-    }
+async function alterarSenha(
+    id,
+    senhaAtual,
+    novaSenha,
+    confirmarSenha
+) {
+    const usuarioId = validarId(id, 'ID do usuário');
 
     if (
         typeof senhaAtual !== 'string' ||
         typeof novaSenha !== 'string' ||
-        typeof confirmarSenha !== 'string'
+        typeof confirmarSenha !== 'string' ||
+        !senhaAtual ||
+        !novaSenha ||
+        !confirmarSenha
     ) {
-        throw new Error('Dados de senha inválidos.');
+        throw new ErroAplicacao(
+            'Todos os campos de senha são obrigatórios.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    if (novaSenha.length < 8) {
-        throw new Error('A nova senha deve ter pelo menos 8 caracteres.');
-    }
+    validarSenha(novaSenha, 'A nova senha');
 
     if (novaSenha !== confirmarSenha) {
-        throw new Error('A confirmação da nova senha não corresponde.');
+        throw new ErroAplicacao(
+            'A confirmação da nova senha não corresponde.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     if (senhaAtual === novaSenha) {
-        throw new Error('A nova senha deve ser diferente da senha atual.');
+        throw new ErroAplicacao(
+            'A nova senha deve ser diferente da senha atual.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    const usuario = await usuarioModel.buscarPorId(id);
+    const usuario = await usuarioModel.buscarPorId(usuarioId);
 
     if (!usuario) {
-        throw new Error('Usuário não encontrado.');
+        throw new ErroAplicacao(
+            'Usuário não encontrado.',
+            CODIGOS_ERRO.NAO_ENCONTRADO
+        );
     }
 
-    const usuarioCompleto = await usuarioModel.buscarPorEmail(usuario.email);
+    const usuarioCompleto = await usuarioModel.buscarPorEmail(
+        usuario.email
+    );
+
+    if (!usuarioCompleto) {
+        throw new ErroAplicacao(
+            'Usuário não encontrado.',
+            CODIGOS_ERRO.NAO_ENCONTRADO
+        );
+    }
 
     const senhaValida = await bcrypt.compare(
         senhaAtual,
@@ -321,12 +511,18 @@ async function alterarSenha(id, senhaAtual, novaSenha, confirmarSenha) {
     );
 
     if (!senhaValida) {
-        throw new Error('A senha atual está incorreta.');
+        throw new ErroAplicacao(
+            'A senha atual está incorreta.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     const senhaHash = await bcrypt.hash(novaSenha, 10);
 
-    await usuarioModel.atualizarSenha(id, senhaHash);
+    await usuarioModel.atualizarSenha(
+        usuarioId,
+        senhaHash
+    );
 
     return {
         mensagem: 'Senha alterada com sucesso.'

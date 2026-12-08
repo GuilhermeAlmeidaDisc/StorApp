@@ -4,4 +4,33 @@
 package_lock.json
 package.json
 
-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywidGlwbyI6ImNsaWVudGUiLCJpYXQiOjE3OTY0MDcyODMsImV4cCI6MTc5NjQ5MzY4M30.OrqZN8MxAIHNeWmVTFhPwCIk5SvlS2NIngzi1AGDwz4
+CREATE TABLE disponibilidades (
+    colaborador_id INT NOT NULL,
+    dia_semana ENUM(
+        'domingo',
+        'segunda',
+        'terca',
+        'quarta',
+        'quinta',
+        'sexta',
+        'sabado'
+    ) NOT NULL,
+
+    PRIMARY KEY (colaborador_id, dia_semana),
+
+    CONSTRAINT fk_disponibilidades_colaborador
+        FOREIGN KEY (colaborador_id)
+        REFERENCES colaboradores(id)
+        ON DELETE CASCADE
+);
+
+Garanta também que a coluna pedido_id na tabela avaliacoes tenha uma restrição UNIQUE. Assim, o próprio banco impede avaliações duplicadas para o mesmo pedido.
+
+SHOW INDEX FROM avaliacoes;
+
+ALTER TABLE avaliacoes
+ADD CONSTRAINT uk_avaliacoes_pedido UNIQUE (pedido_id);
+
+ALTER TABLE enderecos
+ADD COLUMN latitude DECIMAL(10,8) NULL,
+ADD COLUMN longitude DECIMAL(11,8) NULL;

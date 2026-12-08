@@ -14,6 +14,7 @@ const categoriaRoutes = require('../routers/categoriaRoutes.js');
 const enderecoRoutes = require('../routers/enderecoRoutes.js');
 const pedidoRoutes = require('../routers/pedidoRoutes.js');
 const avaliacaoRoutes = require('../routers/avaliacaoRoutes.js');
+const disponibilidadeRoutes = require('../routers/disponibilidadeRoutes.js');
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.use('/categorias', categoriaRoutes);
 app.use('/enderecos', enderecoRoutes);
 app.use('/pedidos', pedidoRoutes);
 app.use('/avaliacoes', avaliacaoRoutes);
+app.use('/disponibilidade', disponibilidadeRoutes);
 
 app.use((erro, req, res, next) => {
     console.error('ERRO INTERNO:', erro);

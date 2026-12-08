@@ -1,19 +1,28 @@
-
 const { conexao } = require('../connection/db.js');
+
+const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
 const avaliacaoModel = require('../Model/avaliacaoModel.js');
 const pedidoModel = require('../Model/pedidoModel.js');
 const colaboradorModel = require('../Model/colaboradorModel.js');
 
 function validarId(id, campo = 'ID') {
-    if (!Number.isInteger(Number(id)) || Number(id) <= 0) {
-        throw new Error(`${campo} inválido.`);
+    if (id === undefined || id === null || String(id).trim() === '' || !Number.isInteger(Number(id)) || Number(id) <= 0) {
+        throw new ErroAplicacao(
+            `${campo} inválido.`,
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
+
+    return Number(id);
 }
 
 async function cadastrarAvaliacao(dados, cliente_id) {
     if (!dados || typeof dados !== 'object' || Array.isArray(dados)) {
-        throw new Error('Dados da avaliação inválidos.');
+        throw new ErroAplicacao(
+            'Dados da avaliação inválidos.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     validarId(dados.pedido_id, 'ID do pedido');
@@ -25,7 +34,10 @@ async function cadastrarAvaliacao(dados, cliente_id) {
         dados.nota < 1 ||
         dados.nota > 5
     ) {
-        throw new Error('A nota da avaliação deve ser um número inteiro entre 1 e 5.');
+        throw new ErroAplicacao(
+            'A nota da avaliação deve ser um número inteiro entre 1 e 5.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     if (
@@ -33,7 +45,10 @@ async function cadastrarAvaliacao(dados, cliente_id) {
         dados.comentario !== null &&
         typeof dados.comentario !== 'string'
     ) {
-        throw new Error('O comentário da avaliação deve ser um texto.');
+        throw new ErroAplicacao(
+            'O comentário da avaliação deve ser um texto.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     const comentario = dados.comentario
@@ -41,21 +56,33 @@ async function cadastrarAvaliacao(dados, cliente_id) {
         : null;
 
     if (comentario && comentario.length > 400) {
-        throw new Error('O comentário da avaliação deve ter no máximo 400 caracteres.');
+        throw new ErroAplicacao(
+            'O comentário da avaliação deve ter no máximo 400 caracteres.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
     const pedido = await pedidoModel.buscarPorId(dados.pedido_id);
 
     if (!pedido) {
-        throw new Error('Pedido não encontrado.');
+        throw new ErroAplicacao(
+            'Pedido não encontrado.',
+            CODIGOS_ERRO.NAO_ENCONTRADO
+        );
     }
 
     if (Number(pedido.cliente_id) !== Number(cliente_id)) {
-        throw new Error('O cliente não está autorizado a avaliar este pedido.');
+        throw new ErroAplicacao(
+            'O cliente não está autorizado a avaliar este pedido.',
+            CODIGOS_ERRO.NAO_AUTORIZADO
+        );
     }
 
     if (pedido.status !== 'concluido') {
-        throw new Error('A avaliação só pode ser feita para pedidos concluídos.');
+        throw new ErroAplicacao(
+            'A avaliação só pode ser feita para pedidos concluídos.',
+            CODIGOS_ERRO.NAO_AUTORIZADO
+        );
     }
 
     const colaborador_id = pedido.colaborador_id;
@@ -75,7 +102,10 @@ async function cadastrarAvaliacao(dados, cliente_id) {
             );
 
         if (avaliacaoExistente) {
-            throw new Error('Este pedido já foi avaliado.');
+            throw new ErroAplicacao(
+                'Este pedido já possui uma avaliação.',
+                CODIGOS_ERRO.CONFLITO
+            );
         }
 
         const avaliacao = await avaliacaoModel.cadastrarAvaliacao(
@@ -126,7 +156,10 @@ async function listarAvaliacoes(colaborador_id) {
     const colaborador = await colaboradorModel.buscarPorId(colaborador_id);
 
     if (!colaborador) {
-        throw new Error('Colaborador não encontrado.');
+        throw new ErroAplicacao(
+            'Colaborador não encontrado.',
+            CODIGOS_ERRO.NAO_ENCONTRADO
+        );
     }
 
     return avaliacaoModel.listarAvaliacoes(colaborador_id);
@@ -135,13 +168,31 @@ async function listarAvaliacoes(colaborador_id) {
 async function buscarAvaliacaoPorId(id) {
     validarId(id, 'ID da avaliação');
 
-    return avaliacaoModel.buscarAvaliacaoPorId(id);
+    const avaliacao = await avaliacaoModel.buscarAvaliacaoPorId(id);
+
+    if (!avaliacao) {
+        throw new ErroAplicacao(
+            'Avaliação não encontrada.',
+            CODIGOS_ERRO.NAO_ENCONTRADO
+        );
+    }
+
+    return avaliacao;
 }
 
 async function buscarAvaliacaoPorPedido(pedido_id) {
     validarId(pedido_id, 'ID do pedido');
 
-    return avaliacaoModel.buscarAvaliacaoPorPedido(pedido_id);
+    const avaliacao = await avaliacaoModel.buscarAvaliacaoPorPedido(pedido_id);
+
+    if (!avaliacao) {
+        throw new ErroAplicacao(
+            'Avaliação não encontrada para o pedido especificado.',
+            CODIGOS_ERRO.NAO_ENCONTRADO
+        );
+    }
+
+    return avaliacao;
 }
 
 module.exports = {
