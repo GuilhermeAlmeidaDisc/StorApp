@@ -265,71 +265,150 @@ async function concluirConexao(code, state) {
 async function renovarTokens(colaboradorId) {
     validarConfiguracoes();
 
-    const conta =
-        await colaboradorContaGatewayModel.buscarPorColaboradorId(
-            Number(colaboradorId)
+    const id = Number(colaboradorId);
+
+    if (!Number.isInteger(id) || id <= 0) {
+        throw new Error('ID do colaborador inválido.');
+    }
+
+    const conexaoTransacao = await conexao.getConnection();
+    const nomeLock = `storapp:mp:refresh:${id}`;
+    let lockAdquirido = false;
+
+    try {
+        // Impede renovações simultâneas para o mesmo colaborador.
+        const [resultadoLock] = await conexaoTransacao.execute(
+            'SELECT GET_LOCK(?, 15) AS bloqueio',
+            [nomeLock]
         );
 
-    if (conta.length === 0 || !conta[0].conectado) {
-        throw new Error('Colaborador não possui conta conectada.');
-    }
-
-    const refreshToken = descriptografarToken(
-        conta[0].refresh_token
-    );
-
-    const dados = new URLSearchParams();
-
-    dados.set('client_id', CLIENT_ID);
-    dados.set('client_secret', CLIENT_SECRET);
-    dados.set('grant_type', 'refresh_token');
-    dados.set('refresh_token', refreshToken);
-
-    const resposta = await fetch(URL_TOKEN, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/x-www-form-urlencoded'
-        },
-        body: dados.toString()
-    });
-
-    const resultado = await resposta.json();
-
-    if (!resposta.ok) {
-        throw new Error(
-            resultado.message || 'Não foi possível renovar os tokens.'
-        );
-    }
-
-    if (!resultado.access_token || !resultado.refresh_token) {
-        throw new Error('Resposta de renovação incompleta.');
-    }
-
-    const novoAccessToken = criptografarToken(
-        resultado.access_token
-    );
-
-    const novoRefreshToken = criptografarToken(
-        resultado.refresh_token
-    );
-
-    const tokenExpiraEm = new Date(
-        Date.now() + Number(resultado.expires_in) * 1000
-    );
-
-    await colaboradorContaGatewayModel.atualizarTokens(
-        colaboradorId,
-        {
-            access_token: novoAccessToken,
-            refresh_token: novoRefreshToken,
-            token_expira_em: tokenExpiraEm
+        if (Number(resultadoLock[0]?.bloqueio) !== 1) {
+            throw new Error(
+                'Não foi possível obter o bloqueio para renovar os tokens.'
+            );
         }
-    );
 
-    return {
-        renovado: true,
-        token_expira_em: tokenExpiraEm
-    };
+        lockAdquirido = true;
+
+        // Buscar os tokens depois de obter o lock.
+        // Outra requisição pode ter renovado os tokens enquanto esta esperava.
+        const [contas] = await conexaoTransacao.execute(
+            `SELECT
+                access_token,
+                refresh_token,
+                token_expira_em,
+                conectado
+             FROM colaborador_contas_gateway
+             WHERE colaborador_id = ?
+             LIMIT 1`,
+            [id]
+        );
+
+        if (
+            contas.length === 0 ||
+            !contas[0].conectado ||
+            !contas[0].refresh_token
+        ) {
+            throw new Error(
+                'Colaborador não possui uma conta conectada com refresh token.'
+            );
+        }
+
+        const conta = contas[0];
+
+        // Se outro pedido já renovou o token, não renovar novamente.
+        const margemRenovacao = 5 * 60 * 1000;
+        const tokenAindaValido =
+            conta.token_expira_em &&
+            new Date(conta.token_expira_em).getTime() >
+                Date.now() + margemRenovacao;
+
+        if (tokenAindaValido) {
+            return {
+                renovado: false,
+                token_expira_em: conta.token_expira_em
+            };
+        }
+
+        const refreshToken = descriptografarToken(conta.refresh_token);
+
+        const dados = new URLSearchParams();
+        dados.set('client_id', CLIENT_ID);
+        dados.set('client_secret', CLIENT_SECRET);
+        dados.set('grant_type', 'refresh_token');
+        dados.set('refresh_token', refreshToken);
+
+        const resposta = await fetch(URL_TOKEN, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: dados.toString()
+        });
+
+        const resultado = await resposta.json().catch(() => ({}));
+
+        if (!resposta.ok) {
+            console.error('Erro ao renovar tokens no Mercado Pago:', {
+                status: resposta.status,
+                mensagem: resultado.message
+            });
+
+            throw new Error('Não foi possível renovar os tokens do Mercado Pago.');
+        }
+
+        if (
+            !resultado.access_token ||
+            !resultado.refresh_token ||
+            !Number.isFinite(Number(resultado.expires_in)) ||
+            Number(resultado.expires_in) <= 0
+        ) {
+            throw new Error('Resposta de renovação incompleta ou inválida.');
+        }
+
+        const novoAccessToken = criptografarToken(resultado.access_token);
+        const novoRefreshToken = criptografarToken(resultado.refresh_token);
+
+        const tokenExpiraEm = new Date(
+            Date.now() + Number(resultado.expires_in) * 1000
+        );
+
+        // Atualiza os tokens enquanto ainda mantém o lock.
+        await conexaoTransacao.execute(
+            `UPDATE colaborador_contas_gateway
+             SET access_token = ?,
+                 refresh_token = ?,
+                 token_expira_em = ?,
+                 atualizado_em = CURRENT_TIMESTAMP
+             WHERE colaborador_id = ?`,
+            [
+                novoAccessToken,
+                novoRefreshToken,
+                tokenExpiraEm,
+                id
+            ]
+        );
+
+        return {
+            renovado: true,
+            token_expira_em: tokenExpiraEm
+        };
+
+    } finally {
+        // Libera o lock mesmo se a consulta ou a renovação falhar.
+        if (lockAdquirido) {
+            try {
+                await conexaoTransacao.execute(
+                    'SELECT RELEASE_LOCK(?)',
+                    [nomeLock]
+                );
+            } catch (erro) {
+                console.error('Erro ao liberar lock de renovação:', erro.message);
+            }
+        }
+
+        conexaoTransacao.release();
+    }
 }
 
 
@@ -384,11 +463,37 @@ async function obterAccessToken(colaboradorId) {
     return accessToken;
 }
 
+async function desconectar(colaboradorId) {
+    const id = Number(colaboradorId);
+
+    if (!Number.isInteger(id) || id <= 0) {
+        throw new Error('ID do colaborador inválido.');
+    }
+
+    const [contas] =
+        await colaboradorContaGatewayModel.buscarPorColaboradorId(id);
+
+    if (contas.length === 0 || !contas[0].conectado) {
+        throw new Error('O colaborador não possui uma conta do Mercado Pago conectada.');
+    }
+
+    const resultado = await colaboradorContaGatewayModel.desconectar(id);
+
+    if (resultado.affectedRows === 0) {
+        throw new Error('Não foi possível desconectar a conta do Mercado Pago.');
+    }
+
+    return {
+        desconectado: true,
+        colaborador_id: id
+    };
+}
 
 module.exports = {
     iniciarConexao,
     validarState,
     concluirConexao,
     renovarTokens,
-    obterAccessToken
+    obterAccessToken,
+    desconectar
 };

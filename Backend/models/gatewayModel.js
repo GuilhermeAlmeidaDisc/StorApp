@@ -92,36 +92,98 @@ async function salvarOuAtualizar(dados) {
         token_expira_em
     } = dados;
 
-    const [resultado] = await conexao.execute(
-        `INSERT INTO colaborador_contas_gateway (
-            colaborador_id,
-            provedor,
-            id_conta_externa,
-            access_token,
-            refresh_token,
-            token_expira_em,
-            conectado
-        )
-        VALUES (?, ?, ?, ?, ?, ?, 1)
-        ON DUPLICATE KEY UPDATE
-            provedor = VALUES(provedor),
-            id_conta_externa = VALUES(id_conta_externa),
-            access_token = VALUES(access_token),
-            refresh_token = VALUES(refresh_token),
-            token_expira_em = VALUES(token_expira_em),
-            conectado = 1,
-            atualizado_em = CURRENT_TIMESTAMP;`,
-        [
-            colaborador_id,
-            provedor,
-            id_conta_externa,
-            access_token,
-            refresh_token,
-            token_expira_em
-        ]
-    );
+    const conexaoTransacao = await conexao.getConnection();
 
-    return resultado;
+    try {
+        await conexaoTransacao.beginTransaction();
+
+        // Verifica se a conta externa já pertence a outro colaborador.
+        const [contasExternas] = await conexaoTransacao.execute(
+            `SELECT colaborador_id
+             FROM colaborador_contas_gateway
+             WHERE provedor = ?
+               AND id_conta_externa = ?
+             LIMIT 1
+             FOR UPDATE`,
+            [provedor, id_conta_externa]
+        );
+
+        if (
+            contasExternas.length > 0 &&
+            Number(contasExternas[0].colaborador_id) !== Number(colaborador_id)
+        ) {
+            throw new Error(
+                'Esta conta do Mercado Pago já está vinculada a outro colaborador.'
+            );
+        }
+
+        // Atualiza a conta do colaborador, caso já exista.
+        const [contasColaborador] = await conexaoTransacao.execute(
+            `SELECT id
+             FROM colaborador_contas_gateway
+             WHERE colaborador_id = ?
+             LIMIT 1
+             FOR UPDATE`,
+            [colaborador_id]
+        );
+
+        if (contasColaborador.length > 0) {
+            await conexaoTransacao.execute(
+                `UPDATE colaborador_contas_gateway
+                 SET provedor = ?,
+                     id_conta_externa = ?,
+                     access_token = ?,
+                     refresh_token = ?,
+                     token_expira_em = ?,
+                     conectado = 1,
+                     atualizado_em = CURRENT_TIMESTAMP
+                 WHERE colaborador_id = ?`,
+                [
+                    provedor,
+                    id_conta_externa,
+                    access_token,
+                    refresh_token,
+                    token_expira_em,
+                    colaborador_id
+                ]
+            );
+        } else {
+            await conexaoTransacao.execute(
+                `INSERT INTO colaborador_contas_gateway (
+                    colaborador_id,
+                    provedor,
+                    id_conta_externa,
+                    access_token,
+                    refresh_token,
+                    token_expira_em,
+                    conectado
+                 )
+                 VALUES (?, ?, ?, ?, ?, ?, 1)`,
+                [
+                    colaborador_id,
+                    provedor,
+                    id_conta_externa,
+                    access_token,
+                    refresh_token,
+                    token_expira_em
+                ]
+            );
+        }
+
+        await conexaoTransacao.commit();
+
+        return {
+            sucesso: true,
+            colaborador_id
+        };
+
+    } catch (erro) {
+        await conexaoTransacao.rollback();
+        throw erro;
+
+    } finally {
+        conexaoTransacao.release();
+    }
 }
 
 module.exports = {
