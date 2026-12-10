@@ -1,8 +1,4 @@
-
 const pagamentoServices = require('../services/pagamentoServices');
-// --------------------------------------------------
-// RECEBER NOTIFICAÇÃO DO MERCADO PAGO
-// --------------------------------------------------
 
 async function receberNotificacao(req, res) {
     try {

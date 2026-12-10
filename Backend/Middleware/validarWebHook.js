@@ -14,7 +14,6 @@ function validarWebhook(req, res, next) {
             });
         }
 
-        // Obter dados enviados pelo Mercado Pago
         const xSignature = req.headers['x-signature'];
         const xRequestId = req.headers['x-request-id'];
         const dataId = req.query['data.id'];
@@ -26,7 +25,6 @@ function validarWebhook(req, res, next) {
             });
         }
 
-        // Separar timestamp e assinatura
         const partes = xSignature.split(',');
 
         let timestamp;
@@ -35,33 +33,36 @@ function validarWebhook(req, res, next) {
         for (const parte of partes) {
             const [chave, valor] = parte.trim().split('=');
 
-            if (chave === 'ts') {
-                timestamp = valor;
-            }
-
-            if (chave === 'v1') {
-                assinaturaRecebida = valor;
-            }
+            if (chave === 'ts') timestamp = valor;
+            if (chave === 'v1') assinaturaRecebida = valor;
         }
 
-        if (!timestamp || !assinaturaRecebida) {
+        // Valida se o timestamp contém apenas números.
+        if (!timestamp || !/^\d+$/.test(timestamp)) {
+            return res.status(401).json({
+                sucesso: false,
+                mensagem: 'Timestamp da assinatura inválido.'
+            });
+        }
+
+        // SHA-256 em hexadecimal deve possuir exatamente 64 caracteres.
+        if (
+            !assinaturaRecebida ||
+            !/^[a-fA-F0-9]{64}$/.test(assinaturaRecebida)
+        ) {
             return res.status(401).json({
                 sucesso: false,
                 mensagem: 'Formato de assinatura inválido.'
             });
         }
 
-        // Montar manifest conforme documentação do Mercado Pago
-        const manifest =
-            `id:${dataId};request-id:${xRequestId};ts:${timestamp};`;
+        const manifest = `id:${dataId};request-id:${xRequestId};ts:${timestamp};`;
 
-        // Gerar assinatura esperada
         const assinaturaEsperada = crypto
             .createHmac('sha256', secret)
             .update(manifest)
             .digest('hex');
 
-        // Comparar assinaturas de forma segura
         const assinaturaBuffer = Buffer.from(
             assinaturaRecebida,
             'hex'
@@ -72,20 +73,13 @@ function validarWebhook(req, res, next) {
             'hex'
         );
 
-        if (
-            assinaturaBuffer.length !== esperadaBuffer.length ||
-            !crypto.timingSafeEqual(
-                assinaturaBuffer,
-                esperadaBuffer
-            )
-        ) {
+        if (!crypto.timingSafeEqual(assinaturaBuffer, esperadaBuffer)) {
             return res.status(401).json({
                 sucesso: false,
                 mensagem: 'Assinatura do Webhook inválida.'
             });
         }
 
-        // Assinatura válida
         return next();
 
     } catch (erro) {
@@ -98,6 +92,4 @@ function validarWebhook(req, res, next) {
     }
 }
 
-module.exports = {
-    validarWebhook
-};
+module.exports = { validarWebhook };

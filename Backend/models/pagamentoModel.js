@@ -11,7 +11,8 @@ async function cadastrar(dados) {
         taxa_gateway,
         valor_repasse,
         metodo,
-        id_transacao
+        id_transacao,
+        idempotency_key
     } = dados;
 
     const [resultado] = await conexao.execute(
@@ -23,9 +24,10 @@ async function cadastrar(dados) {
             taxa_gateway,
             valor_repasse,
             metodo,
-            id_transacao
+            id_transacao,
+            idempotency_key
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
             pedido_id,
             valor,
@@ -34,7 +36,8 @@ async function cadastrar(dados) {
             taxa_gateway ?? null,
             valor_repasse ?? null,
             metodo,
-            id_transacao ?? null
+            id_transacao ?? null,
+            idempotency_key ?? null
         ]
     );
 
@@ -168,6 +171,18 @@ async function atualizarRepasse(id, dados) {
     return resultado.affectedRows > 0;
 }
 
+async function buscarPorChaveIdempotencia(chave) {
+    const [resultado] = await conexao.execute(
+        `SELECT *
+         FROM pagamentos
+         WHERE idempotency_key = ?
+         LIMIT 1`,
+        [chave]
+    );
+
+    return resultado[0] || null;
+}
+
 module.exports = {
     cadastrar,
     buscarPorId,
@@ -175,5 +190,6 @@ module.exports = {
     buscarPorTransacao,
     atualizarStatus,
     buscarPorIdComPedido,
-    atualizarRepasse
+    atualizarRepasse,
+    buscarPorChaveIdempotencia
 };

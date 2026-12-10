@@ -1,20 +1,10 @@
-
-const crypto = require('crypto');
-
 const { conexao } = require('../connection/db.js');
 
 const gatewayServices = require('./gatewayServices.js');
 
-const {
-    ErroAplicacao,
-    CODIGOS_ERRO
-} = require('../Middleware/erros.js');
+const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
 const pagamentoModel = require('../models/pagamentoModel.js');
-
-// ======================================================
-// CALCULAR COMISSÃO
-// ======================================================
 
 function calcularComissao(valor) {
     valor = Number(valor);
@@ -89,7 +79,21 @@ async function criarPagamento(dados, clienteId) {
         );
     }
 
-    // 4. Validar dados do pagador
+    // 4. Validar chave de idempotência
+    if (
+        typeof idempotency_key !== 'string' ||
+        idempotency_key.trim().length < 10 ||
+        idempotency_key.trim().length > 64
+    ) {
+        throw new ErroAplicacao(
+            'Chave de idempotência inválida ou não informada.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
+    }
+
+    const chaveIdempotencia = idempotency_key.trim();
+
+    // 5. Validar pagador
     if (
         !payer ||
         typeof payer.email !== 'string' ||
@@ -101,7 +105,7 @@ async function criarPagamento(dados, clienteId) {
         );
     }
 
-    // 5. Validar dados específicos do cartão
+    // 6. Validar dados do cartão
     if (metodo === 'cartao_credito') {
         if (
             typeof dados.token !== 'string' ||
@@ -129,25 +133,6 @@ async function criarPagamento(dados, clienteId) {
         }
     }
 
-    // 6. Validar chave de idempotência
-    // O frontend deve reutilizar a mesma chave ao repetir
-    // uma tentativa da mesma cobrança.
-    if (
-        idempotency_key !== undefined &&
-        (
-            typeof idempotency_key !== 'string' ||
-            idempotency_key.length < 10 ||
-            idempotency_key.length > 64
-        )
-    ) {
-        throw new ErroAplicacao(
-            'Chave de idempotência inválida.',
-            CODIGOS_ERRO.ERRO_VALIDACAO
-        );
-    }
-
-    const chaveIdempotencia = idempotency_key || crypto.randomUUID();
-
     // 7. Buscar pedido
     const [pedidos] = await conexao.execute(
         `SELECT
@@ -165,21 +150,145 @@ async function criarPagamento(dados, clienteId) {
     if (pedidos.length === 0) {
         throw new ErroAplicacao(
             'Pedido não encontrado.',
-            CODIGOS_ERRO.ERRO_VALIDACAO
+            CODIGOS_ERRO.NAO_ENCONTRADO
         );
     }
 
     const pedido = pedidos[0];
 
-    // 8. Verificar proprietário do pedido
+    // 8. Verificar proprietário
     if (Number(pedido.cliente_id) !== Number(clienteId)) {
         throw new ErroAplicacao(
             'Você não tem autorização para pagar este pedido.',
-            CODIGOS_ERRO.ERRO_VALIDACAO
+            CODIGOS_ERRO.NAO_AUTORIZADO
         );
     }
 
-    // 9. Verificar status do pedido
+    // 9. Função para recuperar uma cobrança existente
+    async function recuperarPagamentoExistente(pagamento) {
+        if (Number(pagamento.pedido_id) !== Number(pedido.id)) {
+            throw new ErroAplicacao(
+                'Esta chave de idempotência já foi utilizada em outro pedido.',
+                CODIGOS_ERRO.CONFLITO
+            );
+        }
+
+        if (!pagamento.id_transacao) {
+            throw new ErroAplicacao(
+                'A tentativa de pagamento já existe, mas ainda não possui uma transação confirmada no gateway. Aguarde a reconciliação.',
+                CODIGOS_ERRO.CONFLITO
+            );
+        }
+
+        const accessToken = await gatewayServices.obterAccessToken(
+            pedido.colaborador_id
+        );
+
+        if (!accessToken) {
+            throw new ErroAplicacao(
+                'Não foi possível acessar a conta Mercado Pago do colaborador.',
+                CODIGOS_ERRO.ERRO_INTERNO
+            );
+        }
+
+        const resposta = await fetch(
+            `https://api.mercadopago.com/v1/payments/${encodeURIComponent(pagamento.id_transacao)}`,
+            {
+                method: 'GET',
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    Accept: 'application/json'
+                }
+            }
+        );
+
+        if (!resposta.ok) {
+            throw new ErroAplicacao(
+                'Não foi possível recuperar o pagamento existente.',
+                CODIGOS_ERRO.ERRO_INTERNO
+            );
+        }
+
+        const pagamentoMP = await resposta.json();
+
+        if (
+            String(pagamentoMP.id) !== String(pagamento.id_transacao) ||
+            pagamentoMP.external_reference !== `storapp-pedido-${pedido.id}` ||
+            pagamentoMP.currency_id !== 'BRL' ||
+            Math.round(Number(pagamentoMP.transaction_amount) * 100) !==
+                Math.round(Number(pagamento.valor) * 100)
+        ) {
+            throw new ErroAplicacao(
+                'Os dados da transação não correspondem ao pagamento registrado.',
+                CODIGOS_ERRO.CONFLITO
+            );
+        }
+
+        const statusMapeados = {
+            approved: 'pago',
+            pending: 'pendente',
+            in_process: 'pendente',
+            authorized: 'pendente',
+            rejected: 'falhou',
+            cancelled: 'falhou',
+            refunded: 'estornado',
+            charged_back: 'estornado'
+        };
+
+        const status = statusMapeados[pagamentoMP.status];
+
+        if (!status) {
+            throw new ErroAplicacao(
+                'Status do pagamento não reconhecido.',
+                CODIGOS_ERRO.ERRO_INTERNO
+            );
+        }
+
+        return {
+            sucesso: true,
+            reutilizado: true,
+            pagamento_id: pagamento.id,
+            pedido_id: pedido.id,
+            transacao_id: String(pagamentoMP.id),
+            valor: Number(pagamento.valor),
+            comissao: Number(pagamento.comissao),
+            percentual_comissao: Number(pagamento.percentual_comissao),
+            valor_repasse: Number(pagamento.valor_repasse),
+            metodo: pagamento.metodo,
+            status,
+
+            pix: pagamento.metodo === 'pix'
+                ? {
+                    qr_code: pagamentoMP.point_of_interaction
+                        ?.transaction_data?.qr_code || null,
+
+                    qr_code_base64: pagamentoMP.point_of_interaction
+                        ?.transaction_data?.qr_code_base64 || null,
+
+                    ticket_url: pagamentoMP.point_of_interaction
+                        ?.transaction_data?.ticket_url || null
+                }
+                : null,
+
+            cartao: pagamento.metodo === 'cartao_credito'
+                ? {
+                    status_detail: pagamentoMP.status_detail || null
+                }
+                : null
+        };
+    }
+
+    // 10. Verificar se a chave já foi utilizada
+    const pagamentoExistente =
+        await pagamentoModel.buscarPorChaveIdempotencia(
+            chaveIdempotencia
+        );
+
+    if (pagamentoExistente) {
+        return recuperarPagamentoExistente(pagamentoExistente);
+    }
+
+    // 11. Verificar se o pedido está disponível para pagamento
     if (pedido.status !== 'aceito') {
         throw new ErroAplicacao(
             'Este pedido não está disponível para pagamento.',
@@ -187,7 +296,7 @@ async function criarPagamento(dados, clienteId) {
         );
     }
 
-    // 10. Verificar pagamentos anteriores
+    // 12. Verificar pagamentos anteriores do pedido
     const pagamentos = await pagamentoModel.buscarPorPedidoId(
         pedido.id
     );
@@ -199,7 +308,7 @@ async function criarPagamento(dados, clienteId) {
     if (pagamentoAprovado) {
         throw new ErroAplicacao(
             'Este pedido já possui um pagamento aprovado.',
-            CODIGOS_ERRO.ERRO_VALIDACAO
+            CODIGOS_ERRO.CONFLITO
         );
     }
 
@@ -210,14 +319,14 @@ async function criarPagamento(dados, clienteId) {
     if (pagamentoPendente) {
         throw new ErroAplicacao(
             'Este pedido já possui um pagamento pendente.',
-            CODIGOS_ERRO.ERRO_VALIDACAO
+            CODIGOS_ERRO.CONFLITO
         );
     }
 
-    // 11. Calcular valores usando o valor do banco
+    // 13. Calcular valores
     const valores = calcularComissao(pedido.valor_total);
 
-    // 12. Obter Access Token do colaborador
+    // 14. Obter token do colaborador
     const accessToken = await gatewayServices.obterAccessToken(
         pedido.colaborador_id
     );
@@ -229,7 +338,7 @@ async function criarPagamento(dados, clienteId) {
         );
     }
 
-    // 13. Montar dados do pagador
+    // 15. Montar dados do pagador
     const dadosPagador = {
         email: payer.email
     };
@@ -249,23 +358,22 @@ async function criarPagamento(dados, clienteId) {
         dadosPagador.last_name = payer.last_name;
     }
 
-    // 14. Montar cobrança
+    // 16. Montar cobrança
     const cobranca = {
         transaction_amount: valores.valor,
         description: `Pagamento do pedido StorApp #${pedido.id}`,
+
         payment_method_id: metodo === 'pix'
             ? 'pix'
             : dados.payment_method_id,
+
         payer: dadosPagador,
 
-        // Comissão da StorApp no Split 1:1
         application_fee: valores.comissao,
 
-        // Identificador interno do pedido
         external_reference: `storapp-pedido-${pedido.id}`
     };
 
-    // Dados específicos do cartão
     if (metodo === 'cartao_credito') {
         cobranca.token = dados.token;
         cobranca.installments = Number(dados.installments);
@@ -275,13 +383,12 @@ async function criarPagamento(dados, clienteId) {
         }
     }
 
-    // URL pública do webhook, configurada no .env
     if (process.env.MERCADO_PAGO_WEBHOOK_URL) {
         cobranca.notification_url =
             process.env.MERCADO_PAGO_WEBHOOK_URL;
     }
 
-    // 15. Enviar cobrança ao Mercado Pago
+    // 17. Enviar cobrança ao Mercado Pago
     const resposta = await fetch(
         'https://api.mercadopago.com/v1/payments',
         {
@@ -317,7 +424,7 @@ async function criarPagamento(dados, clienteId) {
         );
     }
 
-    // 16. Calcular taxa do gateway, quando retornada
+    // 18. Calcular taxa do gateway
     const taxaGateway = Array.isArray(respostaMP.fee_details)
         ? respostaMP.fee_details.reduce(
             (total, taxa) => total + Number(taxa.amount || 0),
@@ -325,20 +432,7 @@ async function criarPagamento(dados, clienteId) {
         )
         : null;
 
-    // 17. Salvar pagamento no banco
-    const pagamentoId = await pagamentoModel.cadastrar({
-        pedido_id: pedido.id,
-        valor: valores.valor,
-        comissao: valores.comissao,
-        percentual_comissao: valores.percentual_comissao,
-        taxa_gateway: taxaGateway,
-        valor_repasse: valores.valor_repasse,
-        metodo,
-        id_transacao: String(respostaMP.id)
-    });
-
-    // 18. Atualizar status se o gateway já retornou
-    // um resultado definitivo.
+    // 19. Mapear status inicial
     const statusMapeados = {
         approved: 'pago',
         pending: 'pendente',
@@ -352,7 +446,49 @@ async function criarPagamento(dados, clienteId) {
 
     const statusInicial = statusMapeados[respostaMP.status];
 
-    if (statusInicial && statusInicial !== 'pendente') {
+    if (!statusInicial) {
+        throw new Error(
+            `Status do Mercado Pago não reconhecido: ${respostaMP.status}`
+        );
+    }
+
+    // 20. Salvar pagamento no banco
+    let pagamentoId;
+
+    try {
+        pagamentoId = await pagamentoModel.cadastrar({
+            pedido_id: pedido.id,
+            valor: valores.valor,
+            comissao: valores.comissao,
+            percentual_comissao: valores.percentual_comissao,
+            taxa_gateway: taxaGateway,
+            valor_repasse: valores.valor_repasse,
+            metodo,
+            id_transacao: String(respostaMP.id),
+            idempotency_key: chaveIdempotencia
+        });
+
+    } catch (erro) {
+        // Se outra requisição gravou a mesma chave primeiro,
+        // recuperamos o pagamento já registrado.
+        if (erro.code === 'ER_DUP_ENTRY') {
+            const pagamentoDuplicado =
+                await pagamentoModel.buscarPorChaveIdempotencia(
+                    chaveIdempotencia
+                );
+
+            if (pagamentoDuplicado) {
+                return recuperarPagamentoExistente(
+                    pagamentoDuplicado
+                );
+            }
+        }
+
+        throw erro;
+    }
+
+    // 21. Atualizar status definitivo
+    if (statusInicial !== 'pendente') {
         await pagamentoModel.atualizarStatus(
             pagamentoId,
             statusInicial,
@@ -362,10 +498,10 @@ async function criarPagamento(dados, clienteId) {
         );
     }
 
-    // 19. Retornar dados seguros ao frontend
+    // 22. Retornar dados ao frontend
     return {
         sucesso: true,
-
+        reutilizado: false,
         pagamento_id: pagamentoId,
         pedido_id: pedido.id,
         transacao_id: String(respostaMP.id),
@@ -376,7 +512,7 @@ async function criarPagamento(dados, clienteId) {
         valor_repasse: valores.valor_repasse,
 
         metodo,
-        status: statusInicial || 'pendente',
+        status: statusInicial,
 
         pix: metodo === 'pix'
             ? {
@@ -399,16 +535,12 @@ async function criarPagamento(dados, clienteId) {
     };
 }
 
-// ======================================================
-// PROCESSAR NOTIFICAÇÃO DO WEBHOOK
-// ======================================================
 
 async function processarNotificacaoWebhook(dataId) {
     if (!dataId || !/^\d+$/.test(String(dataId))) {
         throw new Error('ID de pagamento inválido.');
     }
 
-    // 1. Buscar pagamento e colaborador
     const [pagamentos] = await conexao.execute(
         `SELECT
             p.id,
@@ -431,7 +563,6 @@ async function processarNotificacaoWebhook(dataId) {
 
     const pagamentoLocal = pagamentos[0];
 
-    // 2. Obter Access Token
     const accessToken = await gatewayServices.obterAccessToken(
         pagamentoLocal.colaborador_id
     );
@@ -440,7 +571,6 @@ async function processarNotificacaoWebhook(dataId) {
         throw new Error('Não foi possível obter o token do Mercado Pago.');
     }
 
-    // 3. Consultar pagamento no Mercado Pago
     const resposta = await fetch(
         `https://api.mercadopago.com/v1/payments/${encodeURIComponent(dataId)}`,
         {
@@ -467,14 +597,12 @@ async function processarNotificacaoWebhook(dataId) {
 
     const pagamentoMP = await resposta.json();
 
-    // 4. Conferir ID
     if (String(pagamentoMP.id) !== String(dataId)) {
         throw new Error(
             'O ID retornado pelo Mercado Pago não corresponde à consulta.'
         );
     }
 
-    // 5. Conferir valor e moeda
     const valorLocalCentavos = Math.round(
         Number(pagamentoLocal.valor) * 100
     );
@@ -494,7 +622,6 @@ async function processarNotificacaoWebhook(dataId) {
         );
     }
 
-    // 6. Conferir referência do pedido
     if (
         pagamentoMP.external_reference !==
         `storapp-pedido-${pagamentoLocal.pedido_id}`
@@ -504,7 +631,6 @@ async function processarNotificacaoWebhook(dataId) {
         );
     }
 
-    // 7. Mapear status
     const statusMapeados = {
         approved: 'pago',
         pending: 'pendente',
@@ -524,7 +650,6 @@ async function processarNotificacaoWebhook(dataId) {
         );
     }
 
-    // 8. Atualizar banco com transação
     const conexaoTransacao = await conexao.getConnection();
 
     try {
@@ -549,7 +674,6 @@ async function processarNotificacaoWebhook(dataId) {
 
         let statusFinal = novoStatus;
 
-        // Não regredir pagamento aprovado
         if (
             statusAtual === 'pago' &&
             ['pendente', 'falhou'].includes(novoStatus)
@@ -603,6 +727,10 @@ async function processarNotificacaoWebhook(dataId) {
     } finally {
         conexaoTransacao.release();
     }
+}
+
+async function buscarPorChaveIdempotencia(chave) {
+
 }
 
 module.exports = {
