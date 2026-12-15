@@ -27,7 +27,7 @@ const favoritoRoutes = require('../routers/favoritoRoutes.js');
 const gatewayRoutes = require('../routers/gatewayRoutes.js');
 const mensagemRoutes = require('../routers/mensagemRoutes.js');
 const notificacaoRoutes = require('../routers/notificacaoRoutes.js');
-const contatoRoutes = require('./routes/contatoRoutes.js');
+const contatoRoutes = require('../routers/contatoRoutes.js');
 
 const app = express();
 
