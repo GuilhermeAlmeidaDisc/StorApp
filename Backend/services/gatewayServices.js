@@ -2,7 +2,7 @@
 const crypto = require('crypto');
 
 const { conexao } = require('../connection/db.js');
-const colaboradorContaGatewayModel = require('../Model/colaboradorContaGatewayModel.js');
+const colaboradorContaGatewayModel = require('../models/colaboradorContaGatewayModel.js');
 
 const CLIENT_ID = process.env.MERCADO_PAGO_CLIENT_ID;
 const CLIENT_SECRET = process.env.MERCADO_PAGO_CLIENT_SECRET;

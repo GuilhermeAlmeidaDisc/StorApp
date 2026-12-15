@@ -1,6 +1,6 @@
 
 const { conexao } = require('../connection/db.js');
-const mensagemModel = require('../Model/mensagemModel.js');
+const mensagemModel = require('../models/mensagemModel.js');
 
 const notificacaoServices = require('./notificacaoServices.js');
 

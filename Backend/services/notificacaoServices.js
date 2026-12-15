@@ -1,5 +1,5 @@
 
-const notificacaoModel = require('../Model/notificacaoModel.js');
+const notificacaoModel = require('../models/notificacaoModel.js');
 
 const {
     ErroAplicacao,

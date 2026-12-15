@@ -1,6 +1,6 @@
 
 const mensagemServices = require('../../services/mensagemServices.js');
-const mensagemModel = require('../../Model/mensagemModel.js');
+const mensagemModel = require('../../models/mensagemModel.js');
 
 const {
     emitirNotificacao
