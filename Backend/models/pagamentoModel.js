@@ -1,8 +1,10 @@
+const { conexao } = require("../connection/db.js");
 
-const { conexao } = require('../connection/db.js');
+// ======================================================
+// PAGAMENTOS
+// ======================================================
 
-// Cadastrar pagamento
-async function cadastrar(dados) {
+async function cadastrar(dados, conexaoTransacao = conexao) {
     const {
         pedido_id,
         valor,
@@ -15,7 +17,7 @@ async function cadastrar(dados) {
         idempotency_key
     } = dados;
 
-    const [resultado] = await conexao.execute(
+    const [resultado] = await conexaoTransacao.execute(
         `INSERT INTO pagamentos (
             pedido_id,
             valor,
@@ -26,8 +28,7 @@ async function cadastrar(dados) {
             metodo,
             id_transacao,
             idempotency_key
-        )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
             pedido_id,
             valor,
@@ -44,9 +45,8 @@ async function cadastrar(dados) {
     return resultado.insertId;
 }
 
-// Buscar pagamento pelo ID
-async function buscarPorId(id) {
-    const [resultado] = await conexao.execute(
+async function buscarPorId(id, conexaoTransacao = conexao) {
+    const [resultado] = await conexaoTransacao.execute(
         `SELECT *
          FROM pagamentos
          WHERE id = ?
@@ -57,9 +57,8 @@ async function buscarPorId(id) {
     return resultado[0] || null;
 }
 
-// Buscar todos os pagamentos de um pedido
-async function buscarPorPedidoId(pedido_id) {
-    const [resultado] = await conexao.execute(
+async function buscarPorPedidoId(pedido_id, conexaoTransacao = conexao) {
+    const [resultado] = await conexaoTransacao.execute(
         `SELECT *
          FROM pagamentos
          WHERE pedido_id = ?
@@ -70,9 +69,8 @@ async function buscarPorPedidoId(pedido_id) {
     return resultado;
 }
 
-// Buscar pagamento pelo ID da transação no gateway
-async function buscarPorTransacao(idTransacao) {
-    const [resultado] = await conexao.execute(
+async function buscarPorTransacao(idTransacao, conexaoTransacao = conexao) {
+    const [resultado] = await conexaoTransacao.execute(
         `SELECT *
          FROM pagamentos
          WHERE id_transacao = ?
@@ -83,9 +81,25 @@ async function buscarPorTransacao(idTransacao) {
     return resultado[0] || null;
 }
 
-// Atualizar status do pagamento
-async function atualizarStatus(id, status, pago_em = null) {
-    const [resultado] = await conexao.execute(
+async function buscarPorChaveIdempotencia(chave, conexaoTransacao = conexao) {
+    const [resultado] = await conexaoTransacao.execute(
+        `SELECT *
+         FROM pagamentos
+         WHERE idempotency_key = ?
+         LIMIT 1`,
+        [chave]
+    );
+
+    return resultado[0] || null;
+}
+
+async function atualizarStatus(
+    id,
+    status,
+    pago_em = null,
+    conexaoTransacao = conexao
+) {
+    const [resultado] = await conexaoTransacao.execute(
         `UPDATE pagamentos
          SET status = ?,
              pago_em = COALESCE(?, pago_em)
@@ -96,9 +110,8 @@ async function atualizarStatus(id, status, pago_em = null) {
     return resultado.affectedRows > 0;
 }
 
-// Buscar pagamento junto com os dados do pedido
-async function buscarPorIdComPedido(id) {
-    const [resultado] = await conexao.execute(
+async function buscarPorIdComPedido(id, conexaoTransacao = conexao) {
+    const [resultado] = await conexaoTransacao.execute(
         `SELECT
             p.id AS pagamento_id,
             p.pedido_id,
@@ -110,6 +123,7 @@ async function buscarPorIdComPedido(id) {
             p.metodo,
             p.status AS status_pagamento,
             p.id_transacao,
+            p.idempotency_key,
             p.pago_em,
             p.status_repasse,
             p.id_repasse,
@@ -140,8 +154,7 @@ async function buscarPorIdComPedido(id) {
     return resultado[0] || null;
 }
 
-// Atualizar informações do repasse
-async function atualizarRepasse(id, dados) {
+async function atualizarRepasse(id, dados, conexaoTransacao = conexao) {
     const {
         taxa_gateway,
         valor_repasse,
@@ -150,7 +163,7 @@ async function atualizarRepasse(id, dados) {
         repasse_em
     } = dados;
 
-    const [resultado] = await conexao.execute(
+    const [resultado] = await conexaoTransacao.execute(
         `UPDATE pagamentos
          SET taxa_gateway = COALESCE(?, taxa_gateway),
              valor_repasse = COALESCE(?, valor_repasse),
@@ -171,10 +184,32 @@ async function atualizarRepasse(id, dados) {
     return resultado.affectedRows > 0;
 }
 
-async function buscarPorChaveIdempotencia(chave) {
-    const [resultado] = await conexao.execute(
+// ======================================================
+// RESERVAS DE PAGAMENTO
+// ======================================================
+
+async function buscarReservaPorPedidoId(
+    pedidoId,
+    conexaoTransacao = conexao
+) {
+    const [resultado] = await conexaoTransacao.execute(
         `SELECT *
-         FROM pagamentos
+         FROM pedido_pagamento_reservas
+         WHERE pedido_id = ?
+         LIMIT 1`,
+        [pedidoId]
+    );
+
+    return resultado[0] || null;
+}
+
+async function buscarReservaPorChaveIdempotencia(
+    chave,
+    conexaoTransacao = conexao
+) {
+    const [resultado] = await conexaoTransacao.execute(
+        `SELECT *
+         FROM pedido_pagamento_reservas
          WHERE idempotency_key = ?
          LIMIT 1`,
         [chave]
@@ -183,13 +218,171 @@ async function buscarPorChaveIdempotencia(chave) {
     return resultado[0] || null;
 }
 
+async function buscarReservaPorTransacao(
+    idTransacao,
+    conexaoTransacao = conexao
+) {
+    const [resultado] = await conexaoTransacao.execute(
+        `SELECT
+            r.*,
+            p.colaborador_id,
+            p.valor_total
+         FROM pedido_pagamento_reservas r
+         INNER JOIN pedidos p
+            ON p.id = r.pedido_id
+         WHERE r.id_transacao = ?
+         LIMIT 1`,
+        [idTransacao]
+    );
+
+    return resultado[0] || null;
+}
+
+async function buscarReservasParaReconciliacao(
+    minutos = 5,
+    limite = 50,
+    conexaoTransacao = conexao
+) {
+    const intervalo = Number(minutos);
+    const quantidade = Number(limite);
+
+    if (
+        !Number.isInteger(intervalo) ||
+        intervalo < 1 ||
+        !Number.isInteger(quantidade) ||
+        quantidade < 1 ||
+        quantidade > 200
+    ) {
+        throw new Error("Parâmetros de reconciliação inválidos.");
+    }
+
+    const [resultado] = await conexaoTransacao.execute(
+        `SELECT
+            r.*,
+            p.colaborador_id,
+            p.valor_total
+         FROM pedido_pagamento_reservas r
+         INNER JOIN pedidos p
+            ON p.id = r.pedido_id
+         WHERE r.status = 'processando'
+           AND r.criado_em <= DATE_SUB(
+                CURRENT_TIMESTAMP,
+                INTERVAL ? MINUTE
+           )
+         ORDER BY r.criado_em ASC
+         LIMIT ?`,
+        [intervalo, quantidade]
+    );
+
+    return resultado;
+}
+
+async function criarReserva(dados, conexaoTransacao = conexao) {
+    const {
+        pedido_id,
+        idempotency_key
+    } = dados;
+
+    const [resultado] = await conexaoTransacao.execute(
+        `INSERT INTO pedido_pagamento_reservas (
+            pedido_id,
+            idempotency_key,
+            status
+        ) VALUES (?, ?, 'processando')`,
+        [
+            pedido_id,
+            idempotency_key
+        ]
+    );
+
+    return resultado.insertId;
+}
+
+async function atualizarReserva(
+    pedidoId,
+    dados,
+    conexaoTransacao = conexao
+) {
+    const {
+        status,
+        id_transacao,
+        idempotency_key
+    } = dados;
+
+    const [resultado] = await conexaoTransacao.execute(
+        `UPDATE pedido_pagamento_reservas
+         SET status = ?,
+             id_transacao = ?,
+             idempotency_key = COALESCE(?, idempotency_key)
+         WHERE pedido_id = ?`,
+        [
+            status,
+            id_transacao ?? null,
+            idempotency_key ?? null,
+            pedidoId
+        ]
+    );
+
+    return resultado.affectedRows > 0;
+}
+
+async function reiniciarReserva(
+    pedidoId,
+    novaChave,
+    conexaoTransacao = conexao
+) {
+    const [resultado] = await conexaoTransacao.execute(
+        `UPDATE pedido_pagamento_reservas
+         SET idempotency_key = ?,
+             status = 'processando',
+             id_transacao = NULL
+         WHERE pedido_id = ?
+           AND status = 'falhou'`,
+        [
+            novaChave,
+            pedidoId
+        ]
+    );
+
+    return resultado.affectedRows > 0;
+}
+
+async function liberarReservaPorFalha(
+    pedidoId,
+    conexaoTransacao = conexao
+) {
+    const [resultado] = await conexaoTransacao.execute(
+        `UPDATE pedido_pagamento_reservas
+         SET status = 'falhou',
+             id_transacao = NULL
+         WHERE pedido_id = ?
+           AND status = 'processando'`,
+        [pedidoId]
+    );
+
+    return resultado.affectedRows > 0;
+}
+
+// ======================================================
+// EXPORTAÇÕES
+// ======================================================
+
 module.exports = {
     cadastrar,
     buscarPorId,
     buscarPorPedidoId,
     buscarPorTransacao,
+    buscarPorChaveIdempotencia,
     atualizarStatus,
     buscarPorIdComPedido,
     atualizarRepasse,
-    buscarPorChaveIdempotencia
+
+    buscarReservaPorPedidoId,
+    buscarReservaPorChaveIdempotencia,
+    buscarReservaPorTransacao,
+    buscarReservasParaReconciliacao,
+    criarReserva,
+    atualizarReserva,
+    reiniciarReserva,
+    liberarReservaPorFalha
 };

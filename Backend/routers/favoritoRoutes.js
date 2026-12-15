@@ -10,7 +10,7 @@ const { autorizarTipo } = require('../Middleware/autorizarTipo.js');
 router.post(
     '/:colaboradorId',
     autenticar,
-    autorizarTipo('cliente'),
+    autorizarTipo(['cliente']),
     favoritoController.adicionarFavorito
 );
 
@@ -18,14 +18,14 @@ router.post(
 router.get(
     '/',
     autenticar,
-    autorizarTipo('cliente'),
+    autorizarTipo(['cliente']),
     favoritoController.listarFavoritos
 );
 
 router.delete(
     '/:colaboradorId',
     autenticar,
-    autorizarTipo('cliente'),
+    autorizarTipo(['cliente']),
     favoritoController.removerFavorito
 );
 

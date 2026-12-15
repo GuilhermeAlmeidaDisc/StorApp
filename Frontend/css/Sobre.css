@@ -1,99 +1,193 @@
 
+/* ======================================================
+   PÁGINA SOBRE
+====================================================== */
+
 .pagina-sobre {
-    max-width: 1200px;
-    margin: 35px auto;
-    padding: 55px 35px;
+    width: min(1200px, calc(100% - 40px));
+    margin: 45px auto;
+    padding: 60px 40px;
     background: #ffffff;
     border-radius: 18px;
 }
 
+/* ======================================================
+   INTRODUÇÃO
+====================================================== */
+
 .sobre-intro {
-    text-align: center;
     max-width: 780px;
-    margin: 0 auto 45px;
+    margin: 0 auto 55px;
+    text-align: center;
 }
 
 .sobre-intro h1 {
-    font-size: 42px;
-    font-weight: 800;
-    color: #ff5c00;
     margin-bottom: 18px;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+    color: #0b1f33;
 }
 
 .sobre-intro p {
     font-size: 18px;
     line-height: 1.8;
-    color: #626262;
+    color: #626f7d;
 }
+
+/* ======================================================
+   CARDS DE CONTEÚDO
+====================================================== */
 
 .sobre-conteudo {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    gap: 24px;
 }
 
 .sobre-card {
+    padding: 30px 26px;
     background: #ffffff;
-    border: 1px solid #e5e5e5;
-    border-top: 5px solid #ff5c00;
-    border-radius: 12px;
-    padding: 28px 24px;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
-    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #e1e8ef;
+    border-top: 5px solid #16497c;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(11, 31, 51, 0.05);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .sobre-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+    border-color: #cbd9e7;
+    box-shadow: 0 12px 28px rgba(11, 31, 51, 0.10);
 }
 
 .sobre-card h2 {
-    font-size: 22px;
+    margin-bottom: 16px;
+    font-size: 21px;
     font-weight: 700;
-    color: #292929;
-    margin-bottom: 15px;
+    line-height: 1.4;
+    color: #0b1f33;
 }
 
 .sobre-card p {
-    font-size: 16px;
-    line-height: 1.8;
-    color: #666666;
     margin: 0;
+    font-size: 15px;
+    line-height: 1.85;
+    color: #626f7d;
 }
+
+/* ======================================================
+   COMPROMISSO
+====================================================== */
 
 .sobre-final {
     margin-top: 35px;
-    padding: 35px;
-    background: #fff2e9;
+    padding: 38px;
+    background: #f0f5fa;
+    border-left: 6px solid #16497c;
     border-radius: 14px;
-    border-left: 6px solid #ff5c00;
 }
 
 .sobre-final h2 {
-    font-size: 26px;
+    margin-bottom: 15px;
+    font-size: 25px;
     font-weight: 700;
-    color: #d94b00;
-    margin-bottom: 14px;
+    color: #0b1f33;
 }
 
 .sobre-final p {
-    font-size: 16px;
-    line-height: 1.8;
-    color: #555555;
     margin: 0;
+    font-size: 16px;
+    line-height: 1.85;
+    color: #526273;
 }
 
-@media (max-width: 850px) {
+/* ======================================================
+   ACESSIBILIDADE
+====================================================== */
+
+.sobre-card:focus-within {
+    outline: 2px solid #16497c;
+    outline-offset: 3px;
+}
+
+/* ======================================================
+   TABLETS
+====================================================== */
+
+@media (max-width: 900px) {
+
     .sobre-conteudo {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+}
+
+/* ======================================================
+   CELULARES
+====================================================== */
+
+@media (max-width: 600px) {
 
     .pagina-sobre {
-        margin: 20px 12px;
+        width: calc(100% - 24px);
+        margin: 20px auto;
         padding: 35px 20px;
+        border-radius: 14px;
     }
 
-    .sobre-intro h1 {
-        font-size: 32px;
+    .sobre-intro {
+        margin-bottom: 35px;
     }
+
+    .sobre-intro p {
+        font-size: 16px;
+    }
+
+    .sobre-conteudo {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .sobre-card {
+        padding: 25px 22px;
+    }
+
+    .sobre-card h2 {
+        font-size: 20px;
+    }
+
+    .sobre-final {
+        margin-top: 25px;
+        padding: 28px 22px;
+    }
+
+    .sobre-final h2 {
+        font-size: 22px;
+    }
+
+    .sobre-final p {
+        font-size: 15px;
+    }
+
+}
+
+/* ======================================================
+   REDUÇÃO DE MOVIMENTO
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sobre-card {
+        transition: none;
+    }
+
+    .sobre-card:hover {
+        transform: none;
+    }
+
 }

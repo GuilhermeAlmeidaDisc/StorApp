@@ -5,9 +5,20 @@ const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 const avaliacaoModel = require('../models/avaliacaoModel.js');
 const pedidoModel = require('../models/pedidoModel.js');
 const colaboradorModel = require('../models/colaboradorModel.js');
+const notificacaoServices = require('./notificacaoServices.js');
+
+const {
+    emitirNotificacao
+} = require('../Server/socket/notificacaoSocket.js');
 
 function validarId(id, campo = 'ID') {
-    if (id === undefined || id === null || String(id).trim() === '' || !Number.isInteger(Number(id)) || Number(id) <= 0) {
+    if (
+        id === undefined ||
+        id === null ||
+        String(id).trim() === '' ||
+        !Number.isInteger(Number(id)) ||
+        Number(id) <= 0
+    ) {
         throw new ErroAplicacao(
             `${campo} inválido.`,
             CODIGOS_ERRO.ERRO_VALIDACAO
@@ -85,11 +96,15 @@ async function cadastrarAvaliacao(dados, cliente_id) {
         );
     }
 
-    const colaborador_id = pedido.colaborador_id;
+    const colaborador_id = validarId(
+        pedido.colaborador_id,
+        'ID do colaborador'
+    );
 
     const conexaoTransacao = await conexao.getConnection();
 
     let transacaoIniciada = false;
+    let notificacao = null;
 
     try {
         await conexaoTransacao.beginTransaction();
@@ -130,17 +145,42 @@ async function cadastrarAvaliacao(dados, cliente_id) {
             conexaoTransacao
         );
 
+        // Buscar colaborador dentro da transação
+        const colaborador = await colaboradorModel.buscarPorId(
+            colaborador_id,
+            conexaoTransacao
+        );
+
+        if (!colaborador) {
+            throw new ErroAplicacao(
+                'Colaborador não encontrado para receber a notificação.',
+                CODIGOS_ERRO.NAO_ENCONTRADO
+            );
+        }
+
+        // Cadastrar notificação na mesma transação
+        notificacao = await notificacaoServices.cadastrar(
+            {
+                usuario_id: colaborador.usuario_id,
+                tipo: 'avaliacao',
+                titulo: 'Nova avaliação recebida',
+                mensagem: 'Você recebeu uma nova avaliação de um cliente.',
+                referencia_tipo: 'avaliacao',
+                referencia_id: Number(avaliacao)
+            },
+            conexaoTransacao
+        );
+
         await conexaoTransacao.commit();
         transacaoIniciada = false;
 
-        return {
-            avaliacao_id: avaliacao,
-            media_avaliacoes: media
-        };
-
     } catch (erro) {
         if (transacaoIniciada) {
-            await conexaoTransacao.rollback();
+            try {
+                await conexaoTransacao.rollback();
+            } catch (erroRollback) {
+                console.error('Erro ao executar rollback:', erroRollback);
+            }
         }
 
         throw erro;
@@ -148,6 +188,19 @@ async function cadastrarAvaliacao(dados, cliente_id) {
     } finally {
         conexaoTransacao.release();
     }
+
+    // Emitir notificação somente depois do COMMIT
+    if (notificacao) {
+        emitirNotificacao(
+            notificacao.usuario_id,
+            notificacao
+        );
+    }
+
+    return {
+        avaliacao_id: Number(avaliacao),
+        media_avaliacoes: media
+    };
 }
 
 async function listarAvaliacoes(colaborador_id) {

@@ -1,178 +1,380 @@
-.pagina-seguranca {
-  padding: 50px 8%;
+
+:root {
+    --seguranca-azul: #16497c;
+    --seguranca-azul-escuro: #0b1f33;
+    --seguranca-azul-claro: #eaf2f9;
+    --seguranca-fundo: #f5f7fa;
+    --seguranca-texto: #243447;
+    --seguranca-cinza: #6b7a8c;
+    --seguranca-borda: #e2e8f0;
+    --seguranca-branco: #ffffff;
 }
 
-/* =========================
-   INTRODUÇÃO
-========================= */
+body {
+    background: var(--seguranca-fundo);
+    color: var(--seguranca-texto);
+}
+
+/* ESTRUTURA PRINCIPAL */
+
+.pagina-seguranca {
+    padding: 65px 8% 80px;
+}
+
+/* INTRODUÇÃO */
 
 .seguranca-intro {
-  text-align: center;
-  margin-bottom: 50px;
+    max-width: 850px;
+    margin: 0 auto 60px;
+    text-align: center;
 }
 
-.seguranca-intro i {
-  font-size: 60px;
-  margin-bottom: 20px;
+.seguranca-intro > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin-bottom: 25px;
+    border-radius: 24px;
+    color: var(--seguranca-azul);
+    background: var(--seguranca-azul-claro);
+    font-size: 2.8rem;
 }
 
 .seguranca-intro h1 {
-  font-size: 40px;
-  margin-bottom: 20px;
+    margin-bottom: 20px;
+    color: var(--seguranca-azul-escuro);
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1.2;
 }
 
 .seguranca-intro p {
-  max-width: 750px;
-  margin: 0 auto;
-  font-size: 18px;
+    max-width: 750px;
+    margin: 0 auto;
+    color: var(--seguranca-cinza);
+    font-size: 1.05rem;
+    line-height: 1.8;
 }
 
-/* =========================
-   CARDS
-========================= */
+/* CARDS DE SEGURANÇA */
 
 .dicas-seguranca {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  max-width: 1200px;
-  margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .card-seguranca {
-  padding: 30px;
-  border-radius: 15px;
-  border: 1px solid #ddd;
-  text-align: center;
-  background-color: white;
-  transition: 0.3s;
+    padding: 32px 28px;
+    border: 1px solid var(--seguranca-borda);
+    border-radius: 16px;
+    text-align: center;
+    background: var(--seguranca-branco);
+    box-shadow: 0 8px 25px rgba(11, 31, 51, 0.04);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .card-seguranca:hover {
-  transform: translateY(-5px);
+    transform: translateY(-6px);
+    border-color: rgba(22, 73, 124, 0.3);
+    box-shadow: 0 14px 32px rgba(11, 31, 51, 0.09);
 }
 
-.card-seguranca i {
-  font-size: 40px;
-  margin-bottom: 20px;
+.card-seguranca > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 22px;
+    border-radius: 18px;
+    color: var(--seguranca-azul);
+    background: var(--seguranca-azul-claro);
+    font-size: 1.8rem;
 }
 
 .card-seguranca h2 {
-  font-size: 22px;
-  margin-bottom: 15px;
+    margin-bottom: 14px;
+    color: var(--seguranca-azul-escuro);
+    font-size: 1.25rem;
+    font-weight: 750;
+    line-height: 1.4;
 }
 
 .card-seguranca p {
-  font-size: 16px;
-  line-height: 1.6;
+    margin: 0;
+    color: var(--seguranca-cinza);
+    font-size: 0.95rem;
+    line-height: 1.75;
 }
 
-.Textos {
-  color: black;
-}
-
-.TextosGrandes {
-  color: black;
-}
-.TextosBaixo {
-  color: rgb(255, 255, 255);
-}
+/* BOAS PRÁTICAS */
 
 .boas-praticas {
-  max-width: 1200px;
-  margin: 60px auto 0;
-  padding: 40px;
-  border-radius: 15px;
-  background-color: #000000;
+    position: relative;
+    overflow: hidden;
+    max-width: 1200px;
+    margin: 65px auto 0;
+    padding: 50px 45px;
+    border-radius: 20px;
+    color: var(--seguranca-branco);
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(255, 255, 255, 0.09),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            var(--seguranca-azul-escuro),
+            var(--seguranca-azul)
+        );
 }
 
 .boas-praticas-texto {
-  max-width: 800px;
-  margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    margin: 0 auto;
 }
 
-.boas-praticas i {
-  font-size: 35px;
+.boas-praticas-texto > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 18px;
+    border-radius: 16px;
+    color: var(--seguranca-azul-escuro);
+    background: var(--seguranca-branco);
+    font-size: 1.6rem;
 }
 
 .boas-praticas h2 {
-  margin: 15px 0;
+    margin: 0 0 16px;
+    color: var(--seguranca-branco);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    line-height: 1.35;
 }
 
 .boas-praticas p {
-  line-height: 1.6;
+    margin-bottom: 0;
+    color: #d0dce8;
+    font-size: 0.98rem;
+    line-height: 1.8;
 }
 
 .boas-praticas ul {
-  list-style: none;
-  padding: 0;
-  margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 25px;
+    padding: 0;
+    margin: 30px 0 0;
+    list-style: none;
 }
 
 .boas-praticas li {
-  margin: 12px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin: 0;
+    color: var(--seguranca-branco);
+    font-size: 0.95rem;
+    line-height: 1.6;
 }
 
 .boas-praticas li i {
-  font-size: 15px;
-  margin-right: 10px;
+    flex-shrink: 0;
+    margin-top: 4px;
+    color: #8dc5f5;
+    font-size: 0.95rem;
 }
 
+/* ALERTA DE SEGURANÇA */
+
 .alerta-seguranca {
-  max-width: 1200px;
-  margin: 40px auto 0;
-
-  display: flex;
-  align-items: center;
-  gap: 25px;
-
-  padding: 30px;
-
-  border-radius: 15px;
-  border: 2px solid #ddd;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding: 32px;
+    border: 1px solid #cbdced;
+    border-left: 5px solid var(--seguranca-azul);
+    border-radius: 15px;
+    background: var(--seguranca-branco);
+    box-shadow: 0 8px 25px rgba(11, 31, 51, 0.04);
 }
 
 .alerta-seguranca > i {
-  font-size: 45px;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    color: var(--seguranca-azul);
+    background: var(--seguranca-azul-claro);
+    font-size: 1.8rem;
 }
 
 .alerta-seguranca h2 {
-  margin-bottom: 10px;
+    margin-bottom: 10px;
+    color: var(--seguranca-azul-escuro);
+    font-size: 1.35rem;
+    font-weight: 800;
 }
 
 .alerta-seguranca p {
-  margin: 0;
-  line-height: 1.6;
-}
-.seguranca-intro i,
-.card-seguranca i,
-.boas-praticas i,
-.alerta-seguranca > i {
-  color: #2563EB;
+    margin: 0;
+    color: var(--seguranca-cinza);
+    font-size: 0.95rem;
+    line-height: 1.75;
 }
 
-@media (max-width: 900px) {
-  .dicas-seguranca {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.alerta-seguranca a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 18px;
+    color: var(--seguranca-azul);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
+
+.alerta-seguranca a:hover {
+    color: var(--seguranca-azul-escuro);
+}
+
+.alerta-seguranca a i {
+    transition: transform 0.2s ease;
+}
+
+.alerta-seguranca a:hover i {
+    transform: translateX(4px);
+}
+
+/* ACESSIBILIDADE */
+
+.card-seguranca:focus-within,
+.alerta-seguranca a:focus-visible {
+    outline: 3px solid var(--seguranca-azul);
+    outline-offset: 4px;
+}
+
+/* RESPONSIVIDADE - TABLETS */
+
+@media (max-width: 1000px) {
+    .pagina-seguranca {
+        padding: 55px 5% 70px;
+    }
+
+    .dicas-seguranca {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .boas-praticas {
+        padding: 40px 35px;
+    }
+}
+
+/* RESPONSIVIDADE - CELULARES */
 
 @media (max-width: 600px) {
-  .pagina-seguranca {
-    padding: 30px 5%;
-  }
+    .pagina-seguranca {
+        padding: 40px 5% 55px;
+    }
 
-  .dicas-seguranca {
-    grid-template-columns: 1fr;
-  }
+    .seguranca-intro {
+        margin-bottom: 40px;
+    }
 
-  .seguranca-intro h1 {
-    font-size: 30px;
-  }
+    .seguranca-intro > i {
+        width: 70px;
+        height: 70px;
+        font-size: 2.3rem;
+    }
 
-  .alerta-seguranca {
-    flex-direction: column;
-    text-align: center;
-  }
-  
+    .seguranca-intro h1 {
+        font-size: 1.9rem;
+    }
+
+    .seguranca-intro p {
+        font-size: 0.95rem;
+    }
+
+    .dicas-seguranca {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .card-seguranca {
+        padding: 28px 23px;
+    }
+
+    .boas-praticas {
+        margin-top: 45px;
+        padding: 32px 24px;
+        border-radius: 16px;
+    }
+
+    .boas-praticas ul {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .alerta-seguranca {
+        align-items: flex-start;
+        gap: 18px;
+        margin-top: 28px;
+        padding: 25px 20px;
+    }
+
+    .alerta-seguranca > i {
+        width: 50px;
+        height: 50px;
+        border-radius: 13px;
+        font-size: 1.4rem;
+    }
+
+    .alerta-seguranca h2 {
+        font-size: 1.15rem;
+    }
+}
+
+/* TELAS MUITO PEQUENAS */
+
+@media (max-width: 380px) {
+    .alerta-seguranca {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* REDUÇÃO DE MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    .card-seguranca,
+    .alerta-seguranca a,
+    .alerta-seguranca a i {
+        transition: none;
+    }
+
+    .card-seguranca:hover,
+    .alerta-seguranca a:hover i {
+        transform: none;
+    }
 }

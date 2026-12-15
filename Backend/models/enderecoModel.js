@@ -1,8 +1,8 @@
-
 const { conexao } = require('../connection/db.js');
 
 // Cadastrar endereço
-async function cadastrar(dados) {
+async function cadastrar(dados, conexaoTransacao) {
+    const conn = conexaoTransacao || conexao;
     const {
         usuario_id,
         cep,
@@ -11,10 +11,12 @@ async function cadastrar(dados) {
         complemento,
         bairro,
         cidade,
-        uf
+        uf,
+        latitude,
+        longitude
     } = dados;
 
-    const [resultado] = await conexao.execute(
+    const [resultado] = await conn.execute(
         `INSERT INTO enderecos (
             usuario_id,
             cep,
@@ -23,8 +25,10 @@ async function cadastrar(dados) {
             complemento,
             bairro,
             cidade,
-            uf
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+            uf,
+            latitude,
+            longitude
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
             usuario_id,
             cep,
@@ -33,7 +37,9 @@ async function cadastrar(dados) {
             complemento || null,
             bairro || null,
             cidade,
-            uf
+            uf,
+            latitude ?? null,
+            longitude ?? null
         ]
     );
 
@@ -53,6 +59,8 @@ async function listarPorUsuario(usuarioId) {
             bairro,
             cidade,
             uf,
+            latitude,
+            longitude,
             ativo
          FROM enderecos
          WHERE usuario_id = ? AND ativo = 1
@@ -76,6 +84,8 @@ async function buscarPorIdDoUsuario(enderecoId, usuarioId) {
             bairro,
             cidade,
             uf,
+            latitude,
+            longitude,
             ativo
          FROM enderecos
          WHERE id = ? AND usuario_id = ? AND ativo = 1`,
@@ -94,7 +104,9 @@ async function atualizar(enderecoId, usuarioId, dados) {
         complemento,
         bairro,
         cidade,
-        uf
+        uf,
+        latitude,
+        longitude
     } = dados;
 
     const [resultado] = await conexao.execute(
@@ -106,16 +118,20 @@ async function atualizar(enderecoId, usuarioId, dados) {
             complemento = ?,
             bairro = ?,
             cidade = ?,
-            uf = ?
+            uf = ?,
+            latitude = ?,
+            longitude = ?
          WHERE id = ? AND usuario_id = ? AND ativo = 1`,
         [
             cep,
             rua,
             numero,
-            complemento,
-            bairro,
+            complemento ?? null,
+            bairro ?? null,
             cidade,
             uf,
+            latitude ?? null,
+            longitude ?? null,
             enderecoId,
             usuarioId
         ]
@@ -136,10 +152,35 @@ async function desativar(enderecoId, usuarioId) {
     return resultado.affectedRows;
 }
 
+async function verificarEndereco(usuarioId, conexaoTransacao){
+    const conn = conexaoTransacao || conexao;
+
+    const [resultado] = await conn.execute(
+        `SELECT id, usuario_id
+         FROM enderecos
+         WHERE usuario_id = ? AND ativo = 1
+         LIMIT 1;`,
+        [usuarioId]
+    );
+
+    return resultado[0];
+}
+
+async function buscarColaboradoresProximos(latitude, longitude, raioKm){
+    const [resultado] = await conexao.query(
+        'CALL sp_buscar_colaboradores_proximos(?, ?, ?)',
+        [latitude, longitude, raioKm]
+    );
+
+    return resultado[0];
+}
+
 module.exports = {
     cadastrar,
     listarPorUsuario,
     buscarPorIdDoUsuario,
     atualizar,
-    desativar
+    desativar,
+    verificarEndereco,
+    buscarColaboradoresProximos
 };

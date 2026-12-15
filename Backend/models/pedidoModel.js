@@ -99,7 +99,9 @@ async function buscarPorIdDoColaborador(pedidoId, colaboradorId) {
             p.*,
             u.nome AS nome_cliente,
             u.email AS email_cliente,
-            s.titulo AS titulo_servico
+            s.titulo AS titulo_servico,
+            s.tipo_preco AS tipo_preco,
+            s.preco AS preco_servico
          FROM pedidos p
          INNER JOIN usuarios u ON u.id = p.cliente_id
          INNER JOIN servicos s ON s.id = p.servico_id
@@ -137,7 +139,9 @@ async function listarPorColaborador(colaboradorId) {
         `SELECT
             p.*,
             u.nome AS nome_cliente,
-            s.titulo AS titulo_servico
+            s.titulo AS titulo_servico,
+            s.tipo_preco AS tipo_preco,
+            s.preco AS preco_servico
          FROM pedidos p
          INNER JOIN usuarios u ON u.id = p.cliente_id
          INNER JOIN servicos s ON s.id = p.servico_id

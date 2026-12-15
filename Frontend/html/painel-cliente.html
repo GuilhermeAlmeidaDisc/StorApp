@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StorAPP | Painel do Cliente</title>
+
+    <meta name="description"
+        content="Acompanhe seus pedidos, encontre profissionais e gerencie sua conta no StorAPP.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/painel-cliente.css">
+</head>
+
+<body>
+
+    <div class="painel-container">
+
+        <!-- =====================================
+             MENU LATERAL
+        ====================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="home.html">
+                    <span class="logo-icone">
+                        <i class="fa-solid fa-handshake"></i>
+                    </span>
+                    <span>Stor<span>APP</span></span>
+                </a>
+            </div>
+
+            <div class="sidebar-perfil">
+                <div class="perfil-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="perfil-info">
+                    <strong id="nomeClienteSidebar">Olá, cliente</strong>
+                    <span>Minha conta</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Menu principal">
+
+                <span class="nav-titulo">MENU PRINCIPAL</span>
+
+                <a href="painel-cliente.html"
+                    class="nav-link active"
+                    aria-current="page">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Visão geral</span>
+                </a>
+
+                <a href="servicos.html" class="nav-link">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Buscar profissionais</span>
+                </a>
+
+                <a href="#pedidos" class="nav-link">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>Meus pedidos</span>
+                </a>
+
+                <a href="#favoritos" class="nav-link">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Favoritos</span>
+                </a>
+
+                <a href="#mensagens" class="nav-link">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Mensagens</span>
+                </a>
+
+                <span class="nav-titulo nav-titulo-conta">MINHA CONTA</span>
+
+                <a href="#perfil" class="nav-link">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>Meu perfil</span>
+                </a>
+
+                <a href="#enderecos" class="nav-link">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Meus endereços</span>
+                </a>
+
+                <a href="#pagamentos" class="nav-link">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span>Pagamentos</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="home.html" class="nav-link">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Voltar ao site</span>
+                </a>
+
+                <button type="button" class="nav-link btn-sair" id="btnSair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair da conta</span>
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- =====================================
+             CONTEÚDO PRINCIPAL
+        ====================================== -->
+
+        <main class="conteudo-principal">
+
+            <!-- CABEÇALHO -->
+
+            <header class="topbar">
+
+                <div class="topbar-esquerda">
+
+                    <button type="button"
+                        class="btn-menu-mobile"
+                        id="btnMenuMobile"
+                        aria-label="Abrir menu"
+                        aria-expanded="false">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <span class="topbar-subtitulo">Área do cliente</span>
+                        <h1>Visão geral</h1>
+                    </div>
+
+                </div>
+
+                <div class="topbar-acoes">
+
+                                        
+                    <div class="notificacoes-wrapper">
+
+                        <button type="button"
+                            class="btn-notificacoes"
+                            id="btnNotificacoes"
+                            aria-label="Abrir notificações"
+                            aria-expanded="false"
+                            aria-controls="painelNotificacoes">
+
+                            <i class="fa-regular fa-bell"></i>
+
+                            <span class="notificacao-indicador"
+                                id="indicadorNotificacoes"
+                                hidden></span>
+                        </button>
+
+                        <section class="notificacoes-painel"
+                            id="painelNotificacoes"
+                            aria-label="Central de notificações"
+                            hidden>
+
+                            <div class="notificacoes-cabecalho">
+
+                                <div>
+                                    <h2>Notificações</h2>
+                                    <span id="totalNotificacoes">Suas atualizações</span>
+                                </div>
+
+                                <button type="button"
+                                    id="btnMarcarTodasLidas"
+                                    class="btn-marcar-todas">
+                                    Marcar todas como lidas
+                                </button>
+
+                            </div>
+
+                            <div class="notificacoes-lista" id="listaNotificacoes">
+
+                                <div class="notificacoes-carregando">
+                                    <i class="fa-solid fa-spinner fa-spin"></i>
+                                    Carregando notificações...
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+
+                    <div class="topbar-usuario">
+                        <div class="usuario-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div class="usuario-info">
+                            <strong id="nomeClienteHeader">Cliente</strong>
+                            <span>Cliente</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- BOAS-VINDAS -->
+
+            <section class="boas-vindas">
+
+                <div class="boas-vindas-texto">
+                    <span class="boas-vindas-etiqueta">
+                        <i class="fa-solid fa-sparkles"></i>
+                        SEU ESPAÇO STORAPP
+                    </span>
+
+                    <h2>
+                        Olá, <span id="nomeCliente">tudo bem?</span>
+                    </h2>
+
+                    <p>
+                        Encontre profissionais qualificados e acompanhe
+                        tudo o que acontece com seus pedidos.
+                    </p>
+
+                    <a href="servicos.html" class="btn-buscar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Encontrar profissionais
+                    </a>
+                </div>
+
+                <div class="boas-vindas-icone">
+                    <i class="fa-solid fa-house-chimney-user"></i>
+                </div>
+
+            </section>
+
+            <!-- RESUMO DOS PEDIDOS -->
+
+            <section class="secao-resumo" id="pedidos">
+
+                <div class="secao-cabecalho">
+                    <div>
+                        <span class="secao-subtitulo">ACOMPANHAMENTO</span>
+                        <h2>Resumo dos pedidos</h2>
+                    </div>
+
+                    <a href="#pedidos" class="link-ver-todos">
+                        Ver todos
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="resumo-grid">
+
+                    <article class="resumo-card">
+                        <div class="resumo-icone pendente">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+
+                        <div class="resumo-info">
+                            <span>Pendentes</span>
+                            <strong id="totalPendentes">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="resumo-card">
+                        <div class="resumo-icone aceito">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <div class="resumo-info">
+                            <span>Aceitos</span>
+                            <strong id="totalAceitos">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="resumo-card">
+                        <div class="resumo-icone andamento">
+                            <i class="fa-solid fa-gear"></i>
+                        </div>
+
+                        <div class="resumo-info">
+                            <span>Em andamento</span>
+                            <strong id="totalAndamento">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="resumo-card">
+                        <div class="resumo-icone concluidos">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+
+                        <div class="resumo-info">
+                            <span>Concluídos</span>
+                            <strong id="totalConcluidos">0</strong>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- PEDIDOS RECENTES -->
+
+            <section class="secao-pedidos">
+
+                <div class="secao-cabecalho">
+                    <div>
+                        <span class="secao-subtitulo">SEUS SERVIÇOS</span>
+                        <h2>Pedidos recentes</h2>
+                    </div>
+                </div>
+
+                <div class="pedidos-container" id="listaPedidos">
+
+                    <div class="estado-vazio">
+                        <div class="estado-vazio-icone">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </div>
+
+                        <h3>Você ainda não possui pedidos</h3>
+
+                        <p>
+                            Quando solicitar um serviço, poderá acompanhar
+                            os detalhes e o andamento por aqui.
+                        </p>
+
+                        <a href="servicos.html" class="btn-estado-vazio">
+                            Encontrar um profissional
+                        </a>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ATALHOS -->
+
+            <section class="secao-atalhos">
+
+                <div class="secao-cabecalho">
+                    <div>
+                        <span class="secao-subtitulo">ACESSO RÁPIDO</span>
+                        <h2>O que você procura?</h2>
+                    </div>
+                </div>
+
+                <div class="atalhos-grid">
+
+                    <a href="servicos.html" class="atalho-card">
+                        <div class="atalho-icone azul">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+
+                        <div>
+                            <h3>Buscar profissionais</h3>
+                            <p>Encontre alguém para resolver o que precisa.</p>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right atalho-seta"></i>
+                    </a>
+
+                    <a href="#favoritos" class="atalho-card">
+                        <div class="atalho-icone vermelho">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+
+                        <div>
+                            <h3>Meus favoritos</h3>
+                            <p>Acesse os profissionais que você salvou.</p>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right atalho-seta"></i>
+                    </a>
+
+                    <a href="#mensagens" class="atalho-card">
+                        <div class="atalho-icone amarelo">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+
+                        <div>
+                            <h3>Minhas mensagens</h3>
+                            <p>Converse com os profissionais.</p>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right atalho-seta"></i>
+                    </a>
+
+                    <a href="#perfil" class="atalho-card">
+                        <div class="atalho-icone verde">
+                            <i class="fa-solid fa-user-gear"></i>
+                        </div>
+
+                        <div>
+                            <h3>Minha conta</h3>
+                            <p>Gerencie seus dados pessoais.</p>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right atalho-seta"></i>
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ DO PAINEL -->
+
+            <footer class="painel-footer">
+                <p>
+                    © 2026 StorAPP. Todos os direitos reservados.
+                </p>
+
+                <a href="contato.html">Precisa de ajuda?</a>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- SCRIPTS -->
+
+    <script src="../js/config.js" defer></script>
+    <script src="../js/fetch/painelClienteFetch.js" defer></script>
+    <script src="../js/view/painelCliente.js" defer></script>
+
+</body>
+
+</html>

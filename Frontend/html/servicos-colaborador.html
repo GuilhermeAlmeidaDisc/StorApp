@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StorAPP | Meus Serviços</title>
+
+    <meta name="description"
+        content="Gerencie os serviços oferecidos no seu perfil profissional do StorAPP.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/painel-cliente.css">
+    <link rel="stylesheet" href="../css/servicos-colaborador.css">
+    <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+
+<body>
+
+    <div class="painel-container">
+
+        <!-- SIDEBAR -->
+                
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="painel-colaborador.html">
+                    <span class="logo-texto">Stor<span>APP</span></span>
+                </a>
+
+                <button type="button" class="btn-fechar-sidebar" id="btnFecharSidebar" aria-label="Fechar menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-perfil">
+                <div class="perfil-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+
+                <div class="perfil-info">
+                    <strong id="nomeColaboradorSidebar">Carregando...</strong>
+                    <span>Colaborador</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Menu principal">
+
+                <span class="nav-titulo">MENU PRINCIPAL</span>
+
+                <a href="painel-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Visão geral</span>
+                </a>
+
+                <a href="pedidos-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>Solicitações</span>
+                </a>
+
+                <a href="servicos-colaborador.html" class="nav-link active">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Meus serviços</span>
+                </a>
+
+                <a href="disponibilidade-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Disponibilidade</span>
+                </a>
+
+                <a href="avaliacoes-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Minhas avaliações</span>
+                </a>
+
+                <a href="mensagens-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Mensagens</span>
+                </a>
+
+                <span class="nav-titulo nav-titulo-conta">MINHA CONTA</span>
+
+                <a href="perfil-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Meu perfil</span>
+                </a>
+
+                <a href="pagamentos-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Financeiro</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" class="btn-sair" id="btnSair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair da conta</span>
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="painel-conteudo">
+
+            <!-- TOPBAR -->
+            <header class="painel-topbar">
+
+                <div class="topbar-esquerda">
+
+                    <button
+                        type="button"
+                        class="btn-menu-mobile"
+                        id="btnMenuMobile"
+                        aria-label="Abrir menu">
+
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div class="topbar-titulo">
+                        <span>Área profissional</span>
+                        <h1>Meus serviços</h1>
+                    </div>
+
+                </div>
+
+                <div class="topbar-direita">
+
+                    <div class="notificacoes-wrapper">
+
+                        <button
+                            type="button"
+                            class="btn-notificacoes"
+                            id="btnNotificacoes"
+                            aria-label="Notificações">
+
+                            <i class="fa-regular fa-bell"></i>
+
+                            <span
+                                class="indicador-notificacoes"
+                                id="indicadorNotificacoes"
+                                hidden>
+                            </span>
+                        </button>
+
+                        <div
+                            class="notificacoes-painel"
+                            id="painelNotificacoes"
+                            hidden>
+
+                            <div class="notificacoes-cabecalho">
+
+                                <div>
+                                    <strong>Notificações</strong>
+                                    <span id="totalNotificacoes">0 não lidas</span>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    id="btnMarcarTodasLidas">
+                                    Marcar todas como lidas
+                                </button>
+
+                            </div>
+
+                            <div
+                                class="notificacoes-lista"
+                                id="listaNotificacoes">
+
+                                <p>Carregando notificações...</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="topbar-usuario">
+
+                        <div class="topbar-avatar">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+
+                        <span id="nomeColaboradorHeader">Colaborador</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- PÁGINA -->
+            <section class="pagina-servicos-colaborador">
+
+                <!-- INTRODUÇÃO -->
+                <section class="servicos-colab-introducao">
+
+                    <div>
+                        <span class="servicos-colab-etiqueta">
+                            <i class="fa-solid fa-briefcase"></i>
+                            SEU CATÁLOGO PROFISSIONAL
+                        </span>
+
+                        <h2>Gerencie seus serviços</h2>
+
+                        <p>
+                            Apresente seu trabalho aos clientes, mantenha seus
+                            preços atualizados e escolha quais serviços deseja oferecer.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-novo-servico"
+                        id="btnNovoServico">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Adicionar serviço
+
+                    </button>
+
+                </section>
+
+                <!-- FEEDBACK -->
+                <div
+                    class="servicos-colab-feedback"
+                    id="mensagemFeedback"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <!-- INDICADORES -->
+                <section class="servicos-colab-resumo">
+
+                    <article class="servico-resumo-card">
+                        <div class="servico-resumo-icone total">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+
+                        <div>
+                            <span>Total de serviços</span>
+                            <strong id="totalServicos">—</strong>
+                        </div>
+                    </article>
+
+                    <article class="servico-resumo-card">
+                        <div class="servico-resumo-icone ativo">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+
+                        <div>
+                            <span>Serviços ativos</span>
+                            <strong id="totalAtivos">—</strong>
+                        </div>
+                    </article>
+
+                    <article class="servico-resumo-card">
+                        <div class="servico-resumo-icone inativo">
+                            <i class="fa-solid fa-circle-pause"></i>
+                        </div>
+
+                        <div>
+                            <span>Serviços inativos</span>
+                            <strong id="totalInativos">—</strong>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- FORMULÁRIO -->
+                <section
+                    class="servico-formulario-card"
+                    id="cardFormularioServico"
+                    hidden>
+
+                    <div class="servico-formulario-cabecalho">
+
+                        <div>
+                            <span class="servicos-colab-subtitulo">
+                                CADASTRO PROFISSIONAL
+                            </span>
+
+                            <h3 id="tituloFormularioServico">
+                                Adicionar serviço
+                            </h3>
+
+                            <p>
+                                Informe os detalhes do serviço que deseja oferecer.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn-fechar-formulario"
+                            id="btnFecharFormulario"
+                            aria-label="Fechar formulário">
+
+                            <i class="fa-solid fa-xmark"></i>
+
+                        </button>
+
+                    </div>
+
+                    <form id="formServico" novalidate>
+
+                        <input type="hidden" id="servicoId">
+
+                        <div class="servico-form-grid">
+
+                            <div class="servico-campo">
+                                <label for="tituloServico">
+                                    Nome do serviço *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="tituloServico"
+                                    name="titulo"
+                                    maxlength="120"
+                                    placeholder="Ex.: Instalação elétrica"
+                                    required>
+
+                                <span
+                                    class="servico-erro"
+                                    id="erroTitulo">
+                                </span>
+                            </div>
+
+                            <div class="servico-campo">
+                                <label for="categoriaServico">
+                                    Categoria *
+                                </label>
+
+                                <select
+                                    id="categoriaServico"
+                                    name="categoria_id"
+                                    required>
+
+                                    <option value="">Selecione uma categoria</option>
+
+                                </select>
+
+                                <span
+                                    class="servico-erro"
+                                    id="erroCategoria">
+                                </span>
+                            </div>
+
+                            <div class="servico-campo servico-campo-completo">
+                                <label for="descricaoServico">
+                                    Descrição *
+                                </label>
+
+                                <textarea
+                                    id="descricaoServico"
+                                    name="descricao"
+                                    rows="5"
+                                    maxlength="2000"
+                                    placeholder="Descreva o serviço, o que está incluído e outras informações importantes."
+                                    required>
+                                </textarea>
+
+                                <div class="servico-contador">
+                                    <span id="contadorDescricao">0/2000</span>
+                                </div>
+
+                                <span
+                                    class="servico-erro"
+                                    id="erroDescricao">
+                                </span>
+                            </div>
+
+                            <div class="servico-campo">
+                                <label for="tipoPreco">
+                                    Forma de cobrança *
+                                </label>
+
+                                <select id="tipoPreco" name="tipo_preco" required>
+                                    <option value="">Selecione</option>
+                                    <option value="fixo">Preço fixo</option>
+                                    <option value="hora">Por hora</option>
+                                    <option value="orcamento">Sob orçamento</option>
+                                </select>
+
+                                <span
+                                    class="servico-erro"
+                                    id="erroTipoPreco">
+                                </span>
+                            </div>
+
+                            <div class="servico-campo" id="campoPreco">
+                                <label for="precoServico">
+                                    Valor (R$) *
+                                </label>
+
+                                <div class="servico-input-moeda">
+                                    <span>R$</span>
+
+                                    <input
+                                        type="number"
+                                        id="precoServico"
+                                        name="preco"
+                                        min="0.01"
+                                        step="0.01"
+                                        placeholder="0,00">
+                                </div>
+
+                                <span
+                                    class="servico-erro"
+                                    id="erroPreco">
+                                </span>
+
+                                <small id="ajudaPreco">
+                                    Informe o preço cobrado pelo serviço.
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <div class="servico-formulario-acoes">
+
+                            <button
+                                type="button"
+                                class="btn-cancelar-servico"
+                                id="btnCancelarServico">
+                                Cancelar
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="btn-salvar-servico"
+                                id="btnSalvarServico">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                Salvar serviço
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- LISTAGEM -->
+                <section class="servicos-colab-listagem">
+
+                    <div class="servicos-colab-listagem-cabecalho">
+
+                        <div>
+                            <span class="servicos-colab-subtitulo">
+                                SEU CATÁLOGO
+                            </span>
+
+                            <h3>Serviços cadastrados</h3>
+
+                            <p>
+                                Consulte e gerencie os serviços disponíveis no seu perfil.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn-atualizar-servicos"
+                            id="btnAtualizarServicos">
+
+                            <i class="fa-solid fa-rotate"></i>
+                            Atualizar
+
+                        </button>
+
+                    </div>
+
+                    <!-- FILTROS -->
+                    <div class="servicos-colab-filtros">
+
+                        <div class="servico-filtro-campo">
+                            <label for="filtroStatusServico">Status</label>
+
+                            <select id="filtroStatusServico">
+                                <option value="todos">Todos</option>
+                                <option value="ativo">Ativos</option>
+                                <option value="inativo">Inativos</option>
+                            </select>
+                        </div>
+
+                        <div class="servico-filtro-campo">
+                            <label for="filtroCategoriaServico">Categoria</label>
+
+                            <select id="filtroCategoriaServico">
+                                <option value="todas">Todas as categorias</option>
+                            </select>
+                        </div>
+
+                        <div class="servico-filtro-campo">
+                            <label for="filtroBuscaServico">Buscar serviço</label>
+
+                            <div class="servico-campo-busca">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                <input
+                                    type="search"
+                                    id="filtroBuscaServico"
+                                    placeholder="Digite o nome do serviço...">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- RESULTADOS -->
+                    <div class="servicos-colab-resultados">
+
+                        <div class="servicos-colab-resultados-cabecalho">
+                            <span id="quantidadeServicos">
+                                Carregando serviços...
+                            </span>
+                        </div>
+
+                        <div
+                            class="servicos-colab-lista"
+                            id="listaServicos">
+
+                            <div class="servicos-colab-carregando">
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+                                <span>Carregando seus serviços...</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- RODAPÉ -->
+                <footer class="painel-footer">
+
+                    <span>
+                        © 2026 StorAPP. Todos os direitos reservados.
+                    </span>
+
+                    <div>
+                        <a href="termosUso.html">Termos de uso</a>
+                        <a href="seguranca.html">Segurança</a>
+                    </div>
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MODAL DE CONFIRMAÇÃO -->
+    <div
+        class="modal fade"
+        id="modalConfirmarServico"
+        tabindex="-1"
+        aria-labelledby="tituloModalServico"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="tituloModalServico">
+                        Confirmar alteração
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Fechar">
+                    </button>
+
+                </div>
+
+                <div class="modal-body" id="mensagemModalServico">
+                    Deseja realmente realizar esta alteração?
+                </div>
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn-modal-cancelar"
+                        data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn-modal-confirmar"
+                        id="btnConfirmarAlteracaoServico">
+                        Confirmar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/fetch/painelColaboradorFetch.js"></script>
+    <script src="../js/fetch/servicosColaboradorFetch.js"></script>
+    <script src="../js/view/servicosColaborador.js"></script>
+
+</body>
+</html>

@@ -1,35 +1,40 @@
+
 <!doctype html>
-<html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Confira dicas de segurança para contratar profissionais e utilizar o StorAPP com mais tranquilidade."
+    >
+
+    <title>Segurança | StorAPP</title>
+
+    <!-- Ícones -->
     <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-      crossorigin="anonymous"
-    />
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-      crossorigin="anonymous"
-    ></script>
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    >
+
+    <!-- Fonte -->
     <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../css/reset.css" />
-    <link rel="stylesheet" href="../css/header.css" />
-    <link rel="stylesheet" href="../css/modals.css" />
-    <link rel="stylesheet" href="../css/seguranca.css" />
-    <link rel="stylesheet" href="../css/footer.css" />
-    <title>Segurança</title>
-  </head>
-  <body>
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/seguranca.css">
+    <link rel="stylesheet" href="../css/footer.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+        
     <header class="header">
         <div class="header-container">
 
@@ -40,25 +45,24 @@
                 <span>StorAPP</span>
             </a>
 
-            <nav class="nav-links" id="navLinks">
+            <nav class="nav-links" id="headerNav">
                 <a href="home.html">Início</a>
                 <a href="servicos.html">Serviços</a>
-                <a href="contato.html">Contato</a>
                 <a href="colaborador.html">Seja um profissional</a>
+                <a href="contato.html">Contato</a>
             </nav>
 
             <div class="header-actions">
-                <button class="btn-entrar" id="btnEntrar" type="button">
-                    <i class="fa-regular fa-user"></i>
-                    Entrar
-                </button>
+                <a href="login.html" class="btn-entrar">Entrar</a>
+                <a href="cadastro.html" class="btn-cadastrar">Cadastrar</a>
 
                 <button
-                    class="menu-toggle"
-                    id="menuToggle"
                     type="button"
+                    class="menu-toggle"
+                    id="headerMenuToggle"
                     aria-label="Abrir menu"
                     aria-expanded="false"
+                    aria-controls="headerNav"
                 >
                     <i class="fa-solid fa-bars"></i>
                 </button>
@@ -66,274 +70,271 @@
 
         </div>
     </header>
+
     <main class="pagina-seguranca">
-      <section class="seguranca-intro">
-        <i class="fa-solid fa-shield-halved"></i>
-        <h1 class="TextosGrandes">Segurança no StorAPP</h1>
-        <p class="Textos">
-          Queremos que você contrate serviços com tranquilidade. Confira algumas
-          dicas importantes para evitar golpes e ter uma experiência segura
-          dentro da plataforma.
-        </p>
-      </section>
 
-      <section class="dicas-seguranca">
-        <div class="card-seguranca">
-          <i class="fa-solid fa-user-check"></i>
-          <h2 class="Textos">Confira o perfil</h2>
-          <p class="Textos">
-            Antes de contratar, verifique o perfil do colaborador, avaliações,
-            quantidade de serviços realizados e comentários de outros clientes.
-          </p>
-        </div>
+        <!-- INTRODUÇÃO -->
+        <section class="seguranca-intro">
 
-        <div class="card-seguranca">
-          <i class="fa-solid fa-star"></i>
-          <h2 class="Textos">Veja as avaliações</h2>
-          <p class="Textos">
-            Dê preferência para profissionais bem avaliados. Leia os comentários
-            de outros clientes para conhecer melhor a experiência deles.
-          </p>
-        </div>
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
 
-        <div class="card-seguranca">
-          <i class="fa-solid fa-money-bill-wave"></i>
-          <h2 class="Textos">Cuidado com pagamentos</h2>
-          <p class="Textos">
-            Desconfie de pedidos de pagamento antecipado fora da plataforma ou
-            de valores muito diferentes do combinado.
-          </p>
-        </div>
+            <h1 class="TextosGrandes">
+                Segurança no StorAPP
+            </h1>
 
-        <div class="card-seguranca">
-          <i class="fa-solid fa-comments"></i>
-          <h2 class="Textos">Converse pelo StorAPP</h2>
-          <p class="Textos">
-            Sempre que possível, mantenha a conversa dentro da plataforma.
-            Assim, as informações do serviço ficam registradas.
-          </p>
-        </div>
+            <p class="Textos">
+                Queremos que você contrate serviços com tranquilidade.
+                Confira algumas dicas importantes para evitar golpes e
+                ter uma experiência segura dentro da plataforma.
+            </p>
 
-        <div class="card-seguranca">
-          <i class="fa-solid fa-handshake"></i>
-          <h2 class="Textos">Combine tudo antes</h2>
-          <p class="Textos">
-            Combine previamente o serviço, preço, horário, endereço e materiais
-            necessários para evitar problemas.
-          </p>
-        </div>
+        </section>
 
-        <div class="card-seguranca">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <h2 class="Textos">Desconfie de ofertas suspeitas</h2>
-          <p class="Textos">
-            Se uma oferta parecer boa demais para ser verdade, tome cuidado.
-            Nunca compartilhe senhas, códigos ou informações bancárias.
-          </p>
-        </div>
-      </section>
+        <!-- DICAS DE SEGURANÇA -->
+        <section class="dicas-seguranca" aria-label="Dicas de segurança">
 
-      <section class="boas-praticas">
-        <div class="boas-praticas-texto">
-          <i class="fa-solid fa-heart"></i>
+            <div class="card-seguranca">
 
-          <h2 class="TextosBaixo">
-            Boas maneiras também fazem parte da segurança
-          </h2>
+                <i class="fa-solid fa-user-check" aria-hidden="true"></i>
 
-          <p class="TextosBaixo">
-            O StorAPP é uma comunidade formada por clientes e profissionais.
-            Respeite o próximo e mantenha uma comunicação educada durante todo o
-            processo.
-          </p>
+                <h2 class="Textos">Confira o perfil</h2>
 
-          <ul>
-            <li class="TextosBaixo">
-              <i class="fa-solid fa-check"></i>
-              Seja educado e respeitoso.
-            </li>
+                <p class="Textos">
+                    Antes de contratar, verifique o perfil do colaborador,
+                    avaliações, quantidade de serviços realizados e
+                    comentários de outros clientes.
+                </p>
 
-            <li class="TextosBaixo">
-              <i class="fa-solid fa-check"></i>
-              Cumpra os horários combinados.
-            </li>
+            </div>
 
-            <li class="TextosBaixo">
-              <i class="fa-solid fa-check"></i>
-              Não faça comentários ofensivos.
-            </li>
+            <div class="card-seguranca">
 
-            <li class="TextosBaixo">
-              <i class="fa-solid fa-check"></i>
-              Avalie o serviço de forma justa.
-            </li>
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
 
-            <li class="TextosBaixo">
-              <i class="fa-solid fa-check"></i>
-              Resolva problemas através do suporte.
-            </li>
-          </ul>
-        </div>
-      </section>
+                <h2 class="Textos">Veja as avaliações</h2>
 
-      <section class="alerta-seguranca">
-        <i class="fa-solid fa-circle-exclamation"></i>
+                <p class="Textos">
+                    Dê preferência para profissionais bem avaliados.
+                    Leia os comentários de outros clientes para conhecer
+                    melhor a experiência deles.
+                </p>
 
-        <div>
-          <h2 class="Textos">Encontrou algo suspeito?</h2>
+            </div>
 
-          <p class="Textos">
-            Se você perceber uma tentativa de golpe, perfil falso, comportamento
-            inadequado ou qualquer situação suspeita, não continue a negociação
-            e entre em contato com o suporte do StorAPP.
-          </p>
-        </div>
-      </section>
+            <div class="card-seguranca">
+
+                <i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>
+
+                <h2 class="Textos">Cuidado com pagamentos</h2>
+
+                <p class="Textos">
+                    Desconfie de pedidos de pagamento antecipado fora da
+                    plataforma ou de valores muito diferentes do combinado.
+                </p>
+
+            </div>
+
+            <div class="card-seguranca">
+
+                <i class="fa-solid fa-comments" aria-hidden="true"></i>
+
+                <h2 class="Textos">Converse pelo StorAPP</h2>
+
+                <p class="Textos">
+                    Sempre que possível, mantenha a conversa dentro da
+                    plataforma. Assim, as informações do serviço ficam
+                    registradas.
+                </p>
+
+            </div>
+
+            <div class="card-seguranca">
+
+                <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+
+                <h2 class="Textos">Combine tudo antes</h2>
+
+                <p class="Textos">
+                    Combine previamente o serviço, preço, horário,
+                    endereço e materiais necessários para evitar problemas.
+                </p>
+
+            </div>
+
+            <div class="card-seguranca">
+
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+
+                <h2 class="Textos">Desconfie de ofertas suspeitas</h2>
+
+                <p class="Textos">
+                    Se uma oferta parecer boa demais para ser verdade,
+                    tome cuidado. Nunca compartilhe senhas, códigos ou
+                    informações bancárias.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- BOAS PRÁTICAS -->
+        <section class="boas-praticas">
+
+            <div class="boas-praticas-texto">
+
+                <i class="fa-solid fa-heart" aria-hidden="true"></i>
+
+                <h2 class="TextosBaixo">
+                    Boas maneiras também fazem parte da segurança
+                </h2>
+
+                <p class="TextosBaixo">
+                    O StorAPP é uma comunidade formada por clientes e
+                    profissionais. Respeite o próximo e mantenha uma
+                    comunicação educada durante todo o processo.
+                </p>
+
+                <ul>
+
+                    <li class="TextosBaixo">
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        Seja educado e respeitoso.
+                    </li>
+
+                    <li class="TextosBaixo">
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        Cumpra os horários combinados.
+                    </li>
+
+                    <li class="TextosBaixo">
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        Não faça comentários ofensivos.
+                    </li>
+
+                    <li class="TextosBaixo">
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        Avalie o serviço de forma justa.
+                    </li>
+
+                    <li class="TextosBaixo">
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        Resolva problemas através do suporte.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+        <!-- ALERTA DE SEGURANÇA -->
+        <section class="alerta-seguranca">
+
+            <i
+                class="fa-solid fa-circle-exclamation"
+                aria-hidden="true"
+            ></i>
+
+            <div>
+
+                <h2 class="Textos">
+                    Encontrou algo suspeito?
+                </h2>
+
+                <p class="Textos">
+                    Se você perceber uma tentativa de golpe, perfil falso,
+                    comportamento inadequado ou qualquer situação suspeita,
+                    não continue a negociação e entre em contato com o
+                    suporte do StorAPP.
+                </p>
+
+                <a href="contato.html">
+                    Falar com o suporte
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+
+            </div>
+
+        </section>
+
     </main>
-    <footer>
+
+    <!-- RODAPÉ -->
+    <footer class="storapp-footer">
+
+        <div class="footer-container">
+
+            <!-- MARCA -->
+
+            <div class="footer-brand">
+
+                <a href="home.html" class="footer-logo">
+
+                    <span class="footer-logo-icon">
+                        <i class="fa-solid fa-store"></i>
+                    </span>
+
+                    <span>StorAPP</span>
+
+                </a>
+
+                <p>
+                    Conectando pessoas a soluções.
+                    Encontre profissionais e serviços com facilidade.
+                </p>
+
+            </div>
+
+
+            <!-- NAVEGAÇÃO -->
+
+            <div class="footer-navigation">
+
+                <h3>Navegação</h3>
+
+                <a href="home.html">Início</a>
+                <a href="servicos.html">Serviços</a>
+                <a href="colaborador.html">Seja um profissional</a>
+                <a href="contato.html">Contato</a>
+
+            </div>
+
+
+            <!-- INFORMAÇÕES -->
+
+            <div class="footer-information">
+
+                <h3>Informações</h3>
+
+                <a href="sobre.html">Sobre nós</a>
+                <a href="termosUso.html">Termos de uso</a>
+                <a href="seguranca.html">Segurança</a>
+                <a href="contato.html">Central de contato</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PARTE INFERIOR -->
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 StorAPP. Todos os direitos reservados.
+            </p>
+
+            <span>
+                Feito para conectar pessoas.
+                <i class="fa-solid fa-heart"></i>
+            </span>
+
+        </div>
+
     </footer>
-    <div
-        class="custom-modal"
-        id="loginModal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="tituloLogin">
 
-        <div class="custom-modal-content">
+    <!-- JAVASCRIPT -->
+    <script src="../js/view/menu.js" defer></script>
 
-            <button
-                type="button"
-                class="fechar"
-                aria-label="Fechar janela">
-                &times;
-            </button>
-
-            <h2 id="tituloLogin">Bem-vindo de volta!</h2>
-
-            <p>Entre na sua conta para continuar.</p>
-
-            <form id="formLogin" novalidate>
-
-                <label for="EmailLogin">E-mail</label>
-
-                <input
-                    type="email"
-                    name="Email"
-                    id="EmailLogin"
-                    placeholder="Digite seu e-mail"
-                    autocomplete="email"
-                    required>
-
-
-                <label for="SenhaLogin">Senha</label>
-
-                <input
-                    type="password"
-                    name="Senha"
-                    id="SenhaLogin"
-                    placeholder="Digite sua senha"
-                    autocomplete="current-password"
-                    required>
-
-
-                <button
-                    type="submit"
-                    class="btnSubmit"
-                    id="btnSubmitLogin">
-                    Entrar
-                </button>
-
-            </form>
-
-            <p>Não tem uma conta?</p>
-
-            <a href="#" id="abrirCadastro">
-                Cadastre-se
-            </a>
-
-        </div>
-    </div>
-
-
-    <!-- =========================
-         MODAL DE CADASTRO
-    ========================== -->
-    <div
-        class="custom-modal"
-        id="cadastroModal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="tituloCadastro">
-
-        <div class="custom-modal-content">
-
-            <button
-                type="button"
-                class="fechar"
-                aria-label="Fechar janela">
-                &times;
-            </button>
-
-            <h2 id="tituloCadastro">Crie sua conta</h2>
-
-            <p>Preencha os dados para começar.</p>
-
-            <form id="formCadastro" novalidate>
-
-                <label for="EmailCadastro">E-mail</label>
-
-                <input
-                    type="email"
-                    name="email"
-                    id="EmailCadastro"
-                    placeholder="Digite seu e-mail"
-                    autocomplete="email"
-                    required>
-
-
-                <label for="SenhaCadastro">Senha</label>
-
-                <input
-                    type="password"
-                    name="senha"
-                    id="SenhaCadastro"
-                    placeholder="Crie uma senha"
-                    autocomplete="new-password"
-                    required>
-
-
-                <label for="ConfirmarSenhaCadastro">Confirmar senha</label>
-
-                <input
-                    type="password"
-                    name="confirmarSenha"
-                    id="ConfirmarSenhaCadastro"
-                    placeholder="Digite a senha novamente"
-                    autocomplete="new-password"
-                    required>
-
-
-                <button
-                    type="submit"
-                    class="btnSubmit"
-                    id="btnSubmitCadastro">
-                    Cadastrar
-                </button>
-
-            </form>
-
-            <p>Já possui uma conta?</p>
-
-            <a href="#" id="voltarLogin">
-                Voltar para o login
-            </a>
-
-        </div>
-    </div>
-
-    <script src="../js/view/login.js" defer></script>
-    <p class="Textos">
-      Nossos termos de uso para saber mais <a href="termosUso.html"></a>
-    </p>
-  </body>
+</body>
 </html>

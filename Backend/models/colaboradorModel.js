@@ -1,39 +1,24 @@
+
 const { conexao } = require('../connection/db.js');
 
-async function cadastrar(dados, conexaoTransacao) {
-    const {
-        usuario_id,
-        bio,
-        cidade,
-        uf
-    } = dados;
+async function cadastrar(dados, conexaoTransacao = conexao) {
+    const { usuario_id, bio, cidade, uf } = dados;
 
     const [resultado] = await conexaoTransacao.execute(
         `INSERT INTO colaboradores
-        (usuario_id, bio, cidade, uf)
-        VALUES (?, ?, ?, ?)`,
-        [
-            usuario_id,
-            bio || null,
-            cidade || null,
-            uf || null
-        ]
+         (usuario_id, bio, cidade, uf)
+         VALUES (?, ?, ?, ?)`,
+        [usuario_id, bio || null, cidade || null, uf || null]
     );
 
     return resultado.insertId;
 }
 
-
-async function buscarPorUsuarioId(usuarioId) {
-    const [resultado] = await conexao.execute(
+async function buscarPorUsuarioId(usuarioId, conexaoTransacao = conexao) {
+    const [resultado] = await conexaoTransacao.execute(
         `SELECT
-            id,
-            usuario_id,
-            bio,
-            cidade,
-            uf,
-            media_avaliacao,
-            verificado
+            id, usuario_id, bio, cidade, uf,
+            media_avaliacao, verificado
          FROM colaboradores
          WHERE usuario_id = ?`,
         [usuarioId]
@@ -42,16 +27,11 @@ async function buscarPorUsuarioId(usuarioId) {
     return resultado[0];
 }
 
-async function buscarPorId(colaboradorId) {
-    const [resultado] = await conexao.execute(
+async function buscarPorId(colaboradorId, conexaoTransacao = conexao) {
+    const [resultado] = await conexaoTransacao.execute(
         `SELECT
-            id,
-            usuario_id,
-            bio,
-            cidade,
-            uf,
-            media_avaliacao,
-            verificado
+            id, usuario_id, bio, cidade, uf,
+            media_avaliacao, verificado
          FROM colaboradores
          WHERE id = ?`,
         [colaboradorId]
@@ -60,33 +40,21 @@ async function buscarPorId(colaboradorId) {
     return resultado[0];
 }
 
+async function atualizarPerfil(usuarioId, dados, conexaoTransacao = conexao) {
+    const { bio, cidade, uf } = dados;
 
-async function atualizarPerfil(usuarioId, dados) {
-    const {
-        bio,
-        cidade,
-        uf
-    } = dados;
-
-    const [resultado] = await conexao.execute(
+    const [resultado] = await conexaoTransacao.execute(
         `UPDATE colaboradores
          SET bio = ?, cidade = ?, uf = ?
          WHERE usuario_id = ?`,
-        [
-            bio,
-            cidade,
-            uf,
-            usuarioId
-        ]
+        [bio, cidade, uf, usuarioId]
     );
 
     return resultado.affectedRows;
 }
 
-async function atualizarMediaAvaliacao(colaboradorId, novaMedia, conexaoTransacao = null) {
-    const db = conexaoTransacao || conexao;
-
-    const [resultado] = await db.execute(
+async function atualizarMediaAvaliacao(colaboradorId, novaMedia, conexaoTransacao = conexao) {
+    const [resultado] = await conexaoTransacao.execute(
         `UPDATE colaboradores
          SET media_avaliacao = ?
          WHERE id = ?`,
@@ -99,7 +67,7 @@ async function atualizarMediaAvaliacao(colaboradorId, novaMedia, conexaoTransaca
 module.exports = {
     cadastrar,
     buscarPorUsuarioId,
+    buscarPorId,
     atualizarPerfil,
-    atualizarMediaAvaliacao,
-    buscarPorId
+    atualizarMediaAvaliacao
 };

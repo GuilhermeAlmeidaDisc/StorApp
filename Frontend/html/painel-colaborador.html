@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StorAPP | Painel do Colaborador</title>
+
+    <meta name="description"
+        content="Gerencie seus serviços, acompanhe solicitações e organize sua rotina no StorAPP.">
+
+    <link rel="icon" href="../Imagens/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/painel-cliente.css">
+    <link rel="stylesheet" href="../css/painel-colaborador.css">
+    <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+
+<body>
+
+    <div class="painel-container">
+
+        <!-- SIDEBAR -->
+        
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="painel-colaborador.html">
+                    <span class="logo-texto">Stor<span>APP</span></span>
+                </a>
+
+                <button type="button" class="btn-fechar-sidebar" id="btnFecharSidebar" aria-label="Fechar menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-perfil">
+                <div class="perfil-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+
+                <div class="perfil-info">
+                    <strong id="nomeColaboradorSidebar">Carregando...</strong>
+                    <span>Colaborador</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Menu principal">
+
+                <span class="nav-titulo">MENU PRINCIPAL</span>
+
+                <a href="painel-colaborador.html" class="nav-link active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Visão geral</span>
+                </a>
+
+                <a href="pedidos-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>Solicitações</span>
+                </a>
+
+                <a href="servicos-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Meus serviços</span>
+                </a>
+
+                <a href="disponibilidade-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Disponibilidade</span>
+                </a>
+
+                <a href="avaliacoes-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Minhas avaliações</span>
+                </a>
+
+                <a href="mensagens-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Mensagens</span>
+                </a>
+
+                <span class="nav-titulo nav-titulo-conta">MINHA CONTA</span>
+
+                <a href="perfil-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Meu perfil</span>
+                </a>
+
+                <a href="pagamentos-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Financeiro</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" class="btn-sair" id="btnSair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair da conta</span>
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="painel-conteudo">
+
+            <!-- TOPBAR -->
+            <header class="painel-topbar">
+
+                <div class="topbar-esquerda">
+                    <button
+                        type="button"
+                        class="btn-menu-mobile"
+                        id="btnMenuMobile"
+                        aria-label="Abrir menu">
+
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div class="topbar-titulo">
+                        <span>Painel do colaborador</span>
+                        <h1>Visão geral</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-direita">
+
+                    <div class="notificacoes-wrapper">
+
+                        <button
+                            type="button"
+                            class="btn-notificacoes"
+                            id="btnNotificacoes"
+                            aria-label="Notificações">
+
+                            <i class="fa-regular fa-bell"></i>
+
+                            <span
+                                class="indicador-notificacoes"
+                                id="indicadorNotificacoes"
+                                hidden>
+                            </span>
+                        </button>
+
+                        <div
+                            class="notificacoes-painel"
+                            id="painelNotificacoes"
+                            hidden>
+
+                            <div class="notificacoes-cabecalho">
+                                <div>
+                                    <strong>Notificações</strong>
+                                    <span id="totalNotificacoes">0 não lidas</span>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    id="btnMarcarTodasLidas">
+                                    Marcar todas como lidas
+                                </button>
+                            </div>
+
+                            <div
+                                class="notificacoes-lista"
+                                id="listaNotificacoes">
+
+                                <p>Carregando notificações...</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="topbar-usuario">
+                        <div class="topbar-avatar">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+
+                        <span id="nomeColaboradorHeader">
+                            Colaborador
+                        </span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- PÁGINA -->
+            <section class="pagina-colaborador">
+
+                <!-- BOAS-VINDAS -->
+                <section class="colaborador-boas-vindas">
+
+                    <div>
+                        <span class="colaborador-etiqueta">
+                            <i class="fa-solid fa-chart-line"></i>
+                            ÁREA PROFISSIONAL
+                        </span>
+
+                        <h2>
+                            Olá, <span id="nomeColaborador">colaborador</span>!
+                        </h2>
+
+                        <p>
+                            Acompanhe suas solicitações, organize seus serviços
+                            e mantenha sua rotina em dia.
+                        </p>
+                    </div>
+
+                    <a href="servicos-colaborador.html" class="btn-novo-servico">
+                        <i class="fa-solid fa-plus"></i>
+                        Cadastrar serviço
+                    </a>
+
+                </section>
+
+                <!-- FEEDBACK -->
+                <div
+                    class="colaborador-feedback"
+                    id="mensagemFeedback"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <!-- INDICADORES -->
+                <section class="colaborador-indicadores">
+
+                    <article class="indicador-card">
+                        <div class="indicador-icone indicador-azul">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </div>
+
+                        <div class="indicador-conteudo">
+                            <span>Solicitações pendentes</span>
+                            <strong id="totalPendentes">—</strong>
+                            <small>Aguardando sua resposta</small>
+                        </div>
+                    </article>
+
+                    <article class="indicador-card">
+                        <div class="indicador-icone indicador-amarelo">
+                            <i class="fa-solid fa-spinner"></i>
+                        </div>
+
+                        <div class="indicador-conteudo">
+                            <span>Serviços em andamento</span>
+                            <strong id="totalEmAndamento">—</strong>
+                            <small>Atendimentos ativos</small>
+                        </div>
+                    </article>
+
+                    <article class="indicador-card">
+                        <div class="indicador-icone indicador-verde">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+
+                        <div class="indicador-conteudo">
+                            <span>Serviços concluídos</span>
+                            <strong id="totalConcluidos">—</strong>
+                            <small>Total de atendimentos</small>
+                        </div>
+                    </article>
+
+                    <article class="indicador-card">
+                        <div class="indicador-icone indicador-destaque">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+
+                        <div class="indicador-conteudo">
+                            <span>Minha avaliação</span>
+                            <strong id="mediaAvaliacao">—</strong>
+                            <small id="quantidadeAvaliacoes">Média das avaliações</small>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- CONTEÚDO EM DUAS COLUNAS -->
+                <div class="colaborador-conteudo-grid">
+
+                    <!-- SOLICITAÇÕES RECENTES -->
+                    <section class="colaborador-card colaborador-solicitacoes">
+
+                        <div class="colaborador-card-cabecalho">
+                            <div>
+                                <span class="colaborador-card-etiqueta">
+                                    ATIVIDADE
+                                </span>
+
+                                <h3>Solicitações recentes</h3>
+
+                                <p>Acompanhe os últimos pedidos recebidos.</p>
+                            </div>
+
+                            <a href="pedidos-colaborador.html">
+                                Ver todas
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <div
+                            class="solicitacoes-lista"
+                            id="listaSolicitacoes">
+
+                            <div class="colaborador-carregando">
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+                                <span>Carregando solicitações...</span>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- RESUMO DO PERFIL -->
+                    <section class="colaborador-card colaborador-perfil-card">
+
+                        <div class="colaborador-card-cabecalho">
+                            <div>
+                                <span class="colaborador-card-etiqueta">
+                                    SEU PERFIL
+                                </span>
+
+                                <h3>Desempenho profissional</h3>
+
+                                <p>Veja como seu perfil está sendo apresentado.</p>
+                            </div>
+                        </div>
+
+                        <div class="perfil-desempenho">
+
+                            <div class="desempenho-avatar">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+
+                            <h4 id="nomePerfilColaborador">
+                                Seu nome
+                            </h4>
+
+                            <span id="localizacaoColaborador">
+                                Localização não informada
+                            </span>
+
+                            <div class="desempenho-avaliacao">
+                                <i class="fa-solid fa-star"></i>
+                                <strong id="notaPerfilColaborador">—</strong>
+                                <span id="textoAvaliacoes">Sem avaliações</span>
+                            </div>
+
+                            <div class="desempenho-status" id="statusPerfil">
+                                <span class="status-indicador"></span>
+                                Perfil profissional
+                            </div>
+
+                            <a href="perfil-colaborador.html" class="btn-editar-perfil">
+                                <i class="fa-solid fa-pen"></i>
+                                Gerenciar meu perfil
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- ATALHOS -->
+                <section class="colaborador-atalhos">
+
+                    <div class="colaborador-secao-titulo">
+                        <div>
+                            <span class="colaborador-card-etiqueta">
+                                ORGANIZAÇÃO
+                            </span>
+
+                            <h3>Acesso rápido</h3>
+
+                            <p>Encontre facilmente as ferramentas da sua área profissional.</p>
+                        </div>
+                    </div>
+
+                    <div class="atalhos-grid">
+
+                        <a href="servicos-colaborador.html" class="atalho-card">
+                            <div class="atalho-icone">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+
+                            <div>
+                                <strong>Meus serviços</strong>
+                                <span>Gerencie seus serviços cadastrados.</span>
+                            </div>
+
+                            <i class="fa-solid fa-arrow-right atalho-seta"></i>
+                        </a>
+
+                        <a href="disponibilidade-colaborador.html" class="atalho-card">
+                            <div class="atalho-icone">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </div>
+
+                            <div>
+                                <strong>Disponibilidade</strong>
+                                <span>Organize os dias em que pode atender.</span>
+                            </div>
+
+                            <i class="fa-solid fa-arrow-right atalho-seta"></i>
+                        </a>
+
+                        <a href="mensagens-colaborador.html" class="atalho-card">
+                            <div class="atalho-icone">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+
+                            <div>
+                                <strong>Mensagens</strong>
+                                <span>Converse com seus clientes.</span>
+                            </div>
+
+                            <i class="fa-solid fa-arrow-right atalho-seta"></i>
+                        </a>
+
+                        <a href="pagamentos-colaborador.html" class="atalho-card">
+                            <div class="atalho-icone">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+
+                            <div>
+                                <strong>Financeiro</strong>
+                                <span>Acompanhe seus pagamentos e repasses.</span>
+                            </div>
+
+                            <i class="fa-solid fa-arrow-right atalho-seta"></i>
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <!-- RODAPÉ -->
+                <footer class="painel-footer">
+                    <span>
+                        © 2026 StorAPP. Todos os direitos reservados.
+                    </span>
+
+                    <div>
+                        <a href="termosUso.html">Termos de uso</a>
+                        <a href="seguranca.html">Segurança</a>
+                    </div>
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/fetch/painelClienteFetch.js"></script>
+    <script src="../js/fetch/painelColaboradorFetch.js"></script>
+    <script src="../js/view/painelColaborador.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,748 @@
+
+/* =====================================================
+   STORAPP — MEUS PAGAMENTOS
+===================================================== */
+
+:root {
+    --pag-azul: #16497c;
+    --pag-azul-escuro: #0b1f33;
+    --pag-azul-claro: #eaf2fa;
+    --pag-destaque: #d9a441;
+    --pag-fundo: #f4f7fb;
+    --pag-branco: #ffffff;
+    --pag-texto: #243447;
+    --pag-secundario: #718096;
+    --pag-borda: #e5eaf0;
+    --pag-sombra: 0 8px 28px rgba(11, 31, 51, 0.055);
+}
+
+/* =====================================================
+   ESTRUTURA DA PÁGINA
+===================================================== */
+
+.pagina-pagamentos {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 32px 38px 45px;
+    background: var(--pag-fundo);
+    min-height: calc(100vh - 90px);
+}
+
+/* =====================================================
+   INTRODUÇÃO
+===================================================== */
+
+.pagamentos-introducao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 27px;
+}
+
+.pagamentos-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: var(--pag-azul-claro);
+    color: var(--pag-azul);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    margin-bottom: 13px;
+}
+
+.pagamentos-etiqueta i {
+    font-size: 0.82rem;
+}
+
+.pagamentos-introducao h2 {
+    color: var(--pag-azul-escuro);
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    margin-bottom: 8px;
+}
+
+.pagamentos-introducao p {
+    max-width: 610px;
+    color: var(--pag-secundario);
+    font-size: 0.93rem;
+    line-height: 1.65;
+}
+
+/* =====================================================
+   FEEDBACK
+===================================================== */
+
+.pagamentos-feedback {
+    padding: 14px 17px;
+    margin-bottom: 22px;
+    border-radius: 11px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.pagamentos-feedback[hidden] {
+    display: none;
+}
+
+.pagamentos-feedback.sucesso {
+    background: #eaf7ef;
+    border: 1px solid #ccebd7;
+    color: #247747;
+}
+
+.pagamentos-feedback.erro {
+    background: #fff0f0;
+    border: 1px solid #f4cccc;
+    color: #b42318;
+}
+
+/* =====================================================
+   RESUMO FINANCEIRO
+===================================================== */
+
+.pagamentos-resumo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.pagamento-resumo-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 0;
+    padding: 23px 22px;
+    background: var(--pag-branco);
+    border: 1px solid var(--pag-borda);
+    border-radius: 15px;
+    box-shadow: var(--pag-sombra);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pagamento-resumo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(11, 31, 51, 0.09);
+}
+
+.pagamento-resumo-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 51px;
+    height: 51px;
+    border-radius: 13px;
+    font-size: 1.2rem;
+}
+
+.pagamento-resumo-icone.azul {
+    color: var(--pag-azul);
+    background: #eaf2fa;
+}
+
+.pagamento-resumo-icone.amarelo {
+    color: #a87514;
+    background: #fff5df;
+}
+
+.pagamento-resumo-icone.verde {
+    color: #23834c;
+    background: #e9f7ee;
+}
+
+.pagamento-resumo-card > div:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pagamento-resumo-card span {
+    color: var(--pag-secundario);
+    font-size: 0.79rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.pagamento-resumo-card strong {
+    color: var(--pag-azul-escuro);
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+}
+
+.pagamento-resumo-card small {
+    color: #9aa5b3;
+    font-size: 0.72rem;
+    margin-top: 4px;
+}
+
+/* =====================================================
+   MÉTODOS DE PAGAMENTO
+===================================================== */
+
+.metodos-pagamento-card {
+    padding: 25px;
+    margin-bottom: 25px;
+    background: var(--pag-branco);
+    border: 1px solid var(--pag-borda);
+    border-radius: 16px;
+    box-shadow: var(--pag-sombra);
+}
+
+.metodos-pagamento-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 23px;
+}
+
+.metodos-pagamento-intro h3,
+.historico-pagamentos-cabecalho h3 {
+    color: var(--pag-azul-escuro);
+    font-size: 1.08rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.metodos-pagamento-intro p,
+.historico-pagamentos-cabecalho p {
+    color: var(--pag-secundario);
+    font-size: 0.83rem;
+    line-height: 1.5;
+}
+
+.metodos-seguranca {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    color: #247747;
+    background: #edf8f1;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.metodos-pagamento-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.metodo-pagamento-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    background: #fafbfd;
+    border: 1px solid var(--pag-borda);
+    border-radius: 12px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.metodo-pagamento-item:hover {
+    background: #f6f9fc;
+    border-color: #cbd9e8;
+}
+
+.metodo-pagamento-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    font-size: 1.35rem;
+}
+
+.metodo-pagamento-icone.pix {
+    color: #168b78;
+    background: #e5f6f1;
+}
+
+.metodo-pagamento-icone.cartao {
+    color: var(--pag-azul);
+    background: var(--pag-azul-claro);
+}
+
+.metodo-pagamento-item > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.metodo-pagamento-item strong {
+    color: var(--pag-texto);
+    font-size: 0.87rem;
+    font-weight: 700;
+}
+
+.metodo-pagamento-item span {
+    color: var(--pag-secundario);
+    font-size: 0.75rem;
+}
+
+.metodos-pagamento-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 15px;
+    margin-top: 18px;
+    border-radius: 9px;
+    background: #f3f7fc;
+    color: #536b83;
+}
+
+.metodos-pagamento-aviso i {
+    margin-top: 2px;
+    color: var(--pag-azul);
+    font-size: 0.9rem;
+}
+
+.metodos-pagamento-aviso p {
+    font-size: 0.76rem;
+    line-height: 1.55;
+}
+
+/* =====================================================
+   HISTÓRICO
+===================================================== */
+
+.historico-pagamentos {
+    padding: 25px;
+    background: var(--pag-branco);
+    border: 1px solid var(--pag-borda);
+    border-radius: 16px;
+    box-shadow: var(--pag-sombra);
+}
+
+.historico-pagamentos-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 23px;
+}
+
+.historico-filtros {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filtro-pagamento {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 11px;
+    min-height: 41px;
+    background: #fafbfd;
+    border: 1px solid var(--pag-borda);
+    border-radius: 9px;
+    color: var(--pag-secundario);
+}
+
+.filtro-pagamento i {
+    font-size: 0.78rem;
+}
+
+.filtro-pagamento select {
+    max-width: 160px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--pag-texto);
+    font-family: inherit;
+    font-size: 0.77rem;
+    cursor: pointer;
+}
+
+.historico-pagamentos-lista {
+    display: flex;
+    flex-direction: column;
+}
+
+/* =====================================================
+   ITEM DE PAGAMENTO
+===================================================== */
+
+.pagamento-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 19px 3px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.pagamento-item:first-child {
+    border-top: 1px solid #edf0f4;
+}
+
+.pagamento-item:last-child {
+    border-bottom: none;
+}
+
+.pagamento-item-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.pagamento-item-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--pag-azul-claro);
+    color: var(--pag-azul);
+    font-size: 1.05rem;
+}
+
+.pagamento-item-info {
+    min-width: 0;
+}
+
+.pagamento-item-info h4 {
+    color: var(--pag-azul-escuro);
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.pagamento-item-info p {
+    color: var(--pag-secundario);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.pagamento-item-detalhes {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-shrink: 0;
+}
+
+.pagamento-item-valor {
+    color: var(--pag-azul-escuro);
+    font-size: 0.98rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.pagamento-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
+    padding: 7px 11px;
+    border-radius: 30px;
+    font-size: 0.69rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pagamento-status.pago {
+    color: #247747;
+    background: #eaf7ef;
+}
+
+.pagamento-status.pendente {
+    color: #94620b;
+    background: #fff5df;
+}
+
+.pagamento-status.falhou {
+    color: #b42318;
+    background: #fff0f0;
+}
+
+.pagamento-status.estornado {
+    color: #536b83;
+    background: #edf2f7;
+}
+
+.btn-detalhes-pagamento {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border: 1px solid var(--pag-borda);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--pag-azul);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-detalhes-pagamento:hover {
+    color: #fff;
+    background: var(--pag-azul);
+    border-color: var(--pag-azul);
+}
+
+/* =====================================================
+   ESTADOS DA LISTAGEM
+===================================================== */
+
+.pagamentos-carregando,
+.pagamentos-vazio,
+.pagamentos-erro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.pagamentos-carregando i {
+    color: var(--pag-azul);
+    font-size: 1.6rem;
+    margin-bottom: 14px;
+}
+
+.pagamentos-vazio > i,
+.pagamentos-erro > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 59px;
+    height: 59px;
+    margin-bottom: 16px;
+    border-radius: 17px;
+    background: var(--pag-azul-claro);
+    color: var(--pag-azul);
+    font-size: 1.45rem;
+}
+
+.pagamentos-vazio h3,
+.pagamentos-erro h3 {
+    color: var(--pag-azul-escuro);
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.pagamentos-vazio p,
+.pagamentos-erro p,
+.pagamentos-carregando p {
+    max-width: 390px;
+    color: var(--pag-secundario);
+    font-size: 0.81rem;
+    line-height: 1.6;
+}
+
+.pagamentos-erro > i {
+    color: #b42318;
+    background: #fff0f0;
+}
+
+.historico-pagamentos-rodape {
+    padding-top: 15px;
+    margin-top: 10px;
+    border-top: 1px solid var(--pag-borda);
+    color: var(--pag-secundario);
+    font-size: 0.75rem;
+}
+
+.historico-pagamentos-rodape[hidden] {
+    display: none;
+}
+
+/* =====================================================
+   SEGURANÇA
+===================================================== */
+
+.pagamentos-seguranca {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 21px 23px;
+    margin-top: 24px;
+    border: 1px solid #dce8f4;
+    border-radius: 14px;
+    background: #edf4fb;
+}
+
+.pagamentos-seguranca-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #dceafa;
+    color: var(--pag-azul);
+    font-size: 1.1rem;
+}
+
+.pagamentos-seguranca h3 {
+    color: var(--pag-azul-escuro);
+    font-size: 0.88rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.pagamentos-seguranca p {
+    color: #62778c;
+    font-size: 0.77rem;
+    line-height: 1.65;
+}
+
+/* =====================================================
+   RESPONSIVIDADE
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .pagina-pagamentos {
+        padding: 28px 25px 40px;
+    }
+
+    .pagamentos-resumo {
+        gap: 12px;
+    }
+
+    .pagamento-resumo-card {
+        padding: 19px 16px;
+        gap: 12px;
+    }
+
+    .pagamento-resumo-icone {
+        width: 44px;
+        height: 44px;
+    }
+
+    .pagamento-resumo-card strong {
+        font-size: 1.35rem;
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .pagamentos-resumo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .historico-pagamentos-cabecalho {
+        flex-direction: column;
+    }
+
+    .historico-filtros {
+        width: 100%;
+    }
+
+    .filtro-pagamento {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .filtro-pagamento select {
+        width: 100%;
+        max-width: none;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .pagina-pagamentos {
+        padding: 23px 15px 32px;
+    }
+
+    .pagamentos-introducao h2 {
+        font-size: 1.55rem;
+    }
+
+    .pagamentos-introducao p {
+        font-size: 0.84rem;
+    }
+
+    .pagamentos-resumo {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .pagamento-resumo-card {
+        padding: 18px;
+    }
+
+    .metodos-pagamento-card,
+    .historico-pagamentos {
+        padding: 19px 16px;
+    }
+
+    .metodos-pagamento-intro {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .metodos-pagamento-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .historico-filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filtro-pagamento {
+        min-height: 44px;
+    }
+
+    .pagamento-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .pagamento-item-detalhes {
+        width: 100%;
+        justify-content: space-between;
+        padding-left: 60px;
+    }
+
+    .pagamento-item-valor {
+        font-size: 0.92rem;
+    }
+
+    .pagamentos-seguranca {
+        padding: 18px 15px;
+        gap: 12px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .pagamentos-item-detalhes {
+        padding-left: 0;
+    }
+
+    .pagamento-status {
+        min-width: 78px;
+        font-size: 0.65rem;
+    }
+
+}

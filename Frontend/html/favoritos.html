@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StorAPP | Meus Favoritos</title>
+
+    <meta name="description"
+        content="Consulte e gerencie seus profissionais favoritos no StorAPP.">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/painel-cliente.css">
+    <link rel="stylesheet" href="../css/favoritos.css">
+    <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+
+<body class="pagina-painel">
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <a href="../index.html">
+                <span class="logo-stor">Stor</span><span class="logo-app">APP</span>
+            </a>
+        </div>
+
+        <div class="sidebar-perfil">
+            <div class="perfil-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="perfil-informacoes">
+                <span class="perfil-legenda">Área do cliente</span>
+                <strong id="nomeClienteSidebar">Cliente</strong>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <span class="menu-titulo">MENU PRINCIPAL</span>
+
+            <a href="painel-cliente.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Painel</span>
+            </a>
+
+            <a href="servicos.html" class="nav-link">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Encontrar serviços</span>
+            </a>
+
+            <a href="pedidos.html" class="nav-link">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>Meus pedidos</span>
+            </a>
+
+            <a href="favoritos.html" class="nav-link active"
+                aria-current="page">
+                <i class="fa-solid fa-heart"></i>
+                <span>Favoritos</span>
+            </a>
+
+            <a href="mensagens.html" class="nav-link">
+                <i class="fa-solid fa-comments"></i>
+                <span>Mensagens</span>
+            </a>
+
+            <span class="menu-titulo">MINHA CONTA</span>
+
+            <a href="perfil-cliente.html" class="nav-link">
+                <i class="fa-solid fa-user-gear"></i>
+                <span>Meu perfil</span>
+            </a>
+
+            <a href="enderecos.html" class="nav-link">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Meus endereços</span>
+            </a>
+
+            <a href="pagamentos.html" class="nav-link">
+                <i class="fa-solid fa-credit-card"></i>
+                <span>Pagamentos</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" class="nav-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Voltar ao site</span>
+            </a>
+
+            <button type="button" class="nav-link btn-sair" id="btnSair">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair da conta</span>
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         CONTEÚDO PRINCIPAL
+    ========================================== -->
+
+    <main class="conteudo-principal">
+
+        <!-- CABEÇALHO -->
+
+        <header class="topbar">
+
+            <div class="topbar-inicio">
+
+                <button type="button" class="btn-menu-mobile"
+                    id="btnMenuMobile"
+                    aria-label="Abrir menu"
+                    aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="topbar-titulo">
+                    <span>Área do cliente</span>
+                    <h1>Meus Favoritos</h1>
+                </div>
+
+            </div>
+
+            <div class="topbar-acoes">
+
+                <!-- NOTIFICAÇÕES -->
+
+                <div class="notificacoes-wrapper">
+
+                    <button type="button" class="btn-notificacoes"
+                        id="btnNotificacoes"
+                        aria-label="Notificações"
+                        aria-expanded="false"
+                        aria-controls="painelNotificacoes">
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span class="indicador-notificacoes"
+                            id="indicadorNotificacoes"
+                            hidden>
+                            0
+                        </span>
+
+                    </button>
+
+                    <section class="notificacoes-painel"
+                        id="painelNotificacoes"
+                        hidden>
+
+                        <div class="notificacoes-cabecalho">
+
+                            <div>
+                                <h2>Notificações</h2>
+                                <span id="totalNotificacoes">
+                                    0 notificações
+                                </span>
+                            </div>
+
+                            <button type="button"
+                                id="btnMarcarTodasLidas"
+                                class="btn-marcar-todas">
+                                Marcar todas como lidas
+                            </button>
+
+                        </div>
+
+                        <div class="notificacoes-lista"
+                            id="listaNotificacoes">
+
+                            <div class="notificacoes-vazio">
+                                <i class="fa-solid fa-bell"></i>
+                                <p>Nenhuma notificação disponível.</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- PERFIL -->
+
+                <div class="topbar-perfil">
+
+                    <div class="perfil-avatar pequeno">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <span id="nomeClienteHeader">Cliente</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================================
+             ÁREA DE FAVORITOS
+        ========================================== -->
+
+        <section class="pagina-favoritos">
+
+            <div class="favoritos-introducao">
+
+                <div>
+                    <span class="favoritos-legenda">
+                        SUA LISTA PESSOAL
+                    </span>
+
+                    <h2>Profissionais que você salvou</h2>
+
+                    <p>
+                        Encontre rapidamente os profissionais que despertaram
+                        seu interesse e tenha acesso fácil aos seus perfis.
+                    </p>
+                </div>
+
+                <a href="servicos.html" class="btn-explorar-servicos">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Explorar profissionais
+                </a>
+
+            </div>
+
+
+            <!-- RESUMO -->
+
+            <div class="favoritos-resumo">
+
+                <div class="favoritos-resumo-icone">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+
+                <div>
+                    <span>Profissionais salvos</span>
+                    <strong id="totalFavoritos">0</strong>
+                </div>
+
+            </div>
+
+
+            <!-- LISTA DE FAVORITOS -->
+
+            <section class="favoritos-conteudo">
+
+                <div class="favoritos-lista-cabecalho">
+
+                    <div>
+                        <h2>Minha lista de favoritos</h2>
+                        <p>Seus profissionais preferidos em um só lugar.</p>
+                    </div>
+
+                </div>
+
+                <div class="favoritos-lista" id="listaFavoritos">
+
+                    <div class="favoritos-carregando">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <p>Carregando seus favoritos...</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =========================================
+             RODAPÉ
+        ========================================== -->
+
+        <footer class="painel-footer">
+
+            <p>
+                &copy; 2026 StorAPP. Todos os direitos reservados.
+            </p>
+
+            <span>
+                Conectando pessoas e profissionais.
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- =========================================
+         SCRIPTS
+    ========================================== -->
+
+    <script src="../js/config.js" defer></script>
+    <script src="../js/fetch/painelClienteFetch.js" defer></script>
+    <script src="../js/fetch/favoritosFetch.js" defer></script>
+    <script src="../js/view/favoritos.js" defer></script>
+
+</body>
+
+</html>

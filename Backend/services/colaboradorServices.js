@@ -1,92 +1,113 @@
+
 const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
 const colaboradorModel = require('../models/colaboradorModel.js');
+const enderecoModel = require('../models/enderecoModel.js');
 
 function validarId(id, campo = 'ID') {
-    if (id === undefined || id === null || String(id).trim() === '' || !Number.isInteger(Number(id)) || Number(id) <= 0) {
-        throw new ErroAplicacao(
-            `${campo} inválido.`,
-            CODIGOS_ERRO.ERRO_VALIDACAO
-        );
+    if (
+        id === undefined ||
+        id === null ||
+        typeof id === 'boolean' ||
+        typeof id === 'object' ||
+        String(id).trim() === ''
+    ) {
+        throw new ErroAplicacao(`${campo} inválido.`, CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
-    return Number(id);
+    const numero = Number(id);
+
+    if (!Number.isSafeInteger(numero) || numero <= 0) {
+        throw new ErroAplicacao(`${campo} inválido.`, CODIGOS_ERRO.ERRO_VALIDACAO);
+    }
+
+    return numero;
 }
+
+function validarDadosPerfil(dados) {
+    if (!dados || typeof dados !== 'object' || Array.isArray(dados)) {
+        throw new ErroAplicacao('Dados do perfil inválidos.', CODIGOS_ERRO.ERRO_VALIDACAO);
+    }
+
+    const campos = ['bio', 'cidade', 'uf'];
+
+    for (const campo of campos) {
+        if (
+            dados[campo] !== undefined &&
+            dados[campo] !== null &&
+            typeof dados[campo] !== 'string'
+        ) {
+            throw new ErroAplicacao(
+                `O campo ${campo} deve ser um texto.`,
+                CODIGOS_ERRO.ERRO_VALIDACAO
+            );
+        }
+    }
+
+    const perfil = {};
+
+    if (dados.bio !== undefined) {
+        perfil.bio = dados.bio?.trim() || null;
+
+        if (perfil.bio?.length > 1000) {
+            throw new ErroAplicacao('A biografia deve ter no máximo 1000 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
+        }
+    }
+
+    if (dados.cidade !== undefined) {
+        perfil.cidade = dados.cidade?.trim() || null;
+
+        if (perfil.cidade?.length > 80) {
+            throw new ErroAplicacao('A cidade deve ter no máximo 80 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
+        }
+    }
+
+    if (dados.uf !== undefined) {
+        perfil.uf = dados.uf?.trim().toUpperCase() || null;
+
+        if (perfil.uf && !/^[A-Z]{2}$/.test(perfil.uf)) {
+            throw new ErroAplicacao('A UF deve conter exatamente duas letras.', CODIGOS_ERRO.ERRO_VALIDACAO);
+        }
+    }
+
+    return perfil;
+}
+
 async function cadastrarPerfil(dados, conexaoTransacao) {
     if (!dados || typeof dados !== 'object' || Array.isArray(dados)) {
-        throw new ErroAplicacao(
-            'Dados do perfil inválidos.',
-            CODIGOS_ERRO.ERRO_VALIDACAO
-        );
+        throw new ErroAplicacao('Dados do perfil inválidos.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
-    const {
-        usuario_id,
-        bio,
-        cidade,
-        uf
-    } = dados;
-
-    validarId(usuario_id, 'ID do usuário');
+    const usuarioId = validarId(dados.usuario_id, 'ID do usuário');
 
     if (!conexaoTransacao) {
         throw new ErroAplicacao('Conexão da transação não fornecida.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
-    if (bio !== undefined && bio !== null && typeof bio !== 'string') {
-        throw new ErroAplicacao('A biografia deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
-    }
+    const perfil = validarDadosPerfil(dados);
 
-    if (cidade !== undefined && cidade !== null && typeof cidade !== 'string') {
-        throw new ErroAplicacao('A cidade deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
-    }
-
-    if (uf !== undefined && uf !== null && typeof uf !== 'string') {
-        throw new ErroAplicacao('A UF deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
-    }
-    if (ufTratada && !/^[A-Z]{2}$/.test(ufTratada)) {
-        throw new ErroAplicacao(
-            'A UF deve conter exatamente duas letras.',
-            CODIGOS_ERRO.ERRO_VALIDACAO
-        );
-    }
-
-    const bioTratada = bio?.trim() || null;
-    const cidadeTratada = cidade?.trim() || null;
-    const ufTratada = uf?.trim().toUpperCase() || null;
-
-    if (cidadeTratada && cidadeTratada.length > 80) {
-        throw new ErroAplicacao('A cidade deve ter no máximo 80 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
-    }
-
-    if (ufTratada && ufTratada.length !== 2) {
-        throw new ErroAplicacao('A UF deve possuir exatamente 2 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
-    }
-
-    const idColaborador = await colaboradorModel.cadastrar(
+    const id = await colaboradorModel.cadastrar(
         {
-            usuario_id,
-            bio: bioTratada,
-            cidade: cidadeTratada,
-            uf: ufTratada
+            usuario_id: usuarioId,
+            bio: perfil.bio ?? null,
+            cidade: perfil.cidade ?? null,
+            uf: perfil.uf ?? null
         },
         conexaoTransacao
     );
 
     return {
-        id: idColaborador,
-        usuario_id,
-        bio: bioTratada,
-        cidade: cidadeTratada,
-        uf: ufTratada
+        id,
+        usuario_id: usuarioId,
+        bio: perfil.bio ?? null,
+        cidade: perfil.cidade ?? null,
+        uf: perfil.uf ?? null
     };
 }
 
-
 async function buscarMeuPerfil(usuarioId) {
-    validarId(usuarioId, 'ID do usuário');
-
-    const colaborador = await colaboradorModel.buscarPorUsuarioId(usuarioId);
+    const id = validarId(usuarioId, 'ID do usuário');
+    const colaborador = await colaboradorModel.buscarPorUsuarioId(id);
 
     if (!colaborador) {
         throw new ErroAplicacao('Perfil de colaborador não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
@@ -95,85 +116,57 @@ async function buscarMeuPerfil(usuarioId) {
     return colaborador;
 }
 
+async function atualizarMeuPerfil(usuarioId, dados, conexaoTransacao) {
+    const id = validarId(usuarioId, 'ID do usuário');
+    const perfil = validarDadosPerfil(dados);
 
-async function atualizarMeuPerfil(usuarioId, dados) {
-    validarId(usuarioId, 'ID do usuário');
-
-    if (!dados || typeof dados !== 'object' || Array.isArray(dados)) {
-        throw new ErroAplicacao(
-            'Dados do perfil inválidos.',
-            CODIGOS_ERRO.ERRO_VALIDACAO
-        );
+    if (!Object.keys(perfil).length) {
+        throw new ErroAplicacao('Informe pelo menos um campo para atualizar.', CODIGOS_ERRO.ERRO_VALIDACAO);
     }
 
-    const { bio, cidade, uf } = dados;
+    const colaborador = await colaboradorModel.buscarPorUsuarioId(id, conexaoTransacao);
 
-    if (
-        bio !== undefined &&
-        bio !== null &&
-        typeof bio !== 'string'
-    ) {
-        throw new ErroAplicacao('A biografia deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
-    }
-
-    if (
-        cidade !== undefined &&
-        cidade !== null &&
-        typeof cidade !== 'string'
-    ) {
-        throw new ErroAplicacao('A cidade deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
-    }
-
-    if (
-        uf !== undefined &&
-        uf !== null &&
-        typeof uf !== 'string'
-    ) {
-        throw new ErroAplicacao('A UF deve ser um texto.', CODIGOS_ERRO.ERRO_VALIDACAO);
-    }
-
-    const bioTratada = bio?.trim() || null;
-    const cidadeTratada = cidade?.trim() || null;
-    const ufTratada = uf?.trim().toUpperCase() || null;
-
-    if (cidadeTratada && cidadeTratada.length > 80) {
-        throw new ErroAplicacao('A cidade deve ter no máximo 80 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
-    }
-
-    if (ufTratada && ufTratada.length !== 2) {
-        throw new ErroAplicacao('A UF deve possuir exatamente 2 caracteres.', CODIGOS_ERRO.ERRO_VALIDACAO);
-    }
-    if (ufTratada && !/^[A-Z]{2}$/.test(ufTratada)) {
-        throw new ErroAplicacao(
-            'A UF deve conter exatamente duas letras.',
-            CODIGOS_ERRO.ERRO_VALIDACAO
-        );
-    }
-
-    const colaboradorExistente = await colaboradorModel.buscarPorUsuarioId(
-        usuarioId
-    );
-
-    if (!colaboradorExistente) {
+    if (!colaborador) {
         throw new ErroAplicacao('Perfil de colaborador não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
     }
 
     await colaboradorModel.atualizarPerfil(
-        usuarioId,
+        id,
         {
-            bio: bioTratada,
-            cidade: cidadeTratada,
-            uf: ufTratada
-        }
+            bio: perfil.bio ?? colaborador.bio,
+            cidade: perfil.cidade ?? colaborador.cidade,
+            uf: perfil.uf ?? colaborador.uf
+        },
+        conexaoTransacao
     );
 
-    return await colaboradorModel.buscarPorUsuarioId(usuarioId);
+    return colaboradorModel.buscarPorUsuarioId(id, conexaoTransacao);
 }
 
+async function buscarColaboradoresProximos(latitude, longitude) {
+    const raioKm = 10;
 
+    if (
+        latitude === undefined || latitude === null ||
+        longitude === undefined || longitude === null
+    ) {
+        throw new ErroAplicacao('Latitude e longitude devem ser informadas juntas.', CODIGOS_ERRO.ERRO_VALIDACAO);
+    }
+
+    if (typeof latitude !== 'number' || !Number.isFinite(latitude) || latitude < -90 || latitude > 90) {
+        throw new ErroAplicacao('Informe uma latitude válida.', CODIGOS_ERRO.ERRO_VALIDACAO);
+    }
+
+    if (typeof longitude !== 'number' || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+        throw new ErroAplicacao('Informe uma longitude válida.', CODIGOS_ERRO.ERRO_VALIDACAO);
+    }
+
+    return enderecoModel.buscarColaboradoresProximos(latitude, longitude, raioKm);
+}
 
 module.exports = {
     cadastrarPerfil,
     buscarMeuPerfil,
-    atualizarMeuPerfil
+    atualizarMeuPerfil,
+    buscarColaboradoresProximos
 };

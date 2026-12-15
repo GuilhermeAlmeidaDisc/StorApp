@@ -10,7 +10,7 @@ const { autorizarTipo } = require('../Middleware/autorizarTipo.js');
 router.get(
     '/conectar',
     autenticar,
-    autorizarTipo('colaborador'),
+    autorizarTipo(['colaborador']),
     gatewayController.iniciarConexao
 );
 
@@ -25,7 +25,7 @@ router.get(
 router.delete(
     '/desconectar',
     autenticar,
-    autorizarTipo('colaborador'),
+    autorizarTipo(['colaborador']),
     gatewayController.desconectar
 );
 

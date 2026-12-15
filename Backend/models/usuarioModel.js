@@ -1,7 +1,8 @@
+
 const { conexao } = require('../connection/db.js');
 
-async function buscarPorEmail(email) {
-    const [resultado] = await conexao.execute(
+async function buscarPorEmail(email, conexaoTransacao = conexao) {
+    const [resultado] = await conexaoTransacao.execute(
         `SELECT id, nome, email, senha_hash, telefone, tipo, ativo, criado_em
          FROM usuarios
          WHERE email = ?`,
@@ -11,8 +12,8 @@ async function buscarPorEmail(email) {
     return resultado[0];
 }
 
-async function buscarPorId(id) {
-    const [resultado] = await conexao.execute(
+async function buscarPorId(id, conexaoTransacao = conexao) {
+    const [resultado] = await conexaoTransacao.execute(
         `SELECT id, nome, email, telefone, tipo, ativo, criado_em
          FROM usuarios
          WHERE id = ?`,
@@ -22,23 +23,23 @@ async function buscarPorId(id) {
     return resultado[0];
 }
 
-async function cadastrar(dados) {
+async function cadastrar(dados, conexaoTransacao = conexao) {
     const { nome, email, senha_hash, telefone, tipo } = dados;
 
-    const [resultado] = await conexao.execute(
+    const [resultado] = await conexaoTransacao.execute(
         `INSERT INTO usuarios
-        (nome, email, senha_hash, telefone, tipo)
-        VALUES (?, ?, ?, ?, ?)`,
+         (nome, email, senha_hash, telefone, tipo)
+         VALUES (?, ?, ?, ?, ?)`,
         [nome, email, senha_hash, telefone, tipo]
     );
 
     return resultado.insertId;
 }
 
-async function atualizarPerfil(id, dados) {
+async function atualizarPerfil(id, dados, conexaoTransacao = conexao) {
     const { nome, email, telefone } = dados;
 
-    const [resultado] = await conexao.execute(
+    const [resultado] = await conexaoTransacao.execute(
         `UPDATE usuarios
          SET nome = ?, email = ?, telefone = ?
          WHERE id = ?`,
@@ -48,19 +49,7 @@ async function atualizarPerfil(id, dados) {
     return resultado.affectedRows;
 }
 
-async function atualizarSenha(id, senhaHash) {
-    const [resultado] = await conexao.execute(
-        `UPDATE usuarios
-         SET senha_hash = ?
-         WHERE id = ?`,
-        [senhaHash, id]
-    );
-
-    return resultado.affectedRows;
-}
-
-// Atualização de senha utilizando uma transação
-async function atualizarSenhaNaTransacao(id, senhaHash, conexaoTransacao) {
+async function atualizarSenha(id, senhaHash, conexaoTransacao = conexao) {
     const [resultado] = await conexaoTransacao.execute(
         `UPDATE usuarios
          SET senha_hash = ?
@@ -71,26 +60,13 @@ async function atualizarSenhaNaTransacao(id, senhaHash, conexaoTransacao) {
     return resultado.affectedRows;
 }
 
+async function atualizarSenhaNaTransacao(id, senhaHash, conexaoTransacao) {
+    return atualizarSenha(id, senhaHash, conexaoTransacao);
+}
 
 async function cadastrarNaTransacao(dados, conexaoTransacao) {
-    const {
-        nome,
-        email,
-        senha_hash,
-        telefone,
-        tipo
-    } = dados;
-
-    const [resultado] = await conexaoTransacao.execute(
-        `INSERT INTO usuarios
-        (nome, email, senha_hash, telefone, tipo)
-        VALUES (?, ?, ?, ?, ?)`,
-        [nome, email, senha_hash, telefone, tipo]
-    );
-
-    return resultado.insertId;
+    return cadastrar(dados, conexaoTransacao);
 }
-
 
 module.exports = {
     buscarPorEmail,

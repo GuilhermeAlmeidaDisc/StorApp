@@ -1,32 +1,93 @@
 
+/* ======================================================
+   STORAPP - PÁGINA SEJA UM PROFISSIONAL
+====================================================== */
+
 :root {
-    --azul-principal: #16497c;
-    --azul-escuro: #0b1f33;
-    --laranja: #ff5c00;
-    --branco: #ffffff;
-    --cinza-claro: #f5f7fa;
-    --cinza-texto: #64748b;
+    --col-primary: #16497c;
+    --col-primary-dark: #0b1f33;
+    --col-primary-light: #eaf2fa;
+    --col-text: #172b40;
+    --col-muted: #718096;
+    --col-border: #e2e8f0;
+    --col-white: #ffffff;
+    --col-background: #f6f8fb;
 }
 
-/* =========================
-   APRESENTAÇÃO
-========================= */
+/* ======================================================
+   CONFIGURAÇÕES GERAIS
+====================================================== */
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--col-text);
+    background: var(--col-white);
+}
+
+.colaborador-hero,
+.colaborador-benefits-section,
+.colaborador-steps-section,
+.colaborador-cta {
+    width: 100%;
+}
+
+.colaborador-hero a,
+.colaborador-cta a {
+    text-decoration: none;
+}
+
+/* ======================================================
+   HERO
+====================================================== */
 
 .colaborador-hero {
-    background: linear-gradient(120deg, #0b1f33, #16497c);
-    color: var(--branco);
+    position: relative;
 
-    padding: 90px 8%;
-
-    display: flex;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 50px;
+
+    min-height: 650px;
+    padding: 90px max(8%, calc((100% - 1200px) / 2));
 
     overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(63, 132, 190, 0.28),
+            transparent 28%
+        ),
+        linear-gradient(
+            120deg,
+            #0b1f33 0%,
+            #123d66 55%,
+            #16497c 100%
+        );
+
+    color: var(--col-white);
+}
+
+.colaborador-hero::before {
+    content: "";
+
+    position: absolute;
+    right: -180px;
+    bottom: -300px;
+
+    width: 600px;
+    height: 600px;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+
+    pointer-events: none;
 }
 
 .colaborador-hero-content {
+    position: relative;
+    z-index: 2;
+
     max-width: 650px;
 }
 
@@ -35,38 +96,59 @@
     align-items: center;
     gap: 10px;
 
-    color: #ffb17f;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
-
     margin-bottom: 25px;
+    padding: 10px 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: #d9eaff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.colaborador-eyebrow i {
+    color: #82c0ff;
 }
 
 .colaborador-hero h1 {
-    font-size: clamp(36px, 5vw, 58px);
-    line-height: 1.15;
+    max-width: 650px;
+    margin-bottom: 24px;
+
+    color: var(--col-white);
+    font-size: clamp(40px, 5vw, 64px);
     font-weight: 800;
-    margin-bottom: 22px;
+    line-height: 1.12;
+    letter-spacing: -2.5px;
 }
 
 .colaborador-hero h1 span {
     display: block;
-    color: #ff8747;
+    color: #8fc6ff;
 }
 
 .colaborador-hero-content > p {
-    color: #d5e0eb;
-    font-size: 17px;
-    line-height: 1.8;
-    max-width: 570px;
+    max-width: 540px;
     margin-bottom: 30px;
+
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 16px;
+    line-height: 1.8;
 }
+
+/* ======================================================
+   BENEFÍCIOS DO HERO
+====================================================== */
 
 .colaborador-beneficios {
     display: flex;
     flex-wrap: wrap;
-    gap: 22px;
+    gap: 15px 25px;
+
+    margin-bottom: 35px;
 }
 
 .colaborador-beneficio {
@@ -74,393 +156,528 @@
     align-items: center;
     gap: 9px;
 
-    font-size: 14px;
-    color: #ffffff;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 13px;
+    font-weight: 500;
 }
 
 .colaborador-beneficio i {
-    color: #ff8747;
-    font-size: 17px;
+    color: #8fc6ff;
+    font-size: 15px;
 }
 
+/* ======================================================
+   BOTÕES DO HERO
+====================================================== */
 
-/* =========================
-   ILUSTRAÇÃO
-========================= */
+.colaborador-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-cadastrar-colaborador {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    min-height: 54px;
+    padding: 0 24px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    background: var(--col-white);
+    color: var(--col-primary-dark);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn-cadastrar-colaborador:hover {
+    transform: translateY(-3px);
+
+    background: #eaf3ff;
+    color: var(--col-primary-dark);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+.btn-cadastrar-colaborador i {
+    font-size: 13px;
+}
+
+.btn-conhecer {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 50px;
+    padding: 0 15px;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: color 0.2s ease;
+}
+
+.btn-conhecer:hover {
+    color: var(--col-white);
+}
+
+/* ======================================================
+   ILUSTRAÇÃO DO HERO
+====================================================== */
 
 .colaborador-hero-icon {
     position: relative;
 
-    width: 300px;
-    height: 300px;
-    flex-shrink: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
+
+    min-height: 400px;
 }
 
 .colaborador-icon-circle {
-    width: 230px;
-    height: 230px;
-
-    border-radius: 50%;
-
-    background: rgba(255, 255, 255, 0.10);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-
     display: flex;
     align-items: center;
     justify-content: center;
 
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    width: 285px;
+    height: 285px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.2),
+            rgba(255, 255, 255, 0.04) 70%
+        );
+
+    box-shadow:
+        0 0 0 25px rgba(255, 255, 255, 0.035),
+        0 0 0 55px rgba(255, 255, 255, 0.025);
 }
 
 .colaborador-icon-circle i {
-    font-size: 110px;
-    color: #ffffff;
+    color: var(--col-white);
+    font-size: 125px;
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.2));
 }
 
 .colaborador-floating-icon {
     position: absolute;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     width: 55px;
     height: 55px;
 
-    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 17px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(10px);
 
-    font-size: 22px;
+    color: var(--col-white);
+    font-size: 20px;
 
-    background: #ffffff;
-    color: var(--laranja);
-
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
 
 .floating-one {
-    top: 20px;
-    right: 15px;
+    top: 75px;
+    right: 15%;
+    color: #ffd36b;
 }
 
 .floating-two {
-    bottom: 25px;
-    left: 10px;
-
-    color: #16a36a;
+    bottom: 75px;
+    left: 12%;
+    color: #8ee6bd;
 }
 
+/* ======================================================
+   TÍTULOS DAS SEÇÕES
+====================================================== */
 
-/* =========================
-   FORMULÁRIO
-========================= */
+.colaborador-section-heading {
+    max-width: 720px;
+    margin: 0 auto 55px;
 
-.cadastro-colaborador {
-    background: var(--cinza-claro);
-    padding: 85px 20px;
-}
-
-.cadastro-intro {
     text-align: center;
-    max-width: 650px;
-    margin: 0 auto 40px;
 }
 
 .section-kicker {
-    color: var(--laranja);
-    font-size: 12px;
+    display: inline-block;
+    margin-bottom: 15px;
+
+    color: var(--col-primary);
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
 }
 
-.cadastro-intro h2 {
-    color: var(--azul-escuro);
-    font-size: clamp(28px, 4vw, 38px);
+.colaborador-section-heading h2 {
+    margin-bottom: 17px;
+
+    color: var(--col-primary-dark);
+    font-size: clamp(30px, 4vw, 43px);
     font-weight: 800;
-    margin: 12px 0;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
 }
 
-.cadastro-intro p {
-    color: var(--cinza-texto);
-    line-height: 1.7;
+.colaborador-section-heading h2 span {
+    color: var(--col-primary);
 }
 
-.formulario-card {
-    background: #ffffff;
-
-    width: 100%;
-    max-width: 650px;
-
+.colaborador-section-heading p {
+    max-width: 620px;
     margin: 0 auto;
-    padding: 40px;
 
-    border-radius: 18px;
-
-    box-shadow: 0 15px 50px rgba(11, 31, 51, 0.08);
+    color: var(--col-muted);
+    font-size: 15px;
+    line-height: 1.8;
 }
 
-.formulario-header {
-    display: flex;
-    align-items: center;
-    gap: 15px;
+/* ======================================================
+   SEÇÃO DE BENEFÍCIOS
+====================================================== */
 
-    margin-bottom: 30px;
-    padding-bottom: 22px;
+.colaborador-benefits-section {
+    padding: 105px 8%;
 
-    border-bottom: 1px solid #e9eef3;
+    background: var(--col-white);
 }
 
-.formulario-header-icon {
-    width: 50px;
-    height: 50px;
+.colaborador-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.colaborador-benefit-card {
+    padding: 30px 24px;
+
+    border: 1px solid var(--col-border);
+    border-radius: 16px;
+
+    background: var(--col-white);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.colaborador-benefit-card:hover {
+    transform: translateY(-7px);
+
+    border-color: #b8d3ef;
+
+    box-shadow: 0 16px 35px rgba(11, 31, 51, 0.08);
+}
+
+.colaborador-benefit-icon {
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border-radius: 13px;
+    width: 55px;
+    height: 55px;
 
-    background: #fff0e8;
-    color: var(--laranja);
+    margin-bottom: 24px;
+
+    border-radius: 15px;
+
+    background: var(--col-primary-light);
+    color: var(--col-primary);
 
     font-size: 21px;
 }
 
-.formulario-header h3 {
-    color: var(--azul-escuro);
-    font-size: 19px;
-    font-weight: 800;
-    margin-bottom: 5px;
+.colaborador-benefit-card h3 {
+    margin-bottom: 12px;
+
+    color: var(--col-primary-dark);
+    font-size: 17px;
+    font-weight: 750;
 }
 
-.formulario-header p {
-    color: var(--cinza-texto);
-    font-size: 13px;
+.colaborador-benefit-card p {
     margin: 0;
+
+    color: var(--col-muted);
+    font-size: 13px;
+    line-height: 1.8;
 }
 
+/* ======================================================
+   SEÇÃO COMO FUNCIONA
+====================================================== */
 
-/* CAMPOS */
+.colaborador-steps-section {
+    padding: 105px 8%;
 
-.campo-formulario {
-    margin-bottom: 22px;
+    background: var(--col-background);
 }
 
-.campo-formulario label {
-    display: block;
+.colaborador-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
 
-    color: var(--azul-escuro);
-    font-size: 14px;
-    font-weight: 700;
-
-    margin-bottom: 9px;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
-.campo-input {
+.colaborador-step {
     position: relative;
+
+    padding: 35px 30px;
+
+    border: 1px solid var(--col-border);
+    border-radius: 17px;
+
+    background: var(--col-white);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
-.campo-input > i {
+.colaborador-step:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(11, 31, 51, 0.07);
+}
+
+.colaborador-step-number {
     position: absolute;
+    top: 24px;
+    right: 25px;
 
-    left: 16px;
-    top: 50%;
-
-    transform: translateY(-50%);
-
-    color: #8493a3;
-    font-size: 16px;
+    color: #dce8f4;
+    font-size: 34px;
+    font-weight: 800;
 }
 
-.campo-input input {
-    width: 100%;
-    height: 52px;
-
-    padding: 0 16px 0 45px;
-
-    border: 1px solid #dce3eb;
-    border-radius: 9px;
-
-    background: #ffffff;
-
-    color: var(--azul-escuro);
-    font-size: 14px;
-
-    outline: none;
-
-    transition: 0.25s;
-}
-
-.campo-input input::placeholder {
-    color: #a4afbb;
-}
-
-.campo-input input:focus {
-    border-color: var(--azul-principal);
-    box-shadow: 0 0 0 3px rgba(22, 73, 124, 0.10);
-}
-
-.campo-formulario small {
-    display: block;
-    color: #8493a3;
-    font-size: 12px;
-    margin-top: 8px;
-}
-
-
-/* BOTÃO */
-
-.btn-cadastrar-colaborador {
-    width: 100%;
-    height: 54px;
-
-    margin-top: 10px;
-
-    border: none;
-    border-radius: 9px;
-
-    background: var(--laranja);
-    color: #ffffff;
-
-    font-size: 15px;
-    font-weight: 700;
-
+.colaborador-step-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
 
-    cursor: pointer;
-    transition: 0.3s;
+    width: 60px;
+    height: 60px;
+
+    margin-bottom: 27px;
+
+    border-radius: 16px;
+
+    background: var(--col-primary);
+    color: var(--col-white);
+
+    font-size: 23px;
 }
 
-.btn-cadastrar-colaborador:hover {
-    background: #cf540d;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(255, 92, 0, 0.2);
+.colaborador-step h3 {
+    margin-bottom: 12px;
+
+    color: var(--col-primary-dark);
+    font-size: 18px;
+    font-weight: 750;
 }
 
-.termos-cadastro {
-    text-align: center;
+.colaborador-step p {
+    margin: 0;
 
-    color: #8493a3;
-    font-size: 12px;
-    line-height: 1.6;
-
-    margin: 20px 0 0;
+    color: var(--col-muted);
+    font-size: 14px;
+    line-height: 1.8;
 }
 
-
-/* =========================
+/* ======================================================
    CHAMADA FINAL
-========================= */
+====================================================== */
 
 .colaborador-cta {
-    background: #ffffff;
+    padding: 85px 8%;
 
-    padding: 65px 8%;
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(80, 147, 207, 0.25),
+            transparent 30%
+        ),
+        linear-gradient(
+            115deg,
+            #0b1f33,
+            #16497c
+        );
 
-    display: flex;
+    color: var(--col-white);
+}
+
+.colaborador-cta-content {
+    max-width: 900px;
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+.colaborador-cta-content > span {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 35px;
-}
+    gap: 9px;
 
-.colaborador-cta > div {
-    max-width: 650px;
-}
+    margin-bottom: 22px;
 
-.colaborador-cta span {
-    color: var(--laranja);
-    font-size: 12px;
+    color: #9dceff;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
 }
 
 .colaborador-cta h2 {
-    color: var(--azul-escuro);
-    font-size: clamp(25px, 3vw, 35px);
+    max-width: 800px;
+    margin: 0 auto 20px;
+
+    color: var(--col-white);
+    font-size: clamp(30px, 4vw, 45px);
     font-weight: 800;
-    margin: 12px 0;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
 }
 
 .colaborador-cta p {
-    color: var(--cinza-texto);
-    line-height: 1.7;
-    margin: 0;
+    max-width: 650px;
+    margin: 0 auto 30px;
+
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 15px;
+    line-height: 1.8;
 }
 
-.colaborador-cta > a {
-    flex-shrink: 0;
-
-    padding: 16px 24px;
-
-    background: var(--azul-principal);
-    color: #ffffff;
-
-    border-radius: 8px;
-
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 700;
-
-    display: flex;
+.colaborador-cta a {
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    gap: 13px;
 
-    transition: 0.3s;
+    min-height: 54px;
+    padding: 0 25px;
+
+    border-radius: 10px;
+
+    background: var(--col-white);
+    color: var(--col-primary-dark);
+
+    font-size: 14px;
+    font-weight: 750;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
 }
 
-.colaborador-cta > a:hover {
-    background: var(--azul-escuro);
-    transform: translateY(-2px);
+.colaborador-cta a:hover {
+    transform: translateY(-3px);
+
+    background: #eaf3ff;
+    color: var(--col-primary-dark);
 }
 
+/* ======================================================
+   RESPONSIVIDADE - TABLETS
+====================================================== */
 
-/* =========================
-   RESPONSIVIDADE
-========================= */
-
-@media (max-width: 850px) {
+@media (max-width: 1050px) {
 
     .colaborador-hero {
-        padding: 65px 7%;
+        grid-template-columns: 1fr 0.7fr;
+        padding: 75px 6%;
     }
 
-    .colaborador-hero-icon {
-        width: 220px;
-        height: 220px;
+    .colaborador-hero h1 {
+        font-size: 48px;
     }
 
     .colaborador-icon-circle {
-        width: 175px;
-        height: 175px;
+        width: 230px;
+        height: 230px;
     }
 
     .colaborador-icon-circle i {
-        font-size: 80px;
+        font-size: 100px;
     }
 
-    .colaborador-cta {
-        align-items: flex-start;
-        flex-direction: column;
+    .colaborador-benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
 }
 
-@media (max-width: 600px) {
+/* ======================================================
+   RESPONSIVIDADE - CELULARES
+====================================================== */
+
+@media (max-width: 768px) {
 
     .colaborador-hero {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 55px 6%;
+        grid-template-columns: 1fr;
+        min-height: auto;
+
+        padding: 75px 7% 55px;
+    }
+
+    .colaborador-hero h1 {
+        font-size: 43px;
+        letter-spacing: -1.7px;
+    }
+
+    .colaborador-hero-content > p {
+        font-size: 14px;
     }
 
     .colaborador-hero-icon {
-        align-self: center;
+        min-height: 290px;
+        margin-top: 30px;
+    }
+
+    .colaborador-icon-circle {
+        width: 200px;
+        height: 200px;
+    }
+
+    .colaborador-icon-circle i {
+        font-size: 85px;
+    }
+
+    .floating-one {
+        top: 30px;
+        right: 20%;
+    }
+
+    .floating-two {
+        bottom: 35px;
+        left: 20%;
     }
 
     .colaborador-beneficios {
@@ -468,25 +685,79 @@
         gap: 15px;
     }
 
-    .cadastro-colaborador {
-        padding: 60px 15px;
+    .colaborador-hero-actions {
+        align-items: stretch;
+        flex-direction: column;
     }
 
-    .formulario-card {
-        padding: 25px 20px;
+    .btn-cadastrar-colaborador,
+    .btn-conhecer {
+        justify-content: center;
     }
 
-    .formulario-header h3 {
-        font-size: 17px;
+    .colaborador-benefits-section,
+    .colaborador-steps-section {
+        padding: 75px 6%;
+    }
+
+    .colaborador-section-heading {
+        margin-bottom: 38px;
+    }
+
+    .colaborador-benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .colaborador-steps-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .colaborador-benefit-card,
+    .colaborador-step {
+        padding: 26px;
     }
 
     .colaborador-cta {
-        padding: 50px 7%;
+        padding: 70px 7%;
     }
 
-    .colaborador-cta > a {
-        width: 100%;
-        justify-content: center;
+}
+
+/* ======================================================
+   RESPONSIVIDADE - CELULARES PEQUENOS
+====================================================== */
+
+@media (max-width: 420px) {
+
+    .colaborador-hero {
+        padding: 60px 22px 45px;
+    }
+
+    .colaborador-hero h1 {
+        font-size: 36px;
+    }
+
+    .colaborador-eyebrow {
+        font-size: 9px;
+    }
+
+    .colaborador-hero-content > p {
+        font-size: 13px;
+    }
+
+    .colaborador-benefit-card h3,
+    .colaborador-step h3 {
+        font-size: 16px;
+    }
+
+    .colaborador-section-heading h2 {
+        font-size: 29px;
+    }
+
+    .colaborador-cta h2 {
+        font-size: 30px;
     }
 
 }

@@ -1,0 +1,438 @@
+
+:root {
+    --disp-azul: #16497c;
+    --disp-azul-escuro: #0b1f33;
+    --disp-azul-claro: #eaf2fa;
+    --disp-destaque: #d9a441;
+    --disp-fundo: #f4f7fb;
+    --disp-texto: #243447;
+    --disp-cinza: #718096;
+    --disp-borda: #e3e9f0;
+    --disp-sombra: 0 4px 18px rgba(11, 31, 51, .045);
+}
+
+.pagina-disponibilidade {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+    min-width: 0;
+    padding: 28px 32px 35px;
+    color: var(--disp-texto);
+}
+
+.pagina-disponibilidade * {
+    box-sizing: border-box;
+}
+
+/* INTRODUÇÃO */
+
+.disponibilidade-introducao {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.disponibilidade-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--disp-azul);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .8px;
+}
+
+.disponibilidade-introducao h2 {
+    margin: 0;
+    color: var(--disp-azul-escuro);
+    font-size: 1.65rem;
+    font-weight: 750;
+    letter-spacing: -.5px;
+}
+
+.disponibilidade-introducao p {
+    max-width: 680px;
+    margin: 0;
+    color: var(--disp-cinza);
+    font-size: .9rem;
+    line-height: 1.65;
+}
+
+/* FEEDBACK */
+
+.disponibilidade-feedback {
+    padding: 13px 16px;
+    border: 1px solid var(--disp-borda);
+    border-radius: 9px;
+    font-size: .88rem;
+}
+
+.disponibilidade-feedback[hidden] {
+    display: none !important;
+}
+
+.disponibilidade-feedback.sucesso {
+    border-color: #b8e4c8;
+    background: #effaf3;
+    color: #176b3a;
+}
+
+.disponibilidade-feedback.erro {
+    border-color: #f0c2c2;
+    background: #fff3f3;
+    color: #a52c2c;
+}
+
+/* RESUMO */
+
+.disponibilidade-resumo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.disponibilidade-resumo-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 112px;
+    padding: 22px;
+    border: 1px solid var(--disp-borda);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: var(--disp-sombra);
+    transition: .2s;
+}
+
+.disponibilidade-resumo-card:hover {
+    border-color: #c7d7e7;
+    transform: translateY(-2px);
+}
+
+.disponibilidade-resumo-card .resumo-icone {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 49px;
+    height: 49px;
+    border-radius: 12px;
+    background: var(--disp-azul-claro);
+    color: var(--disp-azul);
+    font-size: 1.15rem;
+}
+
+.disponibilidade-resumo-card:nth-child(2) .resumo-icone {
+    background: #fff5e5;
+    color: #b7791f;
+}
+
+.disponibilidade-resumo-card span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--disp-cinza);
+    font-size: .83rem;
+}
+
+.disponibilidade-resumo-card strong {
+    display: block;
+    color: var(--disp-azul-escuro);
+    font-size: 1.7rem;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+/* CARD PRINCIPAL */
+
+.disponibilidade-card {
+    padding: 27px;
+    border: 1px solid var(--disp-borda);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: var(--disp-sombra);
+}
+
+.disponibilidade-card-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.disponibilidade-icone-cabecalho {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 11px;
+    background: var(--disp-azul-claro);
+    color: var(--disp-azul);
+    font-size: 1.1rem;
+}
+
+.disponibilidade-card-cabecalho h3 {
+    margin: 0 0 6px;
+    color: var(--disp-azul-escuro);
+    font-size: 1.13rem;
+    font-weight: 750;
+}
+
+.disponibilidade-card-cabecalho p {
+    margin: 0;
+    color: var(--disp-cinza);
+    font-size: .86rem;
+    line-height: 1.55;
+}
+
+/* DIAS DA SEMANA */
+
+.disponibilidade-dias {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dia-disponibilidade {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 75px;
+    padding: 13px 16px;
+    border: 1px solid var(--disp-borda);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+}
+
+.dia-disponibilidade:hover {
+    border-color: #b9cde0;
+    background: #f9fbfd;
+}
+
+.dia-disponibilidade:has(input:checked) {
+    border-color: var(--disp-azul);
+    background: #f1f6fb;
+    box-shadow: inset 0 0 0 1px var(--disp-azul);
+}
+
+.dia-disponibilidade input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.dia-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-width: 0;
+}
+
+.dia-abreviado {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 9px;
+    background: var(--disp-fundo);
+    color: var(--disp-cinza);
+    font-size: .8rem;
+    font-weight: 750;
+    transition: .2s;
+}
+
+.dia-conteudo strong {
+    display: block;
+    color: var(--disp-azul-escuro);
+    font-size: .9rem;
+    font-weight: 650;
+}
+
+.dia-conteudo i {
+    margin-left: auto;
+    color: #c0cbd6;
+    font-size: 1.15rem;
+    transition: .2s;
+}
+
+.dia-disponibilidade:has(input:checked) .dia-abreviado {
+    background: var(--disp-azul);
+    color: #fff;
+}
+
+.dia-disponibilidade:has(input:checked) .dia-conteudo i {
+    color: #25834c;
+}
+
+.dia-disponibilidade input:focus-visible + .dia-conteudo {
+    outline: 3px solid rgba(22, 73, 124, .18);
+    outline-offset: 4px;
+    border-radius: 5px;
+}
+
+/* AÇÕES */
+
+.disponibilidade-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 23px;
+    padding-top: 21px;
+    border-top: 1px solid var(--disp-borda);
+}
+
+#btnSelecionarTodos {
+    min-height: 42px;
+    padding: 0 15px;
+    border: 1px solid var(--disp-borda);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--disp-azul);
+    font-size: .85rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#btnSelecionarTodos:hover {
+    border-color: #bfd0e1;
+    background: var(--disp-azul-claro);
+}
+
+#btnSalvarDisponibilidade {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 0 19px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--disp-azul);
+    color: #fff;
+    font-size: .87rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#btnSalvarDisponibilidade:hover {
+    background: var(--disp-azul-escuro);
+    box-shadow: 0 4px 12px rgba(22, 73, 124, .16);
+    transform: translateY(-1px);
+}
+
+/* AVISO */
+
+.disponibilidade-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 15px 16px;
+    border: 1px solid #f0dfb9;
+    border-radius: 9px;
+    background: #fffaf0;
+    color: #80601d;
+    font-size: .83rem;
+    line-height: 1.6;
+}
+
+.disponibilidade-aviso i {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: #b7791f;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+    .pagina-disponibilidade {
+        padding: 25px 22px 30px;
+    }
+}
+
+@media (max-width: 700px) {
+    .pagina-disponibilidade {
+        gap: 20px;
+        padding: 22px 16px 28px;
+    }
+
+    .disponibilidade-introducao h2 {
+        font-size: 1.45rem;
+    }
+
+    .disponibilidade-resumo {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .disponibilidade-card {
+        padding: 19px;
+    }
+
+    .disponibilidade-dias {
+        grid-template-columns: 1fr;
+    }
+
+    .disponibilidade-acoes {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #btnSelecionarTodos,
+    #btnSalvarDisponibilidade {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .disponibilidade-card-cabecalho {
+        gap: 10px;
+    }
+
+    .disponibilidade-card-cabecalho h3 {
+        font-size: 1rem;
+    }
+
+    .dia-disponibilidade {
+        min-height: 68px;
+        padding: 11px;
+    }
+}
+
+#sidebar .sidebar-footer .btn-sair {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    padding: 12px !important;
+    border: 1px solid rgba(255, 100, 100, .3) !important;
+    border-radius: 12px !important;
+    background: rgba(220, 65, 65, .15) !important;
+    color: #ffaaaa !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+
+#sidebar .sidebar-footer .btn-sair i {
+    color: #ff7777 !important;
+    font-size: 16px !important;
+}
+
+#sidebar .sidebar-footer .btn-sair:hover {
+    background: #b83232 !important;
+    border-color: #b83232 !important;
+    color: #fff !important;
+}

@@ -42,7 +42,23 @@ async function atualizarMeuPerfil(req, res) {
     }
 }
 
+async function buscarColaboradoresProximos(req, res) {
+    try{
+        const latitude = req.body.latitude || null;
+        const longitude = req.body.longitude || null;
+
+        const colaboradores = await colaboradorServices.buscarColaboradoresProximos(latitude, longitude);
+
+        return res.status(200).json({
+            mensagem: 'Colaboradores próximos encontrados com sucesso.',
+            colaboradores
+        });
+    } catch (erro) {
+        return tratarErro(erro, res);
+    }
+}
 module.exports = {
     buscarMeuPerfil,
-    atualizarMeuPerfil
+    atualizarMeuPerfil,
+    buscarColaboradoresProximos
 };

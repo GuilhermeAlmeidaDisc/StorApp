@@ -10,7 +10,7 @@ const { autorizarTipo } = require('../Middleware/autorizarTipo.js');
 router.post(
     '/',
     autenticar,
-    autorizarTipo('cliente'),
+    autorizarTipo(['cliente']),
     avaliacaoController.cadastrarAvaliacao
 );
 

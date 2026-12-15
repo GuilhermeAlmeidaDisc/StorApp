@@ -5,15 +5,21 @@
 
 .header {
     --header-azul: #16497c;
+    --header-azul-hover: #2163a1;
     --header-escuro: #0b1f33;
     --header-branco: #ffffff;
 
     width: 100%;
     position: relative;
     z-index: 1000;
+
     background-color: var(--header-escuro);
     color: var(--header-branco);
+
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+
+    font-family: inherit;
+    line-height: 1.5;
 }
 
 .header,
@@ -21,10 +27,7 @@
     box-sizing: border-box;
 }
 
-.header {
-    font-family: "Inter", sans-serif; /* ou a fonte que a home usa */
-    line-height: 1.5;
-}
+/* CONTAINER */
 
 .header-container {
     width: 100%;
@@ -36,7 +39,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 32px;
+    gap: 28px;
 }
 
 /* LOGO */
@@ -49,6 +52,7 @@
 
     color: var(--header-branco);
     text-decoration: none;
+
     font-size: 1.55rem;
     font-weight: 700;
     letter-spacing: -0.5px;
@@ -57,12 +61,14 @@
 .header .logo-icon {
     width: 46px;
     height: 46px;
+
     display: flex;
     align-items: center;
     justify-content: center;
 
     background: var(--header-azul);
     color: var(--header-branco);
+
     border-radius: 12px;
     font-size: 1.4rem;
 }
@@ -73,7 +79,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 32px;
+    gap: 28px;
+
     margin-left: auto;
 }
 
@@ -83,7 +90,8 @@
 
     color: rgba(255, 255, 255, 0.82);
     text-decoration: none;
-    font-size: 0.98rem;
+
+    font-size: 0.95rem;
     font-weight: 500;
     white-space: nowrap;
 
@@ -95,6 +103,21 @@
     color: var(--header-branco);
 }
 
+
+/* PÁGINA ATUAL */
+
+.header .nav-links a.active {
+    color: var(--header-branco);
+    font-weight: 700;
+}
+
+.header .nav-links a.active::after {
+    width: 100%;
+    height: 3px;
+    background-color: #ffffff;
+}
+
+
 .header .nav-links a::after {
     content: "";
     position: absolute;
@@ -103,8 +126,9 @@
 
     width: 0;
     height: 2px;
+
     border-radius: 2px;
-    background-color: #ff7a36;
+    background-color: var(--header-azul-hover);
 
     transition: width 0.25s ease;
 }
@@ -119,52 +143,79 @@
 .header .header-actions {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
     flex-shrink: 0;
 }
 
-/* BOTÃO ENTRAR */
+/* ESTILO COMPARTILHADO DOS BOTÕES */
 
-.header .btn-entrar {
+.header .btn-entrar,
+.header .btn-cadastrar {
     min-height: 44px;
-    padding: 0 23px;
+    padding: 0 19px;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 9px;
 
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    border: 1px solid transparent;
     border-radius: 9px;
-    background-color: var(--header-azul);
+
     color: var(--header-branco);
+    text-decoration: none;
 
     font-family: inherit;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 600;
     white-space: nowrap;
+
     cursor: pointer;
 
     transition:
         background-color 0.25s ease,
-        transform 0.25s ease,
-        border-color 0.25s ease;
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.header .btn-entrar i,
+.header .btn-cadastrar i {
+    font-size: 0.95rem;
+}
+
+/* BOTÃO ENTRAR */
+
+.header .btn-entrar {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.3);
 }
 
 .header .btn-entrar:hover {
-    background-color: #2163a1;
-    border-color: rgba(255, 255, 255, 0.45);
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.65);
+    color: var(--header-branco);
     transform: translateY(-2px);
 }
 
-.header .btn-entrar i {
-    font-size: 1rem;
+/* BOTÃO CADASTRAR */
+
+.header .btn-cadastrar {
+    background-color: var(--header-azul);
+    border-color: var(--header-azul);
+}
+
+.header .btn-cadastrar:hover {
+    background-color: var(--header-azul-hover);
+    border-color: var(--header-azul-hover);
+    color: var(--header-branco);
+    transform: translateY(-2px);
 }
 
 /* BOTÃO DO MENU MOBILE */
 
 .header .menu-toggle {
     display: none;
+
     width: 44px;
     height: 44px;
 
@@ -173,6 +224,7 @@
 
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 9px;
+
     background: transparent;
     color: var(--header-branco);
 
@@ -186,26 +238,32 @@
     background-color: rgba(255, 255, 255, 0.1);
 }
 
-/* TABLETS */
+/* TABLETS E TELAS MENORES */
 
-@media (max-width: 1000px) {
+@media (max-width: 1050px) {
     .header-container {
         padding: 0 24px;
-        gap: 22px;
+        gap: 18px;
     }
 
     .header .nav-links {
-        gap: 20px;
+        gap: 17px;
     }
 
     .header .nav-links a {
-        font-size: 0.92rem;
+        font-size: 0.88rem;
+    }
+
+    .header .btn-entrar,
+    .header .btn-cadastrar {
+        padding: 0 13px;
+        font-size: 0.87rem;
     }
 }
 
-/* CELULARES */
+/* MENU MOBILE */
 
-@media (max-width: 768px) {
+@media (max-width: 850px) {
     .header-container {
         min-height: 74px;
         padding: 12px 20px;
@@ -225,12 +283,14 @@
 
     .header .header-actions {
         margin-left: auto;
-        gap: 10px;
+        gap: 8px;
     }
 
-    .header .btn-entrar {
+    .header .btn-entrar,
+    .header .btn-cadastrar {
         min-height: 40px;
-        padding: 0 15px;
+        padding: 0 12px;
+        font-size: 0.85rem;
     }
 
     .header .menu-toggle {
@@ -239,6 +299,7 @@
 
     .header .nav-links {
         display: none;
+
         order: 3;
         width: 100%;
         margin: 0;
@@ -255,8 +316,8 @@
 
     .header .nav-links a {
         display: block;
-        padding: 14px 8px;
-        font-size: 1rem;
+        padding: 13px 8px;
+        font-size: 0.98rem;
         white-space: normal;
     }
 
@@ -265,23 +326,54 @@
     }
 }
 
-@media (max-width: 380px) {
+/* CELULARES PEQUENOS */
+
+@media (max-width: 420px) {
     .header-container {
-        padding: 12px;
+        padding: 10px 12px;
+        gap: 8px;
     }
 
     .header .logo {
-        gap: 8px;
+        gap: 7px;
         font-size: 1.2rem;
     }
 
     .header .logo-icon {
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+        border-radius: 9px;
     }
 
-    .header .btn-entrar {
-        padding: 0 10px;
-        font-size: 0.85rem;
+    .header .header-actions {
+        gap: 6px;
+    }
+
+    .header .btn-entrar,
+    .header .btn-cadastrar {
+        min-height: 37px;
+        padding: 0 9px;
+        font-size: 0.78rem;
+    }
+
+    .header .menu-toggle {
+        width: 39px;
+        height: 39px;
+        font-size: 1.15rem;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+.header a:focus-visible,
+.header button:focus-visible {
+    outline: 3px solid #8fc5f5;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header * {
+        transition: none !important;
     }
 }

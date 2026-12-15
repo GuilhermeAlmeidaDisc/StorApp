@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StorAPP | Meus Pagamentos</title>
+
+    <meta name="description"
+        content="Consulte seus pagamentos e acompanhe as transações realizadas no StorAPP.">
+
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/painel-cliente.css">
+    <link rel="stylesheet" href="../css/pagamentos.css">
+    <link rel="stylesheet" href="../css/responsividade.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="painel-container">
+
+        <!-- =========================================
+             SIDEBAR
+        ========================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="painel-cliente.html">
+                    <span class="logo-icone">
+                        <i class="fa-solid fa-handshake"></i>
+                    </span>
+
+                    <span>Stor<span>APP</span></span>
+                </a>
+            </div>
+
+            <div class="sidebar-perfil">
+
+                <div class="perfil-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="perfil-info">
+                    <strong id="nomeClienteSidebar">Cliente</strong>
+                    <span>Minha conta</span>
+                </div>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <span class="nav-titulo">MENU PRINCIPAL</span>
+
+                <a href="painel-cliente.html" class="nav-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Início</span>
+                </a>
+
+                <a href="servicos.html" class="nav-link">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Buscar serviços</span>
+                </a>
+
+                <a href="pedidos.html" class="nav-link">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>Meus pedidos</span>
+                </a>
+
+                <a href="favoritos.html" class="nav-link">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Favoritos</span>
+                </a>
+
+                <a href="mensagens.html" class="nav-link">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Mensagens</span>
+                </a>
+
+                <span class="nav-titulo nav-titulo-conta">MINHA CONTA</span>
+
+                <a href="perfil-cliente.html" class="nav-link">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Meu perfil</span>
+                </a>
+
+                <a href="enderecos.html" class="nav-link">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Meus endereços</span>
+                </a>
+
+                <a href="pagamentos.html" class="nav-link active">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span>Pagamentos</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <button type="button" class="btn-sair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair da conta</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- =========================================
+             CONTEÚDO PRINCIPAL
+        ========================================== -->
+
+        <main class="painel-conteudo">
+
+            <!-- TOPBAR -->
+
+            <header class="painel-topbar">
+
+                <div class="topbar-esquerda">
+
+                    <button type="button" class="btn-menu-mobile" id="btnMenuMobile"
+                        aria-label="Abrir menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div class="topbar-titulo">
+                        <h1>Meus pagamentos</h1>
+                        <p>Acompanhe suas transações e pagamentos.</p>
+                    </div>
+
+                </div>
+
+                <div class="topbar-direita">
+
+                    <div class="notificacoes-wrapper">
+
+                        <button type="button" class="btn-notificacoes" id="btnNotificacoes"
+                            aria-label="Notificações" aria-expanded="false">
+
+                            <i class="fa-regular fa-bell"></i>
+
+                            <span class="indicador-notificacoes" id="indicadorNotificacoes"
+                                style="display: none;">
+                                0
+                            </span>
+
+                        </button>
+
+                        <div class="notificacoes-painel" id="painelNotificacoes" hidden>
+
+                            <div class="notificacoes-cabecalho">
+
+                                <div>
+                                    <h3>Notificações</h3>
+                                    <span id="totalNotificacoes">0 não lidas</span>
+                                </div>
+
+                                <button type="button" id="btnMarcarTodasLidas">
+                                    Marcar todas como lidas
+                                </button>
+
+                            </div>
+
+                            <div class="notificacoes-lista" id="listaNotificacoes">
+
+                                <div class="notificacoes-vazio">
+                                    <i class="fa-regular fa-bell-slash"></i>
+                                    <p>Carregando notificações...</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="topbar-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <span id="nomeClienteHeader">Cliente</span>
+
+                </div>
+
+            </header>
+
+            <!-- =====================================
+                 PÁGINA DE PAGAMENTOS
+            ====================================== -->
+
+            <section class="pagina-pagamentos">
+
+                <!-- INTRODUÇÃO -->
+
+                <div class="pagamentos-introducao">
+
+                    <div>
+                        <span class="pagamentos-etiqueta">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            Área financeira
+                        </span>
+
+                        <h2>Seus pagamentos</h2>
+
+                        <p>
+                            Consulte o histórico das suas transações
+                            e acompanhe a situação de cada pagamento.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- FEEDBACK -->
+
+                <div class="pagamentos-feedback" id="mensagemFeedback" hidden></div>
+
+                <!-- RESUMO -->
+
+                <div class="pagamentos-resumo">
+
+                    <article class="pagamento-resumo-card">
+
+                        <div class="pagamento-resumo-icone azul">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+
+                        <div>
+                            <span>Total pago</span>
+                            <strong id="totalPago">R$ 0,00</strong>
+                            <small>Pagamentos confirmados</small>
+                        </div>
+
+                    </article>
+
+                    <article class="pagamento-resumo-card">
+
+                        <div class="pagamento-resumo-icone amarelo">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+
+                        <div>
+                            <span>Em processamento</span>
+                            <strong id="totalPendente">0</strong>
+                            <small>Transações pendentes</small>
+                        </div>
+
+                    </article>
+
+                    <article class="pagamento-resumo-card">
+
+                        <div class="pagamento-resumo-icone verde">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+
+                        <div>
+                            <span>Pagamentos realizados</span>
+                            <strong id="quantidadePagamentos">0</strong>
+                            <small>Transações confirmadas</small>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- MÉTODOS ACEITOS -->
+
+                <section class="metodos-pagamento-card">
+
+                    <div class="metodos-pagamento-intro">
+
+                        <div>
+                            <h3>Formas de pagamento</h3>
+                            <p>
+                                O StorAPP disponibiliza os seguintes métodos
+                                para realizar seus pagamentos.
+                            </p>
+                        </div>
+
+                        <span class="metodos-seguranca">
+                            <i class="fa-solid fa-lock"></i>
+                            Pagamento seguro
+                        </span>
+
+                    </div>
+
+                    <div class="metodos-pagamento-lista">
+
+                        <div class="metodo-pagamento-item">
+
+                            <div class="metodo-pagamento-icone pix">
+                                <i class="fa-brands fa-pix"></i>
+                            </div>
+
+                            <div>
+                                <strong>Pix</strong>
+                                <span>Pagamento instantâneo</span>
+                            </div>
+
+                        </div>
+
+                        <div class="metodo-pagamento-item">
+
+                            <div class="metodo-pagamento-icone cartao">
+                                <i class="fa-regular fa-credit-card"></i>
+                            </div>
+
+                            <div>
+                                <strong>Cartão de crédito</strong>
+                                <span>Pagamento com cartão</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="metodos-pagamento-aviso">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <p>
+                            Seus pagamentos são processados pelo Mercado Pago.
+                            Os dados do cartão são tratados pelo ambiente
+                            seguro do gateway.
+                        </p>
+                    </div>
+
+                </section>
+
+                <!-- HISTÓRICO -->
+
+                <section class="historico-pagamentos">
+
+                    <div class="historico-pagamentos-cabecalho">
+
+                        <div>
+                            <h3>Histórico de pagamentos</h3>
+                            <p>Consulte suas transações anteriores.</p>
+                        </div>
+
+                        <div class="historico-filtros">
+
+                            <div class="filtro-pagamento">
+                                <i class="fa-solid fa-filter"></i>
+
+                                <select id="filtroStatus" aria-label="Filtrar por status">
+                                    <option value="todos">Todos os status</option>
+                                    <option value="pendente">Pendente</option>
+                                    <option value="pago">Pago</option>
+                                    <option value="falhou">Falhou</option>
+                                    <option value="estornado">Estornado</option>
+                                </select>
+                            </div>
+
+                            <div class="filtro-pagamento">
+                                <i class="fa-solid fa-credit-card"></i>
+
+                                <select id="filtroMetodo" aria-label="Filtrar por método">
+                                    <option value="todos">Todos os métodos</option>
+                                    <option value="pix">Pix</option>
+                                    <option value="cartao_credito">Cartão de crédito</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="historico-pagamentos-lista" id="listaPagamentos">
+
+                        <div class="pagamentos-carregando">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <p>Carregando pagamentos...</p>
+                        </div>
+
+                    </div>
+
+                    <div class="historico-pagamentos-rodape" id="rodapePagamentos" hidden>
+
+                        <span id="contadorPagamentos">
+                            0 pagamentos
+                        </span>
+
+                    </div>
+
+                </section>
+
+                <!-- INFORMAÇÕES DE SEGURANÇA -->
+
+                <section class="pagamentos-seguranca">
+
+                    <div class="pagamentos-seguranca-icone">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div>
+                        <h3>Seus pagamentos protegidos</h3>
+
+                        <p>
+                            As transações são processadas pelo Mercado Pago.
+                            O StorAPP não solicita que você compartilhe
+                            dados sensíveis do cartão por mensagens.
+                        </p>
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- FOOTER -->
+
+            <footer class="painel-footer">
+
+                <p>
+                    &copy; 2026 StorAPP. Todos os direitos reservados.
+                </p>
+
+                <div>
+                    <a href="termosUso.html">Termos de uso</a>
+                    <a href="seguranca.html">Segurança</a>
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- SCRIPTS -->
+
+    <script src="../js/config.js"></script>
+    <script src="../js/fetch/painelClienteFetch.js"></script>
+    <script src="../js/fetch/pagamentosFetch.js"></script>
+    <script src="../js/view/pagamentos.js"></script>
+
+</body>
+
+</html>

@@ -16,7 +16,7 @@ router.post(
 
 router.post('/',
     autenticar,
-    autorizarTipo('cliente'),
+    autorizarTipo(['cliente']),
     pagamentoController.criarPagamento
 );
 

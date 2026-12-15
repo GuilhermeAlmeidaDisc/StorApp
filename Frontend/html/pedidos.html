@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StorAPP | Meus Pedidos</title>
+
+    <meta name="description"
+        content="Acompanhe seus pedidos e serviços contratados pelo StorAPP.">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/painel-cliente.css">
+    <link rel="stylesheet" href="../css/pedidos.css">
+    <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+
+<body>
+
+    <div class="painel-container">
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="painel-cliente.html">
+                    <span class="logo-icone">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
+
+                    <span>Stor<span>APP</span></span>
+                </a>
+            </div>
+
+            <div class="sidebar-perfil">
+
+                <div class="perfil-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="perfil-info">
+                    <strong id="nomeClienteSidebar">Carregando...</strong>
+                    <span>Área do cliente</span>
+                </div>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <span class="nav-titulo">MENU PRINCIPAL</span>
+
+                <a href="painel-cliente.html" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Visão geral</span>
+                </a>
+
+                <a href="servicos.html" class="nav-link">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Buscar profissionais</span>
+                </a>
+
+                <a href="pedidos.html" class="nav-link active" aria-current="page">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>Meus pedidos</span>
+                </a>
+
+                <a href="favoritos.html" class="nav-link">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Favoritos</span>
+                </a>
+
+                <a href="mensagens.html" class="nav-link">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Mensagens</span>
+                </a>
+
+                <span class="nav-titulo nav-titulo-conta">MINHA CONTA</span>
+
+                <a href="perfil-cliente.html" class="nav-link">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>Meu perfil</span>
+                </a>
+
+                <a href="enderecos.html" class="nav-link">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Meus endereços</span>
+                </a>
+
+                <a href="pagamentos.html" class="nav-link">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span>Pagamentos</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <a href="home.html" class="nav-link">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Voltar ao site</span>
+                </a>
+
+                <button type="button" class="nav-link btn-sair" id="btnSair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair da conta</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- =====================================
+             CONTEÚDO PRINCIPAL
+        ====================================== -->
+
+        <main class="conteudo-principal">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-esquerda">
+
+                    <button type="button" class="btn-menu-mobile"
+                        id="btnMenuMobile" aria-label="Abrir menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <span class="topbar-subtitulo">Área do cliente</span>
+                        <h1>Meus pedidos</h1>
+                    </div>
+
+                </div>
+
+                <div class="topbar-acoes">
+
+                    <!-- NOTIFICAÇÕES -->
+
+                    <div class="notificacoes-wrapper">
+
+                        <button type="button"
+                            class="btn-notificacoes"
+                            id="btnNotificacoes"
+                            aria-label="Notificações"
+                            aria-expanded="false"
+                            aria-controls="painelNotificacoes">
+
+                            <i class="fa-regular fa-bell"></i>
+
+                            <span class="notificacao-indicador"
+                                id="indicadorNotificacoes"></span>
+
+                        </button>
+
+                        <section class="notificacoes-painel"
+                            id="painelNotificacoes" hidden>
+
+                            <div class="notificacoes-cabecalho">
+
+                                <div>
+                                    <h2>Notificações</h2>
+                                    <span id="totalNotificacoes">
+                                        Carregando...
+                                    </span>
+                                </div>
+
+                                <button type="button"
+                                    class="btn-marcar-todas"
+                                    id="btnMarcarTodasLidas">
+                                    Marcar todas como lidas
+                                </button>
+
+                            </div>
+
+                            <div class="notificacoes-lista"
+                                id="listaNotificacoes">
+
+                                <div class="notificacoes-carregando">
+                                    <i class="fa-solid fa-spinner fa-spin"></i>
+                                    <span>Carregando notificações...</span>
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                    <!-- USUÁRIO -->
+
+                    <div class="topbar-usuario">
+
+                        <div class="usuario-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div class="usuario-info">
+                            <strong id="nomeClienteHeader">Carregando...</strong>
+                            <span>Cliente</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- =====================================
+                 PÁGINA DE PEDIDOS
+            ====================================== -->
+
+            <section class="pagina-pedidos">
+
+                <div class="pedidos-introducao">
+
+                    <div>
+                        <span class="secao-subtitulo">
+                            ACOMPANHAMENTO
+                        </span>
+
+                        <h2>Acompanhe seus serviços</h2>
+
+                        <p>
+                            Consulte seus pedidos, acompanhe o andamento
+                            dos serviços e veja seu histórico.
+                        </p>
+                    </div>
+
+                    <a href="servicos.html" class="btn-novo-pedido">
+                        <i class="fa-solid fa-plus"></i>
+                        Novo pedido
+                    </a>
+
+                </div>
+
+                <!-- RESUMO -->
+
+                <div class="pedidos-resumo">
+
+                    <div class="pedido-resumo-card">
+                        <span>Total de pedidos</span>
+                        <strong id="totalPedidos">0</strong>
+                    </div>
+
+                    <div class="pedido-resumo-card">
+                        <span>Em andamento</span>
+                        <strong id="pedidosAndamento">0</strong>
+                    </div>
+
+                    <div class="pedido-resumo-card">
+                        <span>Concluídos</span>
+                        <strong id="pedidosConcluidos">0</strong>
+                    </div>
+
+                    <div class="pedido-resumo-card">
+                        <span>Pendentes</span>
+                        <strong id="pedidosPendentes">0</strong>
+                    </div>
+
+                </div>
+
+                <!-- FILTROS -->
+
+                <div class="pedidos-filtros">
+
+                    <div class="pedidos-filtros-cabecalho">
+                        <h3>Seus pedidos</h3>
+
+                        <span id="quantidadePedidos">
+                            0 pedidos encontrados
+                        </span>
+                    </div>
+
+                    <div class="pedidos-filtros-opcoes"
+                        role="group" aria-label="Filtrar pedidos">
+
+                        <button type="button"
+                            class="filtro-pedido ativo"
+                            data-filtro="todos"
+                            aria-pressed="true">
+                            Todos
+                        </button>
+
+                        <button type="button"
+                            class="filtro-pedido"
+                            data-filtro="pendente"
+                            aria-pressed="false">
+                            Pendentes
+                        </button>
+
+                        <button type="button"
+                            class="filtro-pedido"
+                            data-filtro="aceito"
+                            aria-pressed="false">
+                            Aceitos
+                        </button>
+
+                        <button type="button"
+                            class="filtro-pedido"
+                            data-filtro="em_andamento"
+                            aria-pressed="false">
+                            Em andamento
+                        </button>
+
+                        <button type="button"
+                            class="filtro-pedido"
+                            data-filtro="concluido"
+                            aria-pressed="false">
+                            Concluídos
+                        </button>
+
+                        <button type="button"
+                            class="filtro-pedido"
+                            data-filtro="cancelado"
+                            aria-pressed="false">
+                            Cancelados
+                        </button>
+
+                        <button type="button"
+                            class="filtro-pedido"
+                            data-filtro="recusado"
+                            aria-pressed="false">
+                            Recusados
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- LISTA DE PEDIDOS -->
+
+                <div class="pedidos-lista" id="listaPedidos">
+
+                    <div class="pedidos-carregando">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <p>Carregando seus pedidos...</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+
+            <footer class="painel-footer">
+
+                <p>
+                    © 2026 StorAPP. Todos os direitos reservados.
+                </p>
+
+                <a href="termosUso.html">
+                    Termos de uso
+                </a>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- SCRIPTS -->
+
+    <script src="../js/config.js" defer></script>
+    <script src="../js/fetch/painelClienteFetch.js" defer></script>
+    <script src="../js/fetch/pedidosFetch.js" defer></script>
+    <script src="../js/view/pedidos.js" defer></script>
+
+</body>
+
+</html>
