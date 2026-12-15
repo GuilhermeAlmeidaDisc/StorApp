@@ -1,6 +1,6 @@
 const API_URL_LOCAL = 'http://localhost:3000';
 
-const API_URL_PRODUCAO = 'https://SEU-BACKEND-PUBLICO.com';
+const API_URL_PRODUCAO = 'https://backend-storapp.onrender.com/';
 
 const CONFIG = {
     API_URL: window.location.hostname === 'localhost' ||
