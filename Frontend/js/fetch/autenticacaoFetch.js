@@ -1,6 +1,10 @@
 
 const API_URL = window.CONFIG?.API_URL;
 
+if (!API_URL) {
+    throw new Error('URL da API não configurada. Verifique o config.js.');
+}
+
 // ======================================================
 // FUNÇÃO AUXILIAR PARA REQUISIÇÕES
 // ======================================================

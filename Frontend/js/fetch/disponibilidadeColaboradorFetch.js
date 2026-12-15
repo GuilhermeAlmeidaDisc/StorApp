@@ -3,6 +3,10 @@
     const API_URL = window.CONFIG?.API_URL;
     const DIAS = ['segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado', 'domingo'];
 
+    if (!API_URL) {
+        throw new Error('URL da API não configurada. Verifique o config.js.');
+    }
+
     function obterToken() {
         return localStorage.getItem('token') || sessionStorage.getItem('token');
     }
@@ -10,21 +14,33 @@
     async function requisicao(endpoint, opcoes = {}) {
         const token = obterToken();
 
-        if (!token) throw new Error('Sessão não encontrada. Faça login novamente.');
+        if (!token) {
+            throw new Error('Sessão não encontrada. Faça login novamente.');
+        }
 
-        const resposta = await fetch(`${API}/disponibilidade${endpoint}`, {
-            ...opcoes,
-            headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${token}`,
-                ...opcoes.headers
-            }
-        });
+        let resposta;
+
+        try {
+            resposta = await fetch(`${API_URL}/disponibilidade${endpoint}`, {
+                ...opcoes,
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`,
+                    ...opcoes.headers
+                }
+            });
+        } catch (erro) {
+            throw new Error('Não foi possível conectar ao servidor.');
+        }
 
         const dados = await resposta.json().catch(() => ({}));
 
         if (!resposta.ok) {
-            throw new Error(dados.mensagem || dados.erro || 'Não foi possível concluir a operação.');
+            throw new Error(
+                dados.mensagem ||
+                dados.erro ||
+                'Não foi possível concluir a operação.'
+            );
         }
 
         return dados;
@@ -41,7 +57,10 @@
     }
 
     function validarDia(dia) {
-        if (!DIAS.includes(dia)) throw new Error('Dia da semana inválido.');
+        if (!DIAS.includes(dia)) {
+            throw new Error('Dia da semana inválido.');
+        }
+
         return dia;
     }
 

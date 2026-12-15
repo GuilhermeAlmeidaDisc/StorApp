@@ -2,12 +2,27 @@
 (() => {
     const API_URL = window.CONFIG?.API_URL;
 
+    if (!API_URL) {
+        throw new Error('URL da API não configurada. Verifique o config.js.');
+    }
+
     async function requisicao(endpoint) {
-        const resposta = await fetch(`${API}/avaliacoes${endpoint}`);
+        let resposta;
+
+        try {
+            resposta = await fetch(`${API_URL}/avaliacoes${endpoint}`);
+        } catch (erro) {
+            throw new Error('Não foi possível conectar ao servidor.');
+        }
+
         const dados = await resposta.json().catch(() => ({}));
 
         if (!resposta.ok) {
-            throw new Error(dados.mensagem || dados.erro || 'Não foi possível carregar as avaliações.');
+            throw new Error(
+                dados.mensagem ||
+                dados.erro ||
+                'Não foi possível carregar as avaliações.'
+            );
         }
 
         return dados;
