@@ -1,5 +1,5 @@
 
-const pagamentoServices = require('../services/pagamentoServices.js');
+const pagamentoServices = require('../../services/pagamentoServices');
 
 // ======================================================
 // CONFIGURAÇÕES
