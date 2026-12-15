@@ -9,4 +9,6 @@ const CONFIG = {
         : API_URL_PRODUCAO
 };
 
-window.CONFIG = CONFIG;
+window.CONFIG = {
+    API_URL: ambienteLocal ? API_URL_LOCAL : API_URL_PRODUCAO
+};
