@@ -190,7 +190,21 @@ document.addEventListener('DOMContentLoaded', () => {
                     'sucesso'
                 );
 
-                window.location.href = 'home.html';
+                const tipoUsuario = resultado.usuario?.tipo;
+
+                const destinos = {
+                    cliente: 'painel-cliente.html',
+                    colaborador: 'painel-colaborador.html',
+                    admin: 'painel-administrativo.html'
+                };
+
+                const destino = destinos[tipoUsuario];
+
+                if (!destino) {
+                    throw new Error('Tipo de usuário não reconhecido.');
+                }
+
+                window.location.href = destino;
 
             } catch (erro) {
 
