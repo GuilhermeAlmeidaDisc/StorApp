@@ -6,30 +6,15 @@ require('dotenv').config({
     path: path.resolve(__dirname, '../.env')
 });
 
-// ======================================================
-// IMPORTAÇÕES
-// ======================================================
-
 const express = require('express');
 const cors = require('cors');
-
 const { Server } = require('socket.io');
 
 const { configurarChat } = require('./socket/chatSocket.js');
+const { configurarNotificacaoSocket } = require('./socket/notificacaoSocket.js');
+const { autenticarSocket } = require('../Middleware/autenticarSocket.js');
+const { iniciarJobReconciliacao } = require('./jobs/reconciliacaoPagamentos.js');
 
-const {
-    configurarNotificacaoSocket
-} = require('./socket/notificacaoSocket.js');
-
-const {
-    autenticarSocket
-} = require('../Middleware/autenticarSocket.js');
-
-const {
-    iniciarJobReconciliacao
-} = require('./jobs/reconciliacaoPagamentos.js');
-
-// Rotas
 const storRoutes = require('../routers/usuarioRoutes.js');
 const colaboradorRoutes = require('../routers/colaboradorRoutes.js');
 const servicoRoutes = require('../routers/servicoRoutes.js');
@@ -44,49 +29,52 @@ const mensagemRoutes = require('../routers/mensagemRoutes.js');
 const notificacaoRoutes = require('../routers/notificacaoRoutes.js');
 const contatoRoutes = require('./routes/contatoRoutes.js');
 
-// ======================================================
-// CONFIGURAÇÃO DO EXPRESS
-// ======================================================
-
 const app = express();
 
-app.use(cors());
+const origensPermitidas = (process.env.FRONTEND_URL || '')
+    .split(',')
+    .map(origem => origem.trim())
+    .filter(Boolean);
 
-app.use(express.json());
+function validarOrigem(origem, callback) {
+    if (!origem || origensPermitidas.includes(origem)) {
+        return callback(null, true);
+    }
 
-app.use(express.urlencoded({
-    extended: true
+    return callback(new Error('Origem não autorizada pelo CORS.'));
+}
+
+app.use(cors({
+    origin: validarOrigem,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
 }));
 
-// ======================================================
-// CONFIGURAÇÃO DO SERVIDOR HTTP
-// ======================================================
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 const servidor = http.createServer(app);
 
-// ======================================================
-// CONFIGURAÇÃO DO SOCKET.IO
-// ======================================================
-
 const io = new Server(servidor, {
     cors: {
-        origin: process.env.FRONTEND_URL || '*',
-        methods: ['GET', 'POST', 'PATCH', 'DELETE']
+        origin: validarOrigem,
+        methods: ['GET', 'POST']
     }
 });
 
-// Autenticar todas as conexões Socket.IO.
 io.use(autenticarSocket);
 
-// Configurar chat e notificações.
 configurarChat(io);
-
 configurarNotificacaoSocket(io);
 
-// ======================================================
-// ROTAS DA API
-// ======================================================
+// Verificação de disponibilidade da API.
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        status: 'ok',
+        mensagem: 'API StorAPP funcionando.'
+    });
+});
 
+// Rotas.
 app.use('/usuarios', storRoutes);
 app.use('/colaboradores', colaboradorRoutes);
 app.use('/servicos', servicoRoutes);
@@ -101,20 +89,14 @@ app.use('/mensagens', mensagemRoutes);
 app.use('/notificacoes', notificacaoRoutes);
 app.use('/contato', contatoRoutes);
 
-// ======================================================
-// ROTA NÃO ENCONTRADA
-// ======================================================
-
+// Rota não encontrada.
 app.use((req, res) => {
-    return res.status(404).json({
+    res.status(404).json({
         mensagem: 'Rota não encontrada.'
     });
 });
 
-// ======================================================
-// TRATAMENTO GLOBAL DE ERROS
-// ======================================================
-
+// Tratamento global de erros.
 app.use((erro, req, res, next) => {
     console.error('ERRO INTERNO:', erro);
 
@@ -122,35 +104,23 @@ app.use((erro, req, res, next) => {
         return next(erro);
     }
 
-    return res.status(500).json({
+    res.status(500).json({
         mensagem: 'Erro interno no servidor.'
     });
 });
 
-// ======================================================
-// INICIALIZAÇÃO DO SERVIDOR
-// ======================================================
+// Inicialização.
+const PORT = Number(process.env.PORT) || 3000;
 
-const PORT = process.env.PORT || 3000;
+servidor.listen(PORT, '0.0.0.0', () => {
+    console.log(`Servidor StorAPP iniciado na porta ${PORT}.`);
 
-servidor.listen(PORT, () => {
-    console.log(
-        `Servidor rodando em http://localhost:${PORT}`
-    );
-
-    try {
-        iniciarJobReconciliacao();
-    } catch (erro) {
-        console.error(
-            'Erro ao iniciar o job de reconciliação:',
-            erro
-        );
-    }
+    Promise.resolve()
+        .then(() => iniciarJobReconciliacao())
+        .catch(erro => {
+            console.error('Erro ao iniciar reconciliação:', erro);
+        });
 });
-
-// ======================================================
-// EXPORTAÇÕES
-// ======================================================
 
 module.exports = {
     app,
