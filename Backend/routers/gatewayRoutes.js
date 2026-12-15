@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 
-const gatewayController = require('../Controller/gatewayController.js');
+const gatewayController = require('../controllers/gatewayController.js');
 
 const { autenticar } = require('../Middleware/autenticar.js');
 const { autorizarTipo } = require('../Middleware/autorizarTipo.js');
