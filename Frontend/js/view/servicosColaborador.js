@@ -1,5 +1,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
+    'use strict';
+
     const preview = new URLSearchParams(location.search).get('visualizar') === '1';
     const $ = id => document.getElementById(id);
     const form = $('formServico');
@@ -15,6 +17,48 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: 3, categoria_id: 3, categoria: 'Pintura', titulo: 'Pintura residencial', descricao: 'Orçamento personalizado para pintura.', tipo_preco: 'orcamento', preco: null, ativo: 0 }
     ];
 
+    // MENU MOBILE
+    const sidebar = $('sidebar');
+    const btnMenuMobile = $('btnMenuMobile');
+    const btnFecharSidebar = $('btnFecharSidebar');
+    const sidebarOverlay = $('sidebarOverlay');
+
+    function fecharSidebar() {
+        sidebar?.classList.remove('aberto');
+        sidebarOverlay?.classList.remove('ativo');
+        document.body.classList.remove('sidebar-aberta');
+        btnMenuMobile?.setAttribute('aria-expanded', 'false');
+    }
+
+    function abrirSidebar() {
+        sidebar?.classList.add('aberto');
+        sidebarOverlay?.classList.add('ativo');
+        document.body.classList.add('sidebar-aberta');
+        btnMenuMobile?.setAttribute('aria-expanded', 'true');
+    }
+
+    btnMenuMobile?.addEventListener('click', () => {
+        sidebar?.classList.contains('aberto')
+            ? fecharSidebar()
+            : abrirSidebar();
+    });
+
+    btnFecharSidebar?.addEventListener('click', fecharSidebar);
+    sidebarOverlay?.addEventListener('click', fecharSidebar);
+
+    sidebar?.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', fecharSidebar);
+    });
+
+    document.addEventListener('keydown', evento => {
+        if (evento.key === 'Escape') fecharSidebar();
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 991) fecharSidebar();
+    });
+
+    // MENSAGENS
     function mensagem(texto, tipo = 'sucesso') {
         const elemento = $('mensagemFeedback');
         elemento.textContent = texto;
@@ -38,12 +82,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function formatarPreco(servico) {
         if (servico.tipo_preco === 'orcamento') return 'Sob orçamento';
+
         const preco = Number(servico.preco || 0).toLocaleString('pt-BR', {
-            style: 'currency', currency: 'BRL'
+            style: 'currency',
+            currency: 'BRL'
         });
+
         return servico.tipo_preco === 'hora' ? `${preco}/hora` : preco;
     }
 
+    // RESUMO E CATEGORIAS
     function atualizarResumo() {
         $('totalServicos').textContent = servicos.length;
         $('totalAtivos').textContent = servicos.filter(s => Number(s.ativo) === 1).length;
@@ -55,10 +103,14 @@ document.addEventListener('DOMContentLoaded', () => {
             `<option value="${c.id}">${escapar(c.nome)}</option>`
         ).join('');
 
-        $('categoriaServico').innerHTML = '<option value="">Selecione uma categoria</option>' + opcoes;
-        $('filtroCategoriaServico').innerHTML = '<option value="">Todas as categorias</option>' + opcoes;
+        $('categoriaServico').innerHTML =
+            '<option value="">Selecione uma categoria</option>' + opcoes;
+
+        $('filtroCategoriaServico').innerHTML =
+            '<option value="">Todas as categorias</option>' + opcoes;
     }
 
+    // LISTAGEM
     function renderizarServicos() {
         const status = $('filtroStatusServico').value;
         const categoria = $('filtroCategoriaServico').value;
@@ -69,14 +121,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 (status === 'ativo' && Number(s.ativo) === 1) ||
                 (status === 'inativo' && Number(s.ativo) === 0);
 
-            const correspondeCategoria = !categoria || String(s.categoria_id) === categoria;
+            const correspondeCategoria =
+                !categoria || String(s.categoria_id) === categoria;
+
             const correspondeBusca = !termo ||
-                `${s.titulo} ${s.descricao || ''} ${s.categoria || ''}`.toLowerCase().includes(termo);
+                `${s.titulo} ${s.descricao || ''} ${s.categoria || ''}`
+                    .toLowerCase().includes(termo);
 
             return correspondeStatus && correspondeCategoria && correspondeBusca;
         });
 
         $('quantidadeServicos').textContent = `${filtrados.length} serviço(s)`;
+
         lista.innerHTML = filtrados.length ? filtrados.map(s => `
             <article class="servico-colab-item">
                 <div class="servico-colab-dados">
@@ -93,11 +149,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </div>
                 <div class="servico-colab-acoes">
-                    <button class="btn-servico-acao btn-editar-servico" data-editar="${s.id}">
+                    <button type="button" class="btn-servico-acao btn-editar-servico" data-editar="${s.id}">
                         <i class="fas fa-pen"></i> Editar
                     </button>
                     ${Number(s.ativo) === 1 ? `
-                        <button class="btn-servico-acao btn-alternar-servico" data-desativar="${s.id}">
+                        <button type="button" class="btn-servico-acao btn-alternar-servico" data-desativar="${s.id}">
                             <i class="fas fa-ban"></i> Desativar
                         </button>` : ''}
                 </div>
@@ -109,6 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>`;
     }
 
+    // CARREGAMENTO
     async function carregarDados() {
         try {
             if (preview) {
@@ -117,12 +174,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     { id: 2, nome: 'Hidráulica' },
                     { id: 3, nome: 'Pintura' }
                 ];
+
                 servicos = exemplos.map(s => ({ ...s }));
             } else {
                 const [resCategorias, resServicos] = await Promise.all([
                     fetch(`${window.CONFIG?.API_URL}/categorias`),
                     window.servicosColaboradorFetch.listar()
                 ]);
+
+                if (!resCategorias.ok) {
+                    throw new Error('Não foi possível carregar as categorias.');
+                }
 
                 const dadosCategorias = await resCategorias.json();
                 categorias = dadosCategorias.categorias || dadosCategorias.dados || [];
@@ -137,6 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // FORMULÁRIO
     function abrirFormulario(servico = null) {
         limparMensagem();
         form.reset();
@@ -180,7 +243,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ['Titulo', 'Categoria', 'Descricao', 'TipoPreco', 'Preco'].forEach(campo => {
             $(`erro${campo}`).textContent = '';
         });
-        form.querySelectorAll('.campo-invalido').forEach(campo => campo.classList.remove('campo-invalido'));
+
+        form.querySelectorAll('.campo-invalido').forEach(campo =>
+            campo.classList.remove('campo-invalido')
+        );
     }
 
     function validarFormulario() {
@@ -195,7 +261,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ];
 
         campos.forEach(([id, erro, texto]) => {
-            if ($(id).id === 'descricaoServico' && $('descricaoServico').value.length <= 2000) return;
+            if (id === 'descricaoServico' && $('descricaoServico').value.length <= 2000) return;
+
             if (!$(id).value.trim()) {
                 $(erro).textContent = texto;
                 $(id).classList.add('campo-invalido');
@@ -217,6 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if ($('tipoPreco').value !== 'orcamento') {
             const preco = Number($('precoServico').value);
+
             if (!$('precoServico').value.trim() || !Number.isFinite(preco) || preco < 0) {
                 $('erroPreco').textContent = 'Informe um preço válido e não negativo.';
                 $('precoServico').classList.add('campo-invalido');
@@ -238,7 +306,9 @@ document.addEventListener('DOMContentLoaded', () => {
             categoria_id: Number($('categoriaServico').value),
             descricao: $('descricaoServico').value.trim(),
             tipo_preco: $('tipoPreco').value,
-            preco: $('tipoPreco').value === 'orcamento' ? null : Number($('precoServico').value)
+            preco: $('tipoPreco').value === 'orcamento'
+                ? null
+                : Number($('precoServico').value)
         };
 
         const botao = $('btnSalvarServico');
@@ -248,7 +318,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (preview) {
                 if (servicoEditando) {
                     servicos = servicos.map(s => s.id === servicoEditando
-                        ? { ...s, ...dados, categoria: categorias.find(c => c.id === dados.categoria_id)?.nome }
+                        ? {
+                            ...s,
+                            ...dados,
+                            categoria: categorias.find(c => c.id === dados.categoria_id)?.nome
+                        }
                         : s);
                 } else {
                     servicos.unshift({
@@ -264,9 +338,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 await window.servicosColaboradorFetch.cadastrar(dados);
             }
 
+            const estavaEditando = Boolean(servicoEditando);
             fecharFormulario();
             await carregarDados();
-            mensagem(servicoEditando ? 'Serviço atualizado com sucesso.' : 'Serviço cadastrado com sucesso.');
+
+            mensagem(estavaEditando
+                ? 'Serviço atualizado com sucesso.'
+                : 'Serviço cadastrado com sucesso.');
         } catch (erro) {
             mensagem(erro.message || 'Não foi possível salvar o serviço.', 'erro');
         } finally {
@@ -274,12 +352,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // DESATIVAÇÃO
     function confirmarDesativacao(servico) {
         acaoPendente = servico.id;
         $('tituloModalServico').textContent = 'Desativar serviço';
-        $('mensagemModalServico').textContent = `Deseja realmente desativar "${servico.titulo}"? Ele deixará de aparecer para os clientes.`;
+        $('mensagemModalServico').textContent =
+            `Deseja realmente desativar "${servico.titulo}"? Ele deixará de aparecer para os clientes.`;
 
         const modal = $('modalConfirmarServico');
+
         if (window.bootstrap?.Modal) {
             window.bootstrap.Modal.getOrCreateInstance(modal).show();
         } else {
@@ -295,7 +376,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             if (preview) {
-                servicos = servicos.map(s => s.id === acaoPendente ? { ...s, ativo: 0 } : s);
+                servicos = servicos.map(s =>
+                    s.id === acaoPendente ? { ...s, ativo: 0 } : s
+                );
             } else {
                 await window.servicosColaboradorFetch.desativar(acaoPendente);
             }
@@ -316,6 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // EVENTOS
     $('btnNovoServico').addEventListener('click', () => abrirFormulario());
     $('btnFecharFormulario').addEventListener('click', fecharFormulario);
     $('btnCancelarServico').addEventListener('click', fecharFormulario);
@@ -326,6 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['filtroStatusServico', 'filtroCategoriaServico'].forEach(id =>
         $(id).addEventListener('change', renderizarServicos)
     );
+
     $('filtroBuscaServico').addEventListener('input', renderizarServicos);
     $('btnAtualizarServicos').addEventListener('click', carregarDados);
     $('btnConfirmarAlteracaoServico').addEventListener('click', desativarServico);
@@ -345,9 +430,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // SESSÃO
     if (!preview) {
         const sessao = window.painelColaboradorFetch?.obterSessao();
-        if (!sessao) return;
+
+        if (!sessao) {
+            window.location.href = 'login.html';
+            return;
+        }
     }
 
     carregarDados();

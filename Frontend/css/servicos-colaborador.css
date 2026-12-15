@@ -786,7 +786,7 @@
     }
 }
 
-#sidebar .sidebar-footer .btn-sair {
+#headerNav .sidebar-footer .btn-sair {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -804,12 +804,12 @@
     box-shadow: none !important;
 }
 
-#sidebar .sidebar-footer .btn-sair i {
+#headerNav .sidebar-footer .btn-sair i {
     color: #ff7777 !important;
     font-size: 16px !important;
 }
 
-#sidebar .sidebar-footer .btn-sair:hover {
+#headerNav .sidebar-footer .btn-sair:hover {
     background: #b83232 !important;
     border-color: #b83232 !important;
     color: #fff !important;

@@ -10,7 +10,7 @@
         const token = obterToken();
         if (!token) throw new Error('Sessão não encontrada. Faça login novamente.');
 
-        const resposta = await fetch(`${API}/servicos${endpoint}`, {
+        const resposta = await fetch(`${API_URL}/servicos${endpoint}`, {
             ...opcoes,
             headers: {
                 'Content-Type': 'application/json',

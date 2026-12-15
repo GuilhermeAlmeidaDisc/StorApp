@@ -1376,3 +1376,19 @@ button {
         transition-duration: .01ms !important;
     }
 }
+
+@media (max-width: 991px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.ativo {
+        transform: translateX(0);
+    }
+}
+
+@media (min-width: 992px) {
+    .sidebar {
+        transform: translateX(0);
+    }
+}
