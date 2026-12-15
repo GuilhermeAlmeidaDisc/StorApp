@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 servicos = exemplos.map(s => ({ ...s }));
             } else {
                 const [resCategorias, resServicos] = await Promise.all([
-                    fetch(`${window.CONFIG?.API_URL || 'http://localhost:3000'}/categorias`),
+                    fetch(`${window.CONFIG?.API_URL}/categorias`),
                     window.servicosColaboradorFetch.listar()
                 ]);
 

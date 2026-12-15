@@ -1,6 +1,6 @@
 
 (() => {
-    const API = window.CONFIG?.API_URL || 'http://localhost:3000';
+    const API_URL = window.CONFIG?.API_URL;
     const DIAS = ['segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado', 'domingo'];
 
     function obterToken() {

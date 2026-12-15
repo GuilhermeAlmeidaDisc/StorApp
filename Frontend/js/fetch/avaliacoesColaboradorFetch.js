@@ -1,6 +1,6 @@
 
 (() => {
-    const API = window.CONFIG?.API_URL || 'http://localhost:3000';
+    const API_URL = window.CONFIG?.API_URL;
 
     async function requisicao(endpoint) {
         const resposta = await fetch(`${API}/avaliacoes${endpoint}`);

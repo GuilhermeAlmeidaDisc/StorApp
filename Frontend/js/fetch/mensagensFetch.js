@@ -5,8 +5,7 @@
     // CONFIGURAÇÕES
     // ======================================================
 
-    const API_URL =
-        window.CONFIG?.API_URL || 'http://localhost:3000';
+    const API_URL = window.CONFIG?.API_URL;
 
     // ======================================================
     // REQUISIÇÃO PADRÃO
