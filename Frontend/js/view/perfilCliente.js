@@ -582,7 +582,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // INICIALIZAÇÃO
     // ==================================================
 
-    configurarMenuMobile();
     configurarNotificacoes();
     configurarLogout();
 
