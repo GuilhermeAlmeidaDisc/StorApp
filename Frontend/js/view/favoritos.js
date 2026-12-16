@@ -303,7 +303,6 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             painelApi.obterSessao();
 
-            controlarMenuMobile();
             controlarLogout();
 
             listaFavoritos.addEventListener('click', controlarRemocaoFavorito);
