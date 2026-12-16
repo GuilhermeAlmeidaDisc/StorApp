@@ -29,7 +29,7 @@
 
     <div class="painel-container">
 
-        <aside class="sidebar" id="sidebar">
+        <aside class="sidebar" id="headerNav">
 
             <div class="sidebar-logo">
                 <a href="painel-colaborador.html">
@@ -115,20 +115,22 @@
             <!-- TOPBAR -->
             <header class="painel-topbar">
 
-                <button class="btn-menu-mobile" id="btnMenuMobile" aria-label="Abrir menu">
-                    <i class="fas fa-bars"></i>
-                </button>
+                <div class="topbar-esquerda">
+                    <button type="button" class="btn-menu-mobile" id="btnMenuMobile" aria-label="Abrir menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
 
-                <div class="topbar-titulo">
-                    <h1>Minhas avaliações</h1>
-                    <span>Acompanhe a opinião dos seus clientes</span>
+                    <div class="topbar-titulo">
+                        <span>Painel do colaborador</span>
+                        <h1>Minhas avaliações</h1>
+                    </div>
                 </div>
 
-                <div class="topbar-acoes">
+                <div class="topbar-direita">
 
                     <div class="notificacoes-wrapper">
-                        <button class="btn-notificacoes" id="btnNotificacoes" aria-label="Notificações">
-                            <i class="fas fa-bell"></i>
+                        <button type="button" class="btn-notificacoes" id="btnNotificacoes" aria-label="Notificações">
+                            <i class="fa-regular fa-bell"></i>
                             <span class="indicador-notificacoes" id="indicadorNotificacoes" hidden></span>
                         </button>
 
@@ -136,10 +138,12 @@
                             <div class="notificacoes-cabecalho">
                                 <div>
                                     <strong>Notificações</strong>
-                                    <span id="totalNotificacoes">0 novas</span>
+                                    <span id="totalNotificacoes">0 não lidas</span>
                                 </div>
 
-                                <button id="btnMarcarTodasLidas">Marcar todas como lidas</button>
+                                <button type="button" id="btnMarcarTodasLidas">
+                                    Marcar todas como lidas
+                                </button>
                             </div>
 
                             <div class="notificacoes-lista" id="listaNotificacoes"></div>
@@ -147,10 +151,14 @@
                     </div>
 
                     <div class="topbar-usuario">
+                        <div class="topbar-avatar">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
                         <span id="nomeColaboradorHeader">Colaborador</span>
                     </div>
 
                 </div>
+
             </header>
 
             <!-- AVALIAÇÕES -->

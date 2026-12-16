@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const modoVisualizacao = new URLSearchParams(location.search).get("visualizar") === "1";
 
     const elementos = {
-        sidebar: document.getElementById("sidebar"),
+        sidebar: document.getElementById("headerNav"),
         btnMenuMobile: document.getElementById("btnMenuMobile"),
         btnFecharSidebar: document.getElementById("btnFecharSidebar"),
         sidebarOverlay: document.getElementById("sidebarOverlay"),
