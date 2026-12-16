@@ -184,6 +184,19 @@ async function listarAtivos(filtros = {}) {
     return resultado;
 }
 
+async function listarAtivosPorColaborador(colaboradorId) {
+    const [resultado] = await conexao.execute(
+        `SELECT s.id, s.categoria_id, c.nome AS categoria, s.titulo,
+                s.descricao, s.tipo_preco, s.preco, s.criado_em
+         FROM servicos s
+         INNER JOIN categorias c ON c.id = s.categoria_id
+         WHERE s.colaborador_id = ? AND s.ativo = 1
+         ORDER BY s.criado_em DESC`,
+        [colaboradorId]
+    );
+    return resultado;
+}
+
 async function buscarAtivoPorId(servicoId) {
     const [resultado] = await conexao.execute(
         `SELECT
@@ -222,5 +235,6 @@ module.exports = {
     atualizar,
     desativar,
     listarAtivos,
+    listarAtivosPorColaborador,
     buscarAtivoPorId
 };
