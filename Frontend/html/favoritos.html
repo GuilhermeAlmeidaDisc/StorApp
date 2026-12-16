@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="../css/painel-cliente.css">
     <link rel="stylesheet" href="../css/favoritos.css">
     <link rel="stylesheet" href="../css/responsividade.css">
+    <link rel="stylesheet" href="../css/painel-cliente-layout.css">
 </head>
 
 <body class="pagina-painel">
@@ -42,9 +43,11 @@
 
         <div class="sidebar-logo">
             <a href="../index.html">
-                <span class="logo-stor">Stor</span><span class="logo-app">APP</span>
+                <span class="logo-texto">Stor<span>APP</span></span>
             </a>
-        </div>
+        
+                <button type="button" class="btn-fechar-sidebar" id="btnFecharSidebar" aria-label="Fechar menu"><i class="fa-solid fa-xmark"></i></button>
+            </div>
 
         <div class="sidebar-perfil">
             <div class="perfil-avatar">
@@ -129,7 +132,7 @@
 
         <!-- CABEÇALHO -->
 
-        <header class="topbar">
+        <header class="topbar painel-topbar">
 
             <div class="topbar-inicio">
 
@@ -319,6 +322,9 @@
     <script src="../js/config.js" defer></script>
     <script src="../js/fetch/painelClienteFetch.js" defer></script>
     <script src="../js/fetch/favoritosFetch.js" defer></script>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="../js/view/clienteLayout.js" defer></script>
     <script src="../js/view/favoritos.js" defer></script>
 
 </body>
