@@ -575,18 +575,18 @@
 }
 
 
-#headerNav .sidebar-footer .btn-sair i {
+#sidebar .sidebar-footer .btn-sair i {
     color: #ffaaaa !important;
     font-size: .95rem !important;
 }
 
-#headerNav .sidebar-footer .btn-sair:hover {
+#sidebar .sidebar-footer .btn-sair:hover {
     border-color: rgba(255,110,110,.35) !important;
     background: rgba(220,65,65,.17) !important;
     color: #fff !important;
 }
 
-#headerNav .sidebar-footer .btn-sair:focus-visible {
+#sidebar .sidebar-footer .btn-sair:focus-visible {
     outline: 2px solid var(--serv-destaque);
     outline-offset: 3px;
 }
