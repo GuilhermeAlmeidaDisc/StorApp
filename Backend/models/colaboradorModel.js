@@ -40,6 +40,18 @@ async function buscarPorId(colaboradorId, conexaoTransacao = conexao) {
     return resultado[0];
 }
 
+async function buscarPerfilPublico(colaboradorId) {
+    const [resultado] = await conexao.execute(
+        `SELECT c.id, c.bio, c.cidade, c.uf, c.media_avaliacao, c.verificado,
+                u.nome AS nome_colaborador
+         FROM colaboradores c
+         INNER JOIN usuarios u ON u.id = c.usuario_id
+         WHERE c.id = ? AND u.ativo = 1 AND u.tipo = 'colaborador'`,
+        [colaboradorId]
+    );
+    return resultado[0] || null;
+}
+
 async function atualizarPerfil(usuarioId, dados, conexaoTransacao = conexao) {
     const { bio, cidade, uf } = dados;
 
@@ -68,6 +80,7 @@ module.exports = {
     cadastrar,
     buscarPorUsuarioId,
     buscarPorId,
+    buscarPerfilPublico,
     atualizarPerfil,
     atualizarMediaAvaliacao
 };
