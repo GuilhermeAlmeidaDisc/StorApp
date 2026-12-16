@@ -3,6 +3,8 @@ const { ErroAplicacao, CODIGOS_ERRO } = require('../Middleware/erros.js');
 
 const colaboradorModel = require('../models/colaboradorModel.js');
 const enderecoModel = require('../models/enderecoModel.js');
+const servicoModel = require('../models/servicoModel.js');
+const avaliacaoModel = require('../models/avaliacaoModel.js');
 
 function validarId(id, campo = 'ID') {
     if (
@@ -143,6 +145,22 @@ async function atualizarMeuPerfil(usuarioId, dados, conexaoTransacao) {
     return colaboradorModel.buscarPorUsuarioId(id, conexaoTransacao);
 }
 
+async function buscarPerfilPublico(colaboradorId) {
+    const id = validarId(colaboradorId, 'ID do colaborador');
+    const colaborador = await colaboradorModel.buscarPerfilPublico(id);
+
+    if (!colaborador) {
+        throw new ErroAplicacao('Perfil de colaborador não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
+    }
+
+    const [servicos, avaliacoes] = await Promise.all([
+        servicoModel.listarAtivosPorColaborador(id),
+        avaliacaoModel.listarAvaliacoes(id)
+    ]);
+
+    return { ...colaborador, servicos, avaliacoes };
+}
+
 async function buscarColaboradoresProximos(latitude, longitude) {
     const raioKm = 10;
 
@@ -168,5 +186,6 @@ module.exports = {
     cadastrarPerfil,
     buscarMeuPerfil,
     atualizarMeuPerfil,
-    buscarColaboradoresProximos
+    buscarColaboradoresProximos,
+    buscarPerfilPublico
 };
