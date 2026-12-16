@@ -76,11 +76,27 @@ async function atualizarMediaAvaliacao(colaboradorId, novaMedia, conexaoTransaca
     return resultado.affectedRows;
 }
 
+// Buscar colaboradores próximos
+async function buscarColaboradoresProximos(
+    latitude,
+    longitude,
+    raioKm = 10,
+    conexaoTransacao = conexao
+) {
+    const [resultado] = await conexaoTransacao.execute(
+        'CALL sp_buscar_colaboradores_proximos(?, ?, ?)',
+        [latitude, longitude, raioKm]
+    );
+
+    return resultado[0];
+}
+
 module.exports = {
     cadastrar,
     buscarPorUsuarioId,
     buscarPorId,
     buscarPerfilPublico,
     atualizarPerfil,
-    atualizarMediaAvaliacao
+    atualizarMediaAvaliacao,
+    buscarColaboradoresProximos
 };
