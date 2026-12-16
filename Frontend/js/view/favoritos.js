@@ -1,31 +1,22 @@
 
 document.addEventListener('DOMContentLoaded', () => {
-
     const api = window.favoritosFetch;
     const painelApi = window.painelClienteFetch;
 
-    if (!api || !painelApi) {
-        console.error('Os arquivos Fetch não foram carregados.');
+    const listaFavoritos = document.getElementById('listaFavoritos');
+    const totalFavoritos = document.getElementById('totalFavoritos');
+    const nomeClienteHeader = document.getElementById('nomeClienteHeader');
+    const nomeClienteSidebar = document.getElementById('nomeClienteSidebar');
+    const btnMenuMobile = document.getElementById('btnMenuMobile');
+    const sidebar = document.getElementById('sidebar');
+    const btnSair = document.getElementById('btnSair');
+
+    if (!api || !painelApi || !listaFavoritos) {
+        console.error('Não foi possível inicializar a página de favoritos.');
         return;
     }
 
-    // ======================================================
-    // ELEMENTOS
-    // ======================================================
-
-    const listaFavoritos = document.getElementById('listaFavoritos');
-    const totalFavoritos = document.getElementById('totalFavoritos');
-
-    const nomeClienteHeader = document.getElementById('nomeClienteHeader');
-    const nomeClienteSidebar = document.getElementById('nomeClienteSidebar');
-
-    const btnMenuMobile = document.getElementById('btnMenuMobile');
-    const sidebar = document.querySelector('.sidebar');
-    const btnSair = document.getElementById('btnSair');
-
-    // ======================================================
-    // FUNÇÕES AUXILIARES
-    // ======================================================
+    // AUXILIARES
 
     function escaparHTML(valor) {
         return String(valor ?? '').replace(/[&<>"']/g, caractere => ({
@@ -59,6 +50,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function atualizarTotal(total) {
+        if (totalFavoritos) {
+            totalFavoritos.textContent = total;
+        }
+    }
+
     function exibirCarregamento() {
         listaFavoritos.innerHTML = `
             <div class="favoritos-carregando">
@@ -68,96 +65,76 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    function atualizarTotal(total) {
-        if (totalFavoritos) {
-            totalFavoritos.textContent = total;
-        }
+    function exibirErro(mensagem) {
+        listaFavoritos.innerHTML = `
+            <div class="favoritos-erro">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <p>${escaparHTML(mensagem)}</p>
+            </div>
+        `;
     }
 
-    // ======================================================
-    // PERFIL DO CLIENTE
-    // ======================================================
+    // PERFIL
 
     async function carregarPerfil() {
         const resultado = await painelApi.buscarPerfilCliente();
-        const usuario = resultado.usuario;
+        const usuario = resultado?.usuario;
 
         if (!usuario) {
             throw new Error('Não foi possível carregar seu perfil.');
         }
 
-        const primeiroNome =
-            usuario.nome?.trim().split(/\s+/)[0] || 'Cliente';
+        const nomeCompleto = usuario.nome || 'Cliente';
+        const primeiroNome = nomeCompleto.trim().split(/\s+/)[0] || 'Cliente';
 
         if (nomeClienteHeader) {
             nomeClienteHeader.textContent = primeiroNome;
         }
 
         if (nomeClienteSidebar) {
-            nomeClienteSidebar.textContent = usuario.nome || 'Cliente';
+            nomeClienteSidebar.textContent = nomeCompleto;
         }
     }
 
-    // ======================================================
     // ESTADO VAZIO
-    // ======================================================
 
     function exibirFavoritosVazios() {
         listaFavoritos.innerHTML = `
             <div class="favoritos-vazio">
-
                 <i class="fa-regular fa-heart"></i>
-
                 <h3>Você ainda não tem favoritos</h3>
-
                 <p>
                     Salve os profissionais que despertarem seu interesse
                     para encontrá-los facilmente depois.
                 </p>
-
                 <a href="servicos.html">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     Encontrar profissionais
                 </a>
-
             </div>
         `;
     }
 
-    // ======================================================
     // CARD DO PROFISSIONAL
-    // ======================================================
 
     function criarCardFavorito(profissional) {
         const id = profissional.colaborador_id;
 
         const nome = profissional.nome || 'Profissional';
-
         const cidade = profissional.cidade || 'Cidade não informada';
         const uf = profissional.uf || '';
-
-        const localizacao = uf
-            ? `${cidade} - ${uf}`
-            : cidade;
-
-        const avaliacao = formatarAvaliacao(
-            profissional.media_avaliacao
-        );
-
+        const localizacao = uf ? `${cidade} - ${uf}` : cidade;
+        const avaliacao = formatarAvaliacao(profissional.media_avaliacao);
         const verificado = Boolean(profissional.verificado);
 
         return `
-            <article class="favorito-card"
-                data-id="${escaparHTML(id)}">
-
+            <article class="favorito-card" data-id="${escaparHTML(id)}">
                 <div class="favorito-card-topo">
-
                     <div class="favorito-avatar">
                         ${escaparHTML(obterIniciais(nome))}
                     </div>
 
                     <div class="favorito-identificacao">
-
                         <h3>${escaparHTML(nome)}</h3>
 
                         ${verificado ? `
@@ -166,31 +143,21 @@ document.addEventListener('DOMContentLoaded', () => {
                                 Profissional verificado
                             </span>
                         ` : ''}
-
                     </div>
-
                 </div>
 
                 <div class="favorito-avaliacao">
-
                     <i class="fa-solid fa-star"></i>
-
                     <strong>${escaparHTML(avaliacao)}</strong>
-
                     <span>Avaliação média</span>
-
                 </div>
 
                 <div class="favorito-localizacao">
-
                     <i class="fa-solid fa-location-dot"></i>
-
                     <span>${escaparHTML(localizacao)}</span>
-
                 </div>
 
                 <div class="favorito-acoes">
-
                     <a href="colaborador.html?id=${encodeURIComponent(id)}"
                         class="btn-ver-profissional">
                         <i class="fa-solid fa-user"></i>
@@ -201,36 +168,25 @@ document.addEventListener('DOMContentLoaded', () => {
                         class="btn-remover-favorito"
                         data-acao="remover"
                         data-id="${escaparHTML(id)}">
-
                         <i class="fa-solid fa-heart-crack"></i>
                         Remover
-
                     </button>
-
                 </div>
-
             </article>
         `;
     }
 
-    // ======================================================
     // LISTAR FAVORITOS
-    // ======================================================
 
     async function carregarFavoritos() {
         exibirCarregamento();
 
         try {
             const resultado = await api.buscarFavoritos();
-
-            const favoritos =
-                resultado.dados ??
-                resultado.favoritos;
+            const favoritos = resultado?.dados ?? resultado?.favoritos;
 
             if (!Array.isArray(favoritos)) {
-                throw new Error(
-                    'O servidor retornou uma lista de favoritos inválida.'
-                );
+                throw new Error('O servidor retornou uma lista de favoritos inválida.');
             }
 
             atualizarTotal(favoritos.length);
@@ -246,44 +202,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
         } catch (erro) {
             console.error('Erro ao carregar favoritos:', erro);
-
             atualizarTotal(0);
-
-            listaFavoritos.innerHTML = `
-                <div class="favoritos-erro">
-
-                    <i class="fa-solid fa-circle-exclamation"></i>
-
-                    <p>
-                        ${escaparHTML(
-                            erro.message ||
-                            'Não foi possível carregar seus favoritos.'
-                        )}
-                    </p>
-
-                </div>
-            `;
+            exibirErro(erro.message || 'Não foi possível carregar seus favoritos.');
         }
     }
 
-    // ======================================================
     // REMOVER FAVORITO
-    // ======================================================
 
     async function controlarRemocaoFavorito(evento) {
         const botao = evento.target.closest('[data-acao="remover"]');
 
-        if (!botao) return;
+        if (!botao || botao.disabled) return;
 
         const colaboradorId = botao.dataset.id;
 
         if (!colaboradorId) return;
 
-        const confirmar = window.confirm(
-            'Deseja realmente remover este profissional dos seus favoritos?'
-        );
-
-        if (!confirmar) return;
+        if (!window.confirm('Deseja realmente remover este profissional dos seus favoritos?')) {
+            return;
+        }
 
         botao.disabled = true;
 
@@ -296,8 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 card.remove();
             }
 
-            const quantidadeAtual =
-                listaFavoritos.querySelectorAll('.favorito-card').length;
+            const quantidadeAtual = listaFavoritos.querySelectorAll('.favorito-card').length;
 
             atualizarTotal(quantidadeAtual);
 
@@ -308,29 +244,31 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (erro) {
             console.error('Erro ao remover favorito:', erro);
 
-            alert(
-                erro.message ||
-                'Não foi possível remover o profissional dos favoritos.'
-            );
-
+            alert(erro.message || 'Não foi possível remover o profissional dos favoritos.');
             botao.disabled = false;
         }
     }
 
-    // ======================================================
     // MENU MOBILE
-    // ======================================================
+
+    function fecharMenuMobile() {
+        if (!sidebar) return;
+
+        sidebar.classList.remove('aberto');
+
+        if (btnMenuMobile) {
+            btnMenuMobile.setAttribute('aria-expanded', 'false');
+        }
+    }
 
     function controlarMenuMobile() {
         if (!btnMenuMobile || !sidebar) return;
 
-        btnMenuMobile.addEventListener('click', () => {
-            const aberto = sidebar.classList.toggle('aberto');
+        btnMenuMobile.addEventListener('click', evento => {
+            evento.stopPropagation();
 
-            btnMenuMobile.setAttribute(
-                'aria-expanded',
-                String(aberto)
-            );
+            const aberto = sidebar.classList.toggle('aberto');
+            btnMenuMobile.setAttribute('aria-expanded', String(aberto));
         });
 
         document.addEventListener('click', evento => {
@@ -339,44 +277,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 !sidebar.contains(evento.target) &&
                 !btnMenuMobile.contains(evento.target)
             ) {
-                sidebar.classList.remove('aberto');
-
-                btnMenuMobile.setAttribute(
-                    'aria-expanded',
-                    'false'
-                );
+                fecharMenuMobile();
             }
         });
 
         sidebar.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                sidebar.classList.remove('aberto');
-
-                btnMenuMobile.setAttribute(
-                    'aria-expanded',
-                    'false'
-                );
-            });
+            link.addEventListener('click', fecharMenuMobile);
         });
     }
 
-    // ======================================================
     // ENCERRAR SESSÃO
-    // ======================================================
 
     function controlarLogout() {
         if (!btnSair) return;
 
         btnSair.addEventListener('click', () => {
             painelApi.encerrarSessao();
-
             window.location.href = 'login.html';
         });
     }
 
-    // ======================================================
     // INICIALIZAÇÃO
-    // ======================================================
 
     async function iniciarPagina() {
         try {
@@ -385,10 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
             controlarMenuMobile();
             controlarLogout();
 
-            listaFavoritos.addEventListener(
-                'click',
-                controlarRemocaoFavorito
-            );
+            listaFavoritos.addEventListener('click', controlarRemocaoFavorito);
 
             await carregarPerfil();
             await carregarFavoritos();
@@ -396,25 +314,17 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (erro) {
             console.error('Erro ao inicializar favoritos:', erro);
 
-            if (
-                erro.message.includes('sessão') ||
-                erro.message.includes('exclusiva')
-            ) {
-                painelApi.encerrarSessao();
+            const mensagem = String(erro.message || '').toLowerCase();
 
+            if (mensagem.includes('sessão') || mensagem.includes('exclusiva')) {
+                painelApi.encerrarSessao();
                 window.location.href = 'login.html';
                 return;
             }
 
-            listaFavoritos.innerHTML = `
-                <div class="favoritos-erro">
-                    <i class="fa-solid fa-circle-exclamation"></i>
-                    <p>Não foi possível carregar a página.</p>
-                </div>
-            `;
+            exibirErro('Não foi possível carregar a página.');
         }
     }
 
     iniciarPagina();
-
 });
