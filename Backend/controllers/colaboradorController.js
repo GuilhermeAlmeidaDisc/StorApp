@@ -44,8 +44,8 @@ async function atualizarMeuPerfil(req, res) {
 
 async function buscarColaboradoresProximos(req, res) {
     try{
-        const latitude = req.body.latitude || null;
-        const longitude = req.body.longitude || null;
+        const latitude = req.body?.latitude ?? req.query.latitude;
+        const longitude = req.body?.longitude ?? req.query.longitude;
 
         const colaboradores = await colaboradorServices.buscarColaboradoresProximos(latitude, longitude);
 

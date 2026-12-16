@@ -172,20 +172,42 @@ async function buscarColaboradoresProximos(latitude, longitude) {
         latitude === undefined || latitude === null ||
         longitude === undefined || longitude === null
     ) {
-        throw new ErroAplicacao('Latitude e longitude devem ser informadas juntas.', CODIGOS_ERRO.ERRO_VALIDACAO);
+        throw new ErroAplicacao(
+            'Latitude e longitude devem ser informadas juntas.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    if (typeof latitude !== 'number' || !Number.isFinite(latitude) || latitude < -90 || latitude > 90) {
-        throw new ErroAplicacao('Informe uma latitude válida.', CODIGOS_ERRO.ERRO_VALIDACAO);
+    if (
+        typeof latitude !== 'number' ||
+        !Number.isFinite(latitude) ||
+        latitude < -90 ||
+        latitude > 90
+    ) {
+        throw new ErroAplicacao(
+            'Informe uma latitude válida.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    if (typeof longitude !== 'number' || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
-        throw new ErroAplicacao('Informe uma longitude válida.', CODIGOS_ERRO.ERRO_VALIDACAO);
+    if (
+        typeof longitude !== 'number' ||
+        !Number.isFinite(longitude) ||
+        longitude < -180 ||
+        longitude > 180
+    ) {
+        throw new ErroAplicacao(
+            'Informe uma longitude válida.',
+            CODIGOS_ERRO.ERRO_VALIDACAO
+        );
     }
 
-    return enderecoModel.buscarColaboradoresProximos(latitude, longitude, raioKm);
+    return colaboradorModel.buscarColaboradoresProximos(
+        latitude,
+        longitude,
+        raioKm
+    );
 }
-
 module.exports = {
     cadastrarPerfil,
     buscarMeuPerfil,

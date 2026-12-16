@@ -8,11 +8,30 @@ const { autenticar } = require('../Middleware/autenticar.js');
 const { autorizarTipo } = require('../Middleware/autorizarTipo.js');
 
 // Consultar o próprio perfil profissional
-router.get('/perfil', autenticar, autorizarTipo(['colaborador']), colaboradorController.buscarMeuPerfil);
+router.get(
+    '/perfil',
+    autenticar,
+    autorizarTipo(['colaborador']),
+    colaboradorController.buscarMeuPerfil
+);
 
-router.put('/perfil', autenticar, autorizarTipo(['colaborador']), colaboradorController.atualizarMeuPerfil);
+// Atualizar perfil profissional
+router.put(
+    '/perfil',
+    autenticar,
+    autorizarTipo(['colaborador']),
+    colaboradorController.atualizarMeuPerfil
+);
 
-// Perfil público consultado pelos clientes.
+// Buscar colaboradores próximos (cliente)
+router.post(
+    '/proximos',
+    autenticar,
+    autorizarTipo(['cliente']),
+    colaboradorController.buscarColaboradoresProximos
+);
+
+// Perfil público consultado pelos clientes
 router.get('/:id', colaboradorController.buscarPerfilPublico);
 
 module.exports = router;
