@@ -158,7 +158,11 @@ async function buscarPerfilPublico(colaboradorId) {
         avaliacaoModel.listarAvaliacoes(id)
     ]);
 
-    return { ...colaborador, servicos, avaliacoes };
+    return {
+        ...colaborador,
+        servicos,
+        avaliacoes: avaliacoes.map(({ nota, comentario, criado_em }) => ({ nota, comentario, criado_em }))
+    };
 }
 
 async function buscarColaboradoresProximos(latitude, longitude) {
