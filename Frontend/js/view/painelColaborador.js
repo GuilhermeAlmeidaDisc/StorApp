@@ -183,19 +183,25 @@ document.addEventListener('DOMContentLoaded', () => {
     // PERFIL
     function atualizarPerfil(perfil) {
         const nome = obterNomeCompleto(perfil.nome);
+        const colaborador = perfil.colaborador || perfil;
 
-        elementos.nomeSidebar.textContent = nome;
-        elementos.nomeHeader.textContent = nome;
-        elementos.nomeBoasVindas.textContent = nome;
-        elementos.nomePerfil.textContent = nome;
+        [
+            elementos.nomeSidebar,
+            elementos.nomeHeader,
+            elementos.nomeBoasVindas,
+            elementos.nomePerfil
+        ].forEach(elemento => {
+            if (elemento) elemento.textContent = nome;
+        });
 
         const localizacao = [perfil.cidade || '', perfil.uf || '']
             .filter(Boolean)
             .join(' - ');
 
-        elementos.localizacao.textContent = localizacao || 'Localização não informada';
+        if (elementos.localizacao) {
+            elementos.localizacao.textContent = localizacao || 'Localização não informada';
+        }
 
-        const colaborador = perfil.colaborador || perfil;
         const media = Number(colaborador.media_avaliacao ?? colaborador.mediaAvaliacao);
         const quantidade = Number(
             colaborador.quantidade_avaliacoes ??
@@ -203,30 +209,38 @@ document.addEventListener('DOMContentLoaded', () => {
             colaborador.quantidadeAvaliacoes
         );
 
-        if (Number.isFinite(media) && media > 0) {
-            elementos.mediaAvaliacao.textContent = media.toFixed(1);
-            elementos.notaPerfil.textContent = media.toFixed(1);
-        } else {
-            elementos.mediaAvaliacao.textContent = '—';
-            elementos.notaPerfil.textContent = '—';
+        if (elementos.mediaAvaliacao) {
+            elementos.mediaAvaliacao.textContent =
+                Number.isFinite(media) && media > 0 ? media.toFixed(1) : '—';
         }
 
-        if (Number.isFinite(quantidade) && quantidade >= 0) {
-            elementos.quantidadeAvaliacoes.textContent = `${quantidade} avaliações`;
-            elementos.textoAvaliacoes.textContent = quantidade === 1
-                ? '1 avaliação'
-                : `${quantidade} avaliações`;
-        } else {
-            elementos.quantidadeAvaliacoes.textContent = 'Média das avaliações';
-            elementos.textoAvaliacoes.textContent = 'Quantidade não disponível';
+        if (elementos.notaPerfil) {
+            elementos.notaPerfil.textContent =
+                Number.isFinite(media) && media > 0 ? media.toFixed(1) : '—';
         }
 
-        elementos.statusPerfil.innerHTML = `
-            <span class="status-indicador"></span>
-            ${colaborador.verificado === 1 || colaborador.verificado === true
-                ? 'Perfil verificado'
-                : 'Perfil profissional'}
-        `;
+        if (elementos.quantidadeAvaliacoes) {
+            elementos.quantidadeAvaliacoes.textContent =
+                Number.isFinite(quantidade) && quantidade >= 0
+                    ? `${quantidade} avaliações`
+                    : 'Média das avaliações';
+        }
+
+        if (elementos.textoAvaliacoes) {
+            elementos.textoAvaliacoes.textContent =
+                Number.isFinite(quantidade) && quantidade >= 0
+                    ? quantidade === 1 ? '1 avaliação' : `${quantidade} avaliações`
+                    : 'Quantidade não disponível';
+        }
+
+        if (elementos.statusPerfil) {
+            elementos.statusPerfil.innerHTML = `
+                <span class="status-indicador"></span>
+                ${colaborador.verificado === 1 || colaborador.verificado === true
+                    ? 'Perfil verificado'
+                    : 'Perfil profissional'}
+            `;
+        }
     }
 
     // INDICADORES
