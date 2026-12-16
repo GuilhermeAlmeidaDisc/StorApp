@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const parametros = new URLSearchParams(window.location.search);
     const modoVisualizacao = parametros.get('visualizar') === '1';
 
-    const sidebar = document.getElementById('sidebar');
+    const sidebar = document.getElementById('headerNav');
     const overlay = document.getElementById('sidebarOverlay');
     const btnMenu = document.getElementById('btnMenuMobile');
     const btnFecharSidebar = document.getElementById('btnFecharSidebar');
@@ -553,6 +553,12 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.remove('sidebar-aberta');
         btnMenu?.setAttribute('aria-expanded', 'false');
     }
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 991) {
+            fecharSidebar();
+        }
+    });
 
     btnMenu?.addEventListener('click', abrirSidebar);
     btnFecharSidebar?.addEventListener('click', fecharSidebar);
