@@ -12,4 +12,7 @@ router.get('/perfil', autenticar, autorizarTipo(['colaborador']), colaboradorCon
 
 router.put('/perfil', autenticar, autorizarTipo(['colaborador']), colaboradorController.atualizarMeuPerfil);
 
+// Perfil público consultado pelos clientes.
+router.get('/:id', colaboradorController.buscarPerfilPublico);
+
 module.exports = router;
