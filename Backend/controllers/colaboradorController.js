@@ -57,8 +57,18 @@ async function buscarColaboradoresProximos(req, res) {
         return tratarErro(erro, res);
     }
 }
+async function buscarPerfilPublico(req, res) {
+    try {
+        const colaborador = await colaboradorServices.buscarPerfilPublico(req.params.id);
+        return res.status(200).json({ mensagem: 'Perfil encontrado com sucesso.', colaborador });
+    } catch (erro) {
+        return tratarErro(erro, res);
+    }
+}
+
 module.exports = {
     buscarMeuPerfil,
     atualizarMeuPerfil,
-    buscarColaboradoresProximos
+    buscarColaboradoresProximos,
+    buscarPerfilPublico
 };
