@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="../css/painel-cliente.css">
     <link rel="stylesheet" href="../css/enderecos.css">
     <link rel="stylesheet" href="../css/responsividade.css">
+    <link rel="stylesheet" href="../css/painel-cliente-layout.css">
 </head>
 
 <body>
@@ -45,6 +46,8 @@
                 <a href="painel-cliente.html">
                     <span class="logo-texto">Stor<span>APP</span></span>
                 </a>
+            
+                <button type="button" class="btn-fechar-sidebar" id="btnFecharSidebar" aria-label="Fechar menu"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
             <div class="sidebar-perfil">
@@ -131,7 +134,7 @@
                     <button type="button"
                         class="btn-menu-mobile"
                         id="btnMenuMobile"
-                        aria-label="Abrir menu">
+                        aria-label="Abrir menu" aria-expanded="false">
 
                         <i class="fa-solid fa-bars"></i>
 
@@ -542,6 +545,9 @@
     <script src="../js/fetch/painelClienteFetch.js" defer></script>
     <script src="../js/fetch/enderecosFetch.js" defer></script>
 
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="../js/view/clienteLayout.js" defer></script>
     <script src="../js/view/enderecos.js" defer></script>
 
 </body>
