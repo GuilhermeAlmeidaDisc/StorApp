@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const nomeClienteHeader = document.getElementById('nomeClienteHeader');
     const nomeClienteSidebar = document.getElementById('nomeClienteSidebar');
     const nomeCliente = document.getElementById('nomeCliente');
+    const nomeClientePerfil = document.getElementById('nomeClientePerfil');
 
     const totalPendentes = document.getElementById('totalPendentes');
     const totalAceitos = document.getElementById('totalAceitos');
@@ -102,9 +103,8 @@ document.addEventListener('DOMContentLoaded', () => {
             nomeClienteSidebar.textContent = usuario.nome || 'Cliente';
         }
 
-        if (nomeCliente) {
-            nomeCliente.textContent = primeiroNome;
-        }
+        if (nomeCliente) nomeCliente.textContent = primeiroNome;
+        if (nomeClientePerfil) nomeClientePerfil.textContent = usuario.nome || 'Sua conta StorAPP';
     }
 
     // ======================================================
@@ -167,51 +167,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function criarCardPedido(pedido) {
-        const status = escaparHTML(obterStatus(pedido.status));
-
-        const classeStatus = [
-            'pendente',
-            'aceito',
-            'em_andamento',
-            'concluido',
-            'cancelado',
-            'recusado'
-        ].includes(pedido.status)
-            ? pedido.status
-            : 'desconhecido';
-
+        const status = String(pedido.status || '').toLowerCase();
+        const classeStatus = ['pendente','aceito','em_andamento','concluido','cancelado','recusado'].includes(status)
+            ? status : 'desconhecido';
+        const nomeServico = escaparHTML(pedido.titulo_servico || 'Serviço');
+        const profissional = escaparHTML(pedido.nome_colaborador || 'Profissional');
+        const data = formatarData(pedido.data_agendada);
         return `
-            <article class="pedido-card">
-                <div class="pedido-card-conteudo">
-
-                    <div class="pedido-card-topo">
-                        <span class="pedido-id">
-                            Pedido #${escaparHTML(pedido.id)}
-                        </span>
-
-                        <span class="pedido-status ${classeStatus}">
-                            ${status}
-                        </span>
+            <article class="solicitacao-item cliente-pedido-item">
+                <div class="solicitacao-informacoes">
+                    <div class="solicitacao-avatar"><i class="fa-solid fa-clipboard-list"></i></div>
+                    <div class="cliente-pedido-detalhes">
+                        <strong>${nomeServico}</strong>
+                        <span>Pedido #${escaparHTML(pedido.id)} · ${profissional} · ${data}</span>
                     </div>
-
-                    <h3>
-                        ${escaparHTML(pedido.titulo_servico || 'Serviço')}
-                    </h3>
-
-                    <p class="pedido-colaborador">
-                        <i class="fa-solid fa-user"></i>
-                        ${escaparHTML(pedido.nome_colaborador || 'Profissional')}
-                    </p>
-
-                    <div class="pedido-informacoes">
-                        <span>
-                            <i class="fa-regular fa-calendar"></i>
-                            ${formatarData(pedido.data_agendada)}
-                        </span>
-
-                        <strong>${formatarMoeda(pedido.valor_total)}</strong>
-                    </div>
-
+                </div>
+                <div class="cliente-pedido-lateral">
+                    <span class="solicitacao-status ${classeStatus}">${escaparHTML(obterStatus(status))}</span>
+                    <span class="cliente-pedido-valor">${formatarMoeda(pedido.valor_total)}</span>
                 </div>
             </article>
         `;
@@ -517,33 +490,35 @@ document.addEventListener('DOMContentLoaded', () => {
     // ======================================================
 
     function controlarMenuMobile() {
+        const btnFechar = document.getElementById('btnFecharSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
         if (!btnMenuMobile || !sidebar) return;
 
+        function fecharMenu() {
+            sidebar.classList.remove('aberto');
+            overlay?.classList.remove('ativo');
+            document.body.classList.remove('sidebar-aberta');
+            btnMenuMobile.setAttribute('aria-expanded', 'false');
+        }
+
+        function abrirMenu() {
+            sidebar.classList.add('aberto');
+            overlay?.classList.add('ativo');
+            document.body.classList.add('sidebar-aberta');
+            btnMenuMobile.setAttribute('aria-expanded', 'true');
+        }
+
         btnMenuMobile.addEventListener('click', () => {
-            const aberto = sidebar.classList.toggle('aberto');
-
-            btnMenuMobile.setAttribute(
-                'aria-expanded',
-                String(aberto)
-            );
+            sidebar.classList.contains('aberto') ? fecharMenu() : abrirMenu();
         });
-
-        document.addEventListener('click', evento => {
-            if (
-                sidebar.classList.contains('aberto') &&
-                !sidebar.contains(evento.target) &&
-                !btnMenuMobile.contains(evento.target)
-            ) {
-                sidebar.classList.remove('aberto');
-                btnMenuMobile.setAttribute('aria-expanded', 'false');
-            }
+        btnFechar?.addEventListener('click', fecharMenu);
+        overlay?.addEventListener('click', fecharMenu);
+        sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', fecharMenu));
+        document.addEventListener('keydown', evento => {
+            if (evento.key === 'Escape') fecharMenu();
         });
-
-        sidebar.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                sidebar.classList.remove('aberto');
-                btnMenuMobile.setAttribute('aria-expanded', 'false');
-            });
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) fecharMenu();
         });
     }
 
@@ -570,6 +545,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (nomeClienteHeader) nomeClienteHeader.textContent = 'Guilherme';
         if (nomeClienteSidebar) nomeClienteSidebar.textContent = 'Guilherme Almeida';
         if (nomeCliente) nomeCliente.textContent = 'Guilherme';
+        if (nomeClientePerfil) nomeClientePerfil.textContent = 'Guilherme Almeida';
 
         // Pedidos fictícios
         const pedidosDemo = [
