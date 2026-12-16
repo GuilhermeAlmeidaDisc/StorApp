@@ -354,8 +354,8 @@
     font-size: 10px;
 }
 
-.perfil-campo.invalido .perfil-input-wrapper,
-.perfil-campo.invalido textarea {
+.perfil-campo.campo-invalido .perfil-input-wrapper,
+.perfil-campo.campo-invalido textarea {
     border-color: #d9534f;
     background: #fffafa;
 }

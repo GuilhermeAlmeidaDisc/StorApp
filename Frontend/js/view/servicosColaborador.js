@@ -18,8 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     // MENU MOBILE
-    const sidebar = $('sidebar');
-    const btnMenuMobile = $('btnMenuMobile');
+    const sidebar = $('headerNav');
+    const btnMenuMobile = $('headerMenuToggle');
     const btnFecharSidebar = $('btnFecharSidebar');
     const sidebarOverlay = $('sidebarOverlay');
 
@@ -62,17 +62,17 @@ document.addEventListener('DOMContentLoaded', () => {
     function mensagem(texto, tipo = 'sucesso') {
         const elemento = $('mensagemFeedback');
         elemento.textContent = texto;
-        elemento.className = tipo;
+        elemento.className = `servicos-colab-feedback ${tipo}`;
         elemento.hidden = false;
         elemento.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function limparMensagem() {
-        $('mensagemFeedback').textContent = '';
-        $('mensagemFeedback').className = '';
-        $('mensagemFeedback').hidden = true;
+        const elemento = $('mensagemFeedback');
+        elemento.textContent = '';
+        elemento.className = 'servicos-colab-feedback';
+        elemento.hidden = true;
     }
-
     function escapar(valor = '') {
         return String(valor).replace(/[&<>"']/g, caractere => ({
             '&': '&amp;', '<': '&lt;', '>': '&gt;',
@@ -261,8 +261,6 @@ document.addEventListener('DOMContentLoaded', () => {
         ];
 
         campos.forEach(([id, erro, texto]) => {
-            if (id === 'descricaoServico' && $('descricaoServico').value.length <= 2000) return;
-
             if (!$(id).value.trim()) {
                 $(erro).textContent = texto;
                 $(id).classList.add('campo-invalido');
@@ -270,8 +268,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        if ($('tituloServico').value.trim().length > 150) {
-            $('erroTitulo').textContent = 'O título deve ter no máximo 150 caracteres.';
+        if ($('tituloServico').value.trim().length > 120) {
+            $('erroTitulo').textContent = 'O título deve ter no máximo 120 caracteres.';
             $('tituloServico').classList.add('campo-invalido');
             valido = false;
         }
@@ -285,7 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if ($('tipoPreco').value !== 'orcamento') {
             const preco = Number($('precoServico').value);
 
-            if (!$('precoServico').value.trim() || !Number.isFinite(preco) || preco < 0) {
+            if (!$('precoServico').value.trim() || !Number.isFinite(preco) || preco <= 0) {
                 $('erroPreco').textContent = 'Informe um preço válido e não negativo.';
                 $('precoServico').classList.add('campo-invalido');
                 valido = false;

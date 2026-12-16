@@ -430,3 +430,52 @@
 .pagina-avaliacoes * {
     font-family: 'Inter', sans-serif;
 }
+
+.avaliacoes-lista[hidden],
+.avaliacoes-vazio[hidden],
+.avaliacoes-feedback[hidden],
+.notificacoes-painel[hidden],
+.indicador-notificacoes[hidden] {
+    display: none !important;
+}
+
+.avaliacoes-lista:not([hidden]) {
+    display: flex;
+}
+
+.avaliacoes-vazio:not([hidden]) {
+    display: block;
+}
+
+.avaliacoes-filtros select:disabled,
+#btnMarcarTodasLidas:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.btn-marcar-lida {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    color: #17633b;
+    background: #e8f6ee;
+    cursor: pointer;
+}
+
+.btn-marcar-lida:hover {
+    background: #c8ead5;
+}
+
+.notificacao-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.notificacao-conteudo {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}

@@ -1,47 +1,42 @@
 
-/* STORAPP — PERFIL DO COLABORADOR */
 document.addEventListener('DOMContentLoaded', () => {
     'use strict';
 
     const api = window.perfilColaboradorFetch;
     const painelApi = window.painelColaboradorFetch;
-    const modoVisualizacao =
-        new URLSearchParams(window.location.search).get('visualizar') === '1';
+    const modoVisualizacao = new URLSearchParams(window.location.search).get('visualizar') === '1';
+    const $ = id => document.getElementById(id);
 
-    if (!modoVisualizacao && (!api || !painelApi)) {
-        console.error('APIs do perfil não foram carregadas.');
-        return;
-    }
-
-    const $ = (seletor) => document.querySelector(seletor);
     const elementos = {
-        formulario: $('#formPerfil'),
-        nome: $('#nome'),
-        email: $('#email'),
-        telefone: $('#telefone'),
-        bio: $('#bio'),
-        cidade: $('#cidade'),
-        uf: $('#uf'),
-        feedback: $('#mensagemFeedback'),
-        sidebar: $('#sidebar'),
-        overlay: $('#sidebarOverlay'),
-        btnMenu: $('#btnMenuMobile'),
-        btnFechar: $('#btnFecharSidebar'),
-        btnSair: $('#btnSair'),
-        btnSalvar: $('#btnSalvarPerfil'),
-        btnCancelar: $('#btnCancelarEdicao'),
-        btnNotificacoes: $('#btnNotificacoes'),
-        painelNotificacoes: $('#painelNotificacoes'),
-        btnMarcarTodas: $('#btnMarcarTodasLidas'),
-        listaNotificacoes: $('#listaNotificacoes')
+        formulario: $('formPerfil'),
+        nome: $('nome'),
+        email: $('email'),
+        telefone: $('telefone'),
+        bio: $('bio'),
+        cidade: $('cidade'),
+        uf: $('uf'),
+        feedback: $('mensagemFeedback'),
+        sidebar: $('sidebar'),
+        overlay: $('sidebarOverlay'),
+        btnMenu: $('btnMenuMobile'),
+        btnFechar: $('btnFecharSidebar'),
+        btnSair: $('btnSair'),
+        btnSalvar: $('btnSalvarPerfil'),
+        btnCancelar: $('btnCancelarEdicao'),
+        btnNotificacoes: $('btnNotificacoes'),
+        painelNotificacoes: $('painelNotificacoes'),
+        indicadorNotificacoes: $('indicadorNotificacoes'),
+        totalNotificacoes: $('totalNotificacoes'),
+        btnMarcarTodas: $('btnMarcarTodasLidas'),
+        listaNotificacoes: $('listaNotificacoes')
     };
 
     const dadosDemonstracao = {
         perfil: {
-            id: 1,
-            nome: 'Carlos Eduardo Silva',
-            email: 'carlos.silva@email.com',
-            telefone: '(11) 98765-4321',
+            id: 2,
+            nome: 'Carlos Oliveira',
+            email: 'carlos@email.com',
+            telefone: '(11) 99999-9999',
             bio: 'Profissional com mais de 8 anos de experiência na área de manutenção residencial. Trabalho com instalações, reparos e serviços elétricos, sempre priorizando a qualidade e a satisfação dos clientes.',
             cidade: 'São Paulo',
             uf: 'SP',
@@ -52,21 +47,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 id: 1,
                 titulo: 'Novo pedido recebido',
                 descricao: 'Você recebeu uma nova solicitação de serviço.',
-                criado_em: '2026-12-12',
+                criada_em: '2026-12-12',
                 lida: false
             },
             {
                 id: 2,
                 titulo: 'Avaliação recebida',
                 descricao: 'Um cliente avaliou seu último atendimento.',
-                criado_em: '2026-12-11',
+                criada_em: '2026-12-11',
                 lida: false
             },
             {
                 id: 3,
                 titulo: 'Perfil atualizado',
                 descricao: 'Suas informações profissionais estão disponíveis.',
-                criado_em: '2026-12-10',
+                criada_em: '2026-12-10',
                 lida: true
             }
         ]
@@ -75,61 +70,126 @@ document.addEventListener('DOMContentLoaded', () => {
     let perfilOriginal = null;
     let notificacoes = [];
 
-    function obterUsuario(dados) {
-        return dados?.usuario ||
-            dados?.dados?.usuario ||
-            dados?.dados ||
-            dados?.perfil ||
-            dados;
+    function escaparHTML(valor) {
+        return String(valor ?? '').replace(/[&<>"']/g, caractere => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        })[caractere]);
+    }
+
+    function obterUsuario(resposta) {
+        if (!resposta) return null;
+
+        return resposta.perfil ||
+            resposta.usuario ||
+            resposta.dados?.perfil ||
+            resposta.dados?.usuario ||
+            resposta.dados ||
+            resposta;
+    }
+
+    function obterListaNotificacoes(resposta) {
+        const dados = resposta?.dados || resposta;
+
+        if (Array.isArray(dados)) return dados;
+        if (Array.isArray(dados?.notificacoes)) return dados.notificacoes;
+        if (Array.isArray(dados?.resultados)) return dados.resultados;
+        if (Array.isArray(dados?.items)) return dados.items;
+
+        return [];
+    }
+
+    function notificacaoEstaLida(item) {
+        return item.lida === true ||
+            item.lida === 1 ||
+            item.lida === '1' ||
+            item.lido === true ||
+            item.lido === 1 ||
+            Boolean(item.lida_em);
     }
 
     function exibirFeedback(mensagem, tipo = 'sucesso') {
+        if (!elementos.feedback) return;
+
         elementos.feedback.textContent = mensagem;
         elementos.feedback.className = `perfil-feedback ${tipo}`;
         elementos.feedback.hidden = false;
     }
 
     function limparFeedback() {
+        if (!elementos.feedback) return;
+
         elementos.feedback.hidden = true;
         elementos.feedback.textContent = '';
     }
 
     function limparErros() {
-        ['Nome', 'Telefone', 'Bio', 'Cidade', 'Uf'].forEach((campo) => {
-            const erro = $(`#erro${campo}`);
+        ['Nome', 'Telefone', 'Bio', 'Cidade', 'Uf'].forEach(campo => {
+            const erro = $(`erro${campo}`);
             if (erro) erro.textContent = '';
         });
 
-        document.querySelectorAll('.perfil-campo').forEach((campo) => {
+        document.querySelectorAll('.perfil-campo').forEach(campo => {
             campo.classList.remove('campo-invalido');
         });
     }
 
     function exibirErro(campo, mensagem) {
-        const erro = $(`#erro${campo.charAt(0).toUpperCase()}${campo.slice(1)}`);
-        const input = $(`#${campo}`);
+        const nomeCampo = campo.charAt(0).toUpperCase() + campo.slice(1);
+        const erro = $(`erro${nomeCampo}`);
+        const input = $(campo);
 
         if (erro) erro.textContent = mensagem;
         input?.closest('.perfil-campo')?.classList.add('campo-invalido');
+    }
+
+    function obterDadosFormulario() {
+        return {
+            nome: elementos.nome.value.trim(),
+            email: elementos.email.value.trim(),
+            telefone: elementos.telefone.value.trim(),
+            bio: elementos.bio.value.trim(),
+            cidade: elementos.cidade.value.trim(),
+            uf: elementos.uf.value.trim().toUpperCase()
+        };
     }
 
     function preencherResumo(perfil) {
         const nome = perfil.nome || 'Colaborador';
         const localizacao = [perfil.cidade, perfil.uf].filter(Boolean).join(' - ');
 
-        $('#nomeColaboradorHeader').textContent = nome;
-        $('#nomeColaboradorSidebar').textContent = nome;
-        $('#nomeResumoPerfil').textContent = nome;
-        $('#emailResumoPerfil').textContent = perfil.email || 'Não informado';
-        $('#telefoneResumoPerfil').textContent = perfil.telefone || 'Não informado';
-        $('#localizacaoResumoPerfil').textContent = localizacao || 'Localização não informada';
+        const nomeHeader = $('nomeColaboradorHeader');
+        const nomeSidebar = $('nomeColaboradorSidebar');
+        const nomeResumo = $('nomeResumoPerfil');
+        const emailResumo = $('emailResumoPerfil');
+        const telefoneResumo = $('telefoneResumoPerfil');
+        const localizacaoResumo = $('localizacaoResumoPerfil');
+        const status = $('statusPerfil');
 
-        const status = $('#statusPerfil');
-        status.innerHTML = `
-            <span class="status-indicador"></span>
-            ${perfil.verificado ? 'Perfil verificado' : 'Perfil não verificado'}
-        `;
-        status.classList.toggle('verificado', Boolean(perfil.verificado));
+        if (nomeHeader) nomeHeader.textContent = nome;
+        if (nomeSidebar) nomeSidebar.textContent = nome;
+        if (nomeResumo) nomeResumo.textContent = nome;
+        if (emailResumo) emailResumo.textContent = perfil.email || 'Não informado';
+        if (telefoneResumo) telefoneResumo.textContent = perfil.telefone || 'Não informado';
+        if (localizacaoResumo) {
+            localizacaoResumo.textContent = localizacao || 'Localização não informada';
+        }
+
+        if (status) {
+            const verificado = perfil.verificado === true ||
+                perfil.verificado === 1 ||
+                perfil.verificado === '1';
+
+            status.innerHTML = `
+                <span class="status-indicador"></span>
+                ${verificado ? 'Perfil verificado' : 'Perfil não verificado'}
+            `;
+
+            status.classList.toggle('verificado', verificado);
+        }
     }
 
     function preencherFormulario(perfil) {
@@ -140,16 +200,23 @@ document.addEventListener('DOMContentLoaded', () => {
         elementos.cidade.value = perfil.cidade || '';
         elementos.uf.value = perfil.uf || '';
 
-        perfilOriginal = {
-            nome: elementos.nome.value,
-            email: elementos.email.value,
-            telefone: elementos.telefone.value,
-            bio: elementos.bio.value,
-            cidade: elementos.cidade.value,
-            uf: elementos.uf.value
-        };
-
+        perfilOriginal = { ...perfil };
         preencherResumo(perfil);
+    }
+
+    async function buscarPerfil() {
+        if (!api || typeof api.buscarPerfil !== 'function') {
+            throw new Error('O serviço de perfil não foi carregado corretamente.');
+        }
+
+        const resposta = await api.buscarPerfil();
+        const perfil = obterUsuario(resposta);
+
+        if (!perfil || !perfil.id) {
+            throw new Error('Não foi possível identificar os dados do perfil.');
+        }
+
+        return perfil;
     }
 
     async function carregarPerfil() {
@@ -158,58 +225,48 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const sessao = painelApi.obterSessao();
-
-        if (!sessao) {
+        if (painelApi && typeof painelApi.obterSessao === 'function' &&
+            !painelApi.obterSessao()) {
             window.location.href = 'login.html';
             return;
         }
 
         try {
-            const resposta = await api.buscarPerfil();
-            const perfil = obterUsuario(resposta);
-
-            if (!perfil || !perfil.id) {
-                throw new Error('Não foi possível identificar os dados do perfil.');
-            }
-
+            const perfil = await buscarPerfil();
             preencherFormulario(perfil);
         } catch (erro) {
-            exibirFeedback(erro.message, 'erro');
+            console.error('Erro ao carregar perfil:', erro);
+            exibirFeedback(erro.message || 'Erro ao carregar o perfil.', 'erro');
         }
     }
 
     function validarFormulario() {
         limparErros();
 
+        const dados = obterDadosFormulario();
         let valido = true;
-        const nome = elementos.nome.value.trim();
-        const telefone = elementos.telefone.value.trim();
-        const bio = elementos.bio.value.trim();
-        const cidade = elementos.cidade.value.trim();
-        const uf = elementos.uf.value.trim();
 
-        if (!nome || nome.length < 3 || nome.length > 150) {
+        if (dados.nome.length < 3 || dados.nome.length > 150) {
             exibirErro('nome', 'Informe um nome entre 3 e 150 caracteres.');
             valido = false;
         }
 
-        if (telefone && !/^[\d\s()+.-]{8,20}$/.test(telefone)) {
+        if (dados.telefone && !/^[\d\s()+.-]{8,20}$/.test(dados.telefone)) {
             exibirErro('telefone', 'Informe um telefone válido.');
             valido = false;
         }
 
-        if (bio.length > 1000) {
+        if (dados.bio.length > 1000) {
             exibirErro('bio', 'A apresentação deve ter até 1000 caracteres.');
             valido = false;
         }
 
-        if (cidade.length > 80) {
-            exibirErro('cidade', 'A cidade deve ter até 80 caracteres.');
+        if (dados.cidade.length > 100) {
+            exibirErro('cidade', 'A cidade deve ter até 100 caracteres.');
             valido = false;
         }
 
-        if (uf && !/^[A-Z]{2}$/.test(uf)) {
+        if (dados.uf && !/^[A-Z]{2}$/.test(dados.uf)) {
             exibirErro('uf', 'Selecione um estado válido.');
             valido = false;
         }
@@ -226,13 +283,16 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const dados = {
-            nome: elementos.nome.value.trim(),
-            telefone: elementos.telefone.value.trim() || null,
-            bio: elementos.bio.value.trim() || null,
-            cidade: elementos.cidade.value.trim() || null,
-            uf: elementos.uf.value || null
+        const dados = obterDadosFormulario();
+        const atualizacao = {
+            nome: dados.nome,
+            telefone: dados.telefone || null,
+            bio: dados.bio || null,
+            cidade: dados.cidade || null,
+            uf: dados.uf || null
         };
+
+        const textoOriginal = elementos.btnSalvar.innerHTML;
 
         elementos.btnSalvar.disabled = true;
         elementos.btnSalvar.innerHTML =
@@ -240,29 +300,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             if (modoVisualizacao) {
-                Object.assign(dadosDemonstracao.perfil, dados);
+                Object.assign(dadosDemonstracao.perfil, atualizacao);
                 preencherFormulario(dadosDemonstracao.perfil);
+                limparErros();
                 exibirFeedback('Alterações simuladas com sucesso. Nenhum dado real foi modificado.');
                 return;
             }
 
-            const resposta = await api.atualizarPerfil(dados);
-            const perfil = obterUsuario(resposta);
+            if (!api || typeof api.atualizarPerfil !== 'function') {
+                throw new Error('O serviço de atualização do perfil não está disponível.');
+            }
 
-            if (perfil?.nome) {
-                preencherFormulario(perfil);
+            const resposta = await api.atualizarPerfil(atualizacao);
+            const perfilResposta = obterUsuario(resposta);
+
+            if (perfilResposta?.nome) {
+                preencherFormulario({
+                    ...perfilOriginal,
+                    ...perfilResposta
+                });
             } else {
-                await carregarPerfil();
+                preencherFormulario({
+                    ...perfilOriginal,
+                    ...atualizacao
+                });
             }
 
             limparErros();
             exibirFeedback('Perfil atualizado com sucesso.');
         } catch (erro) {
-            exibirFeedback(erro.message, 'erro');
+            console.error('Erro ao salvar perfil:', erro);
+            exibirFeedback(erro.message || 'Não foi possível atualizar o perfil.', 'erro');
         } finally {
             elementos.btnSalvar.disabled = false;
-            elementos.btnSalvar.innerHTML =
-                '<i class="fa-solid fa-check"></i> Salvar alterações';
+            elementos.btnSalvar.innerHTML = textoOriginal;
         }
     }
 
@@ -277,58 +348,81 @@ document.addEventListener('DOMContentLoaded', () => {
     function formatarData(data) {
         if (!data) return '';
 
-        const dataValida = new Date(data);
-        return Number.isNaN(dataValida.getTime())
+        const texto = String(data);
+        const partes = texto.match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+        if (partes) {
+            return `${partes[3]}/${partes[2]}/${partes[1]}`;
+        }
+
+        const convertida = new Date(data);
+
+        return Number.isNaN(convertida.getTime())
             ? ''
-            : dataValida.toLocaleDateString('pt-BR');
-    }
-
-    function obterListaNotificacoes(resposta) {
-        const dados = resposta?.dados || resposta;
-
-        if (Array.isArray(dados)) return dados;
-
-        return dados?.notificacoes ||
-            dados?.resultados ||
-            dados?.items ||
-            [];
+            : convertida.toLocaleDateString('pt-BR');
     }
 
     function atualizarContador() {
-        const total = notificacoes.filter((item) => !item.lida).length;
-        $('#totalNotificacoes').textContent =
-            `${total} não lida${total !== 1 ? 's' : ''}`;
+        const total = notificacoes.filter(item => !notificacaoEstaLida(item)).length;
 
-        $('#indicadorNotificacoes').hidden = total === 0;
+        if (elementos.totalNotificacoes) {
+            elementos.totalNotificacoes.textContent =
+                `${total} não lida${total !== 1 ? 's' : ''}`;
+        }
+
+        if (elementos.indicadorNotificacoes) {
+            elementos.indicadorNotificacoes.hidden = total === 0;
+        }
+
+        if (elementos.btnMarcarTodas) {
+            elementos.btnMarcarTodas.disabled = total === 0;
+        }
     }
 
     function renderizarNotificacoes() {
-        const lista = elementos.listaNotificacoes;
+        if (!elementos.listaNotificacoes) return;
 
         if (!notificacoes.length) {
-            lista.innerHTML =
+            elementos.listaNotificacoes.innerHTML =
                 '<p class="notificacoes-vazio">Nenhuma notificação encontrada.</p>';
+
             atualizarContador();
             return;
         }
 
-        lista.innerHTML = notificacoes.map((item) => {
+        elementos.listaNotificacoes.innerHTML = notificacoes.map(item => {
             const id = Number(item.id);
-            const titulo = item.titulo || item.mensagem || 'Nova notificação';
-            const descricao = item.descricao || item.conteudo || '';
-            const data = formatarData(item.criado_em || item.data);
-            const lida = Boolean(item.lida);
+            const lida = notificacaoEstaLida(item);
+            const titulo = escaparHTML(item.titulo || item.tipo || 'Nova notificação');
+            const descricao = escaparHTML(
+                item.descricao || item.mensagem || item.conteudo || ''
+            );
+            const data = formatarData(
+                item.criada_em || item.criado_em || item.data_criacao || item.data
+            );
 
             return `
                 <article class="notificacao-item ${lida ? 'lida' : 'nao-lida'}" data-id="${id}">
                     <div class="notificacao-conteudo">
-                        <strong>${escaparHTML(titulo)}</strong>
-                        ${descricao ? `<p>${escaparHTML(descricao)}</p>` : ''}
+                        <strong>${titulo}</strong>
+                        ${descricao ? `<p>${descricao}</p>` : ''}
                         ${data ? `<small>${data}</small>` : ''}
                     </div>
+
                     <div class="notificacao-acoes">
-                        ${!lida ? `<button type="button" data-acao="ler" aria-label="Marcar como lida"><i class="fa-solid fa-check"></i></button>` : ''}
-                        <button type="button" data-acao="excluir" aria-label="Excluir notificação"><i class="fa-solid fa-trash"></i></button>
+                        ${!lida ? `
+                            <button type="button" class="btn-notificacao-lida"
+                                data-acao="lida" data-id="${id}"
+                                aria-label="Marcar como lida">
+                                <i class="fa-solid fa-check"></i>
+                            </button>
+                        ` : ''}
+
+                        <button type="button" class="btn-notificacao-excluir"
+                            data-acao="excluir" data-id="${id}"
+                            aria-label="Excluir notificação">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
                     </div>
                 </article>
             `;
@@ -337,47 +431,58 @@ document.addEventListener('DOMContentLoaded', () => {
         atualizarContador();
     }
 
-    function escaparHTML(valor) {
-        return String(valor).replace(/[&<>"']/g, (caractere) => ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#039;'
-        })[caractere]);
-    }
-
     async function carregarNotificacoes() {
         if (modoVisualizacao) {
-            notificacoes = dadosDemonstracao.notificacoes;
+            notificacoes = dadosDemonstracao.notificacoes.map(item => ({ ...item }));
             renderizarNotificacoes();
+            return;
+        }
+
+        if (!painelApi || typeof painelApi.buscarNotificacoesColaborador !== 'function') {
+            if (elementos.listaNotificacoes) {
+                elementos.listaNotificacoes.innerHTML =
+                    '<p class="notificacoes-erro">Notificações indisponíveis.</p>';
+            }
             return;
         }
 
         try {
             const resposta = await painelApi.buscarNotificacoesColaborador();
-            notificacoes = obterListaNotificacoes(resposta).map((item) => ({
-                ...item,
-                lida: Boolean(item.lida ?? item.lido ?? item.lida_em)
-            }));
 
+            notificacoes = obterListaNotificacoes(resposta);
             renderizarNotificacoes();
         } catch (erro) {
-            elementos.listaNotificacoes.innerHTML =
-                `<p class="notificacoes-erro">${escaparHTML(erro.message)}</p>`;
+            console.error('Erro ao carregar notificações:', erro);
+
+            if (elementos.listaNotificacoes) {
+                elementos.listaNotificacoes.innerHTML =
+                    `<p class="notificacoes-erro">${escaparHTML(erro.message)}</p>`;
+            }
         }
     }
 
     async function marcarTodasComoLidas() {
+        if (!notificacoes.some(item => !notificacaoEstaLida(item))) return;
+
         try {
             if (!modoVisualizacao) {
+                if (typeof painelApi?.marcarTodasNotificacoesComoLidas !== 'function') {
+                    throw new Error('Não foi possível atualizar as notificações.');
+                }
+
                 await painelApi.marcarTodasNotificacoesComoLidas();
             }
 
-            notificacoes = notificacoes.map((item) => ({ ...item, lida: true }));
+            notificacoes = notificacoes.map(item => ({
+                ...item,
+                lida: true,
+                lida_em: item.lida_em || new Date().toISOString()
+            }));
+
             renderizarNotificacoes();
         } catch (erro) {
-            exibirFeedback(erro.message, 'erro');
+            console.error('Erro ao marcar notificações:', erro);
+            exibirFeedback(erro.message || 'Não foi possível atualizar as notificações.', 'erro');
         }
     }
 
@@ -385,8 +490,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const botao = evento.target.closest('button[data-acao]');
         if (!botao) return;
 
-        const item = botao.closest('[data-id]');
-        const id = Number(item?.dataset.id);
+        const id = Number(botao.dataset.id);
         const acao = botao.dataset.acao;
 
         if (!Number.isSafeInteger(id) || id <= 0) return;
@@ -395,93 +499,152 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             if (modoVisualizacao) {
-                notificacoes = notificacoes
-                    .filter((notificacao) => acao !== 'excluir' || notificacao.id !== id)
-                    .map((notificacao) => ({
-                        ...notificacao,
-                        lida: acao === 'ler' && notificacao.id === id
-                            ? true
-                            : notificacao.lida
-                    }));
-            } else {
-                if (acao === 'ler') {
-                    await painelApi.marcarNotificacaoComoLida(id);
-                } else if (acao === 'excluir') {
-                    await painelApi.excluirNotificacao(id);
+                if (acao === 'excluir') {
+                    notificacoes = notificacoes.filter(item => Number(item.id) !== id);
+                } else if (acao === 'lida') {
+                    notificacoes = notificacoes.map(item =>
+                        Number(item.id) === id
+                            ? { ...item, lida: true, lida_em: new Date().toISOString() }
+                            : item
+                    );
+                }
+            } else if (acao === 'lida') {
+                if (typeof painelApi?.marcarNotificacaoComoLida !== 'function') {
+                    throw new Error('Não foi possível marcar a notificação como lida.');
                 }
 
-                await carregarNotificacoes();
+                await painelApi.marcarNotificacaoComoLida(id);
+
+                notificacoes = notificacoes.map(item =>
+                    Number(item.id) === id
+                        ? { ...item, lida: true, lida_em: new Date().toISOString() }
+                        : item
+                );
+            } else if (acao === 'excluir') {
+                if (typeof painelApi?.excluirNotificacao !== 'function') {
+                    throw new Error('Não foi possível excluir a notificação.');
+                }
+
+                await painelApi.excluirNotificacao(id);
+                notificacoes = notificacoes.filter(item => Number(item.id) !== id);
             }
 
             renderizarNotificacoes();
         } catch (erro) {
-            exibirFeedback(erro.message, 'erro');
+            console.error('Erro na ação da notificação:', erro);
+            exibirFeedback(erro.message || 'Não foi possível executar a ação.', 'erro');
             botao.disabled = false;
         }
     }
 
     function alternarNotificacoes() {
+        if (!elementos.painelNotificacoes) return;
+
         const aberto = !elementos.painelNotificacoes.hidden;
+
         elementos.painelNotificacoes.hidden = aberto;
-        elementos.btnNotificacoes.setAttribute('aria-expanded', String(!aberto));
+        elementos.btnNotificacoes?.setAttribute('aria-expanded', String(!aberto));
     }
 
+    // MENU MOBILE: MESMAS CLASSES DO PAINEL COLABORADOR
     function abrirSidebar() {
-        elementos.sidebar.classList.add('sidebar-aberta');
-        elementos.overlay.classList.add('ativo');
-        elementos.btnMenu.setAttribute('aria-expanded', 'true');
+        elementos.sidebar?.classList.add('aberto');
+        elementos.overlay?.classList.add('ativo');
+        document.body.classList.add('sidebar-aberta');
+        elementos.btnMenu?.setAttribute('aria-expanded', 'true');
     }
 
     function fecharSidebar() {
-        elementos.sidebar.classList.remove('sidebar-aberta');
-        elementos.overlay.classList.remove('ativo');
-        elementos.btnMenu.setAttribute('aria-expanded', 'false');
+        elementos.sidebar?.classList.remove('aberto');
+        elementos.overlay?.classList.remove('ativo');
+        document.body.classList.remove('sidebar-aberta');
+        elementos.btnMenu?.setAttribute('aria-expanded', 'false');
+    }
+
+    function encerrarSessao() {
+        if (modoVisualizacao) {
+            window.location.href = 'login.html';
+            return;
+        }
+
+        if (typeof painelApi?.encerrarSessao === 'function') {
+            painelApi.encerrarSessao();
+        } else {
+            console.error('Função de encerramento de sessão indisponível.');
+        }
     }
 
     function configurarEventos() {
-        elementos.formulario.addEventListener('submit', salvarPerfil);
-        elementos.btnCancelar.addEventListener('click', cancelarEdicao);
+        elementos.formulario?.addEventListener('submit', salvarPerfil);
+        elementos.btnCancelar?.addEventListener('click', cancelarEdicao);
+        elementos.btnSair?.addEventListener('click', encerrarSessao);
 
-        elementos.btnSair.addEventListener('click', () => {
-            if (modoVisualizacao) {
-                window.location.href = 'login.html';
-            } else {
-                painelApi.encerrarSessao();
-            }
+        elementos.btnMenu?.addEventListener('click', () => {
+            elementos.sidebar?.classList.contains('aberto')
+                ? fecharSidebar()
+                : abrirSidebar();
         });
 
-        elementos.btnMenu.addEventListener('click', abrirSidebar);
-        elementos.btnFechar.addEventListener('click', fecharSidebar);
-        elementos.overlay.addEventListener('click', fecharSidebar);
+        elementos.btnFechar?.addEventListener('click', fecharSidebar);
+        elementos.overlay?.addEventListener('click', fecharSidebar);
 
-        elementos.btnNotificacoes.addEventListener('click', alternarNotificacoes);
-        elementos.btnMarcarTodas.addEventListener('click', marcarTodasComoLidas);
-        elementos.listaNotificacoes.addEventListener('click', acaoNotificacao);
+        elementos.btnNotificacoes?.addEventListener('click', alternarNotificacoes);
+        elementos.btnMarcarTodas?.addEventListener('click', marcarTodasComoLidas);
+        elementos.listaNotificacoes?.addEventListener('click', acaoNotificacao);
 
-        document.addEventListener('click', (evento) => {
+        document.addEventListener('click', evento => {
             if (
                 !evento.target.closest('.notificacoes-wrapper') &&
+                elementos.painelNotificacoes &&
                 !elementos.painelNotificacoes.hidden
             ) {
                 elementos.painelNotificacoes.hidden = true;
-                elementos.btnNotificacoes.setAttribute('aria-expanded', 'false');
+                elementos.btnNotificacoes?.setAttribute('aria-expanded', 'false');
             }
         });
 
-        document.addEventListener('keydown', (evento) => {
+        document.addEventListener('keydown', evento => {
             if (evento.key === 'Escape') {
                 fecharSidebar();
-                elementos.painelNotificacoes.hidden = true;
-                elementos.btnNotificacoes.setAttribute('aria-expanded', 'false');
+
+                if (elementos.painelNotificacoes) {
+                    elementos.painelNotificacoes.hidden = true;
+                }
+
+                elementos.btnNotificacoes?.setAttribute('aria-expanded', 'false');
             }
         });
 
         window.addEventListener('resize', () => {
             if (window.innerWidth > 991) fecharSidebar();
         });
+
+        [
+            elementos.nome,
+            elementos.telefone,
+            elementos.bio,
+            elementos.cidade,
+            elementos.uf
+        ].filter(Boolean).forEach(campo => {
+            campo.addEventListener('input', () => {
+                campo.closest('.perfil-campo')?.classList.remove('campo-invalido');
+
+                const nomeErro = campo.id.charAt(0).toUpperCase() + campo.id.slice(1);
+                const erro = $(`erro${nomeErro}`);
+
+                if (erro) erro.textContent = '';
+            });
+        });
     }
 
-    configurarEventos();
-    carregarPerfil();
-    carregarNotificacoes();
+    async function inicializar() {
+        configurarEventos();
+
+        await Promise.all([
+            carregarPerfil(),
+            carregarNotificacoes()
+        ]);
+    }
+
+    inicializar();
 });

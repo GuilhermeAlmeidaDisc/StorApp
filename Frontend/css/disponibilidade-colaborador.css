@@ -1,4 +1,3 @@
-
 :root {
     --disp-azul: #16497c;
     --disp-azul-escuro: #0b1f33;
@@ -8,43 +7,44 @@
     --disp-texto: #243447;
     --disp-cinza: #718096;
     --disp-borda: #e3e9f0;
-    --disp-sombra: 0 4px 18px rgba(11, 31, 51, .045);
+    --disp-sombra: 0 5px 20px rgba(11, 31, 51, .05);
+}
+
+.pagina-disponibilidade,
+.pagina-disponibilidade * {
+    box-sizing: border-box;
 }
 
 .pagina-disponibilidade {
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 24px;
     width: 100%;
     min-width: 0;
-    padding: 28px 32px 35px;
+    padding: 30px 32px 38px;
     color: var(--disp-texto);
-}
-
-.pagina-disponibilidade * {
-    box-sizing: border-box;
 }
 
 /* INTRODUÇÃO */
 
 .disponibilidade-introducao {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .disponibilidade-etiqueta {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    margin-bottom: 9px;
     color: var(--disp-azul);
     font-size: .72rem;
     font-weight: 800;
-    letter-spacing: .8px;
+    letter-spacing: .9px;
 }
 
 .disponibilidade-introducao h2 {
-    margin: 0;
+    margin: 0 0 8px;
     color: var(--disp-azul-escuro);
     font-size: 1.65rem;
     font-weight: 750;
@@ -52,33 +52,34 @@
 }
 
 .disponibilidade-introducao p {
-    max-width: 680px;
+    max-width: 650px;
     margin: 0;
     color: var(--disp-cinza);
     font-size: .9rem;
-    line-height: 1.65;
+    line-height: 1.7;
 }
 
 /* FEEDBACK */
 
-.disponibilidade-feedback {
-    padding: 13px 16px;
-    border: 1px solid var(--disp-borda);
-    border-radius: 9px;
-    font-size: .88rem;
-}
-
-.disponibilidade-feedback[hidden] {
+#mensagemFeedback[hidden] {
     display: none !important;
 }
 
-.disponibilidade-feedback.sucesso {
+#mensagemFeedback {
+    padding: 14px 17px;
+    border: 1px solid var(--disp-borda);
+    border-radius: 10px;
+    font-size: .88rem;
+    line-height: 1.5;
+}
+
+#mensagemFeedback.sucesso {
     border-color: #b8e4c8;
     background: #effaf3;
     color: #176b3a;
 }
 
-.disponibilidade-feedback.erro {
+#mensagemFeedback.erro {
     border-color: #f0c2c2;
     background: #fff3f3;
     color: #a52c2c;
@@ -89,24 +90,25 @@
 .disponibilidade-resumo {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 17px;
+    gap: 18px;
 }
 
 .disponibilidade-resumo-card {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 17px;
+    min-width: 0;
     min-height: 112px;
-    padding: 22px;
+    padding: 22px 24px;
     border: 1px solid var(--disp-borda);
-    border-radius: 13px;
+    border-radius: 14px;
     background: #fff;
     box-shadow: var(--disp-sombra);
-    transition: .2s;
+    transition: border-color .2s, transform .2s;
 }
 
 .disponibilidade-resumo-card:hover {
-    border-color: #c7d7e7;
+    border-color: #c4d5e6;
     transform: translateY(-2px);
 }
 
@@ -114,12 +116,12 @@
     display: grid;
     flex-shrink: 0;
     place-items: center;
-    width: 49px;
-    height: 49px;
-    border-radius: 12px;
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
     background: var(--disp-azul-claro);
     color: var(--disp-azul);
-    font-size: 1.15rem;
+    font-size: 1.2rem;
 }
 
 .disponibilidade-resumo-card:nth-child(2) .resumo-icone {
@@ -131,13 +133,14 @@
     display: block;
     margin-bottom: 5px;
     color: var(--disp-cinza);
-    font-size: .83rem;
+    font-size: .84rem;
+    font-weight: 500;
 }
 
 .disponibilidade-resumo-card strong {
     display: block;
     color: var(--disp-azul-escuro);
-    font-size: 1.7rem;
+    font-size: 1.8rem;
     font-weight: 750;
     line-height: 1.2;
 }
@@ -145,44 +148,46 @@
 /* CARD PRINCIPAL */
 
 .disponibilidade-card {
-    padding: 27px;
+    min-width: 0;
+    padding: 28px;
     border: 1px solid var(--disp-borda);
-    border-radius: 14px;
+    border-radius: 15px;
     background: #fff;
     box-shadow: var(--disp-sombra);
 }
 
 .disponibilidade-card-cabecalho {
     display: flex;
-    align-items: flex-start;
-    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     margin-bottom: 25px;
 }
 
-.disponibilidade-icone-cabecalho {
-    display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    width: 45px;
-    height: 45px;
-    border-radius: 11px;
-    background: var(--disp-azul-claro);
-    color: var(--disp-azul);
-    font-size: 1.1rem;
-}
-
 .disponibilidade-card-cabecalho h3 {
-    margin: 0 0 6px;
+    margin: 0 0 7px;
     color: var(--disp-azul-escuro);
-    font-size: 1.13rem;
+    font-size: 1.15rem;
     font-weight: 750;
 }
 
 .disponibilidade-card-cabecalho p {
     margin: 0;
     color: var(--disp-cinza);
-    font-size: .86rem;
-    line-height: 1.55;
+    font-size: .87rem;
+    line-height: 1.6;
+}
+
+.disponibilidade-icone-cabecalho {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--disp-azul-claro);
+    color: var(--disp-azul);
+    font-size: 1.15rem;
 }
 
 /* DIAS DA SEMANA */
@@ -190,7 +195,7 @@
 .disponibilidade-dias {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 13px;
 }
 
 .dia-disponibilidade {
@@ -198,18 +203,19 @@
     display: flex;
     align-items: center;
     min-width: 0;
-    min-height: 75px;
+    min-height: 76px;
     padding: 13px 16px;
     border: 1px solid var(--disp-borda);
-    border-radius: 10px;
+    border-radius: 11px;
     background: #fff;
     cursor: pointer;
-    transition: border-color .2s, background .2s, box-shadow .2s;
+    transition: border-color .2s, background .2s, box-shadow .2s, transform .2s;
 }
 
 .dia-disponibilidade:hover {
-    border-color: #b9cde0;
+    border-color: #b8cce0;
     background: #f9fbfd;
+    transform: translateY(-1px);
 }
 
 .dia-disponibilidade:has(input:checked) {
@@ -222,6 +228,7 @@
     position: absolute;
     width: 1px;
     height: 1px;
+    overflow: hidden;
     opacity: 0;
 }
 
@@ -237,18 +244,18 @@
     display: grid;
     flex-shrink: 0;
     place-items: center;
-    width: 39px;
-    height: 39px;
-    border-radius: 9px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
     background: var(--disp-fundo);
     color: var(--disp-cinza);
-    font-size: .8rem;
-    font-weight: 750;
-    transition: .2s;
+    font-size: .78rem;
+    font-weight: 800;
+    transition: background .2s, color .2s;
 }
 
 .dia-conteudo strong {
-    display: block;
+    min-width: 0;
     color: var(--disp-azul-escuro);
     font-size: .9rem;
     font-weight: 650;
@@ -256,9 +263,9 @@
 
 .dia-conteudo i {
     margin-left: auto;
-    color: #c0cbd6;
-    font-size: 1.15rem;
-    transition: .2s;
+    color: #c4ced8;
+    font-size: 1.1rem;
+    transition: color .2s;
 }
 
 .dia-disponibilidade:has(input:checked) .dia-abreviado {
@@ -271,8 +278,8 @@
 }
 
 .dia-disponibilidade input:focus-visible + .dia-conteudo {
-    outline: 3px solid rgba(22, 73, 124, .18);
-    outline-offset: 4px;
+    outline: 3px solid rgba(22, 73, 124, .2);
+    outline-offset: 5px;
     border-radius: 5px;
 }
 
@@ -283,50 +290,54 @@
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-    margin-top: 23px;
-    padding-top: 21px;
+    margin-top: 25px;
+    padding-top: 22px;
     border-top: 1px solid var(--disp-borda);
 }
 
-#btnSelecionarTodos {
-    min-height: 42px;
-    padding: 0 15px;
-    border: 1px solid var(--disp-borda);
-    border-radius: 8px;
-    background: #fff;
-    color: var(--disp-azul);
-    font-size: .85rem;
-    font-weight: 650;
-    cursor: pointer;
-    transition: .2s;
-}
-
-#btnSelecionarTodos:hover {
-    border-color: #bfd0e1;
-    background: var(--disp-azul-claro);
-}
-
+#btnSelecionarTodos,
 #btnSalvarDisponibilidade {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 43px;
+    gap: 9px;
+    min-height: 45px;
     padding: 0 19px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--disp-azul);
-    color: #fff;
+    border-radius: 9px;
+    font-family: inherit;
     font-size: .87rem;
-    font-weight: 650;
+    font-weight: 700;
     cursor: pointer;
-    transition: .2s;
+    transition: background .2s, border-color .2s, color .2s, transform .2s;
 }
 
-#btnSalvarDisponibilidade:hover {
+#btnSelecionarTodos {
+    border: 1px solid var(--disp-borda);
+    background: #fff;
+    color: var(--disp-azul);
+}
+
+#btnSelecionarTodos:hover {
+    border-color: #b9cde0;
+    background: var(--disp-azul-claro);
+}
+
+#btnSalvarDisponibilidade {
+    border: 1px solid var(--disp-azul);
+    background: var(--disp-azul);
+    color: #fff;
+}
+
+#btnSalvarDisponibilidade:hover:not(:disabled) {
+    border-color: var(--disp-azul-escuro);
     background: var(--disp-azul-escuro);
-    box-shadow: 0 4px 12px rgba(22, 73, 124, .16);
+    box-shadow: 0 4px 12px rgba(22, 73, 124, .15);
     transform: translateY(-1px);
+}
+
+#btnSalvarDisponibilidade:disabled {
+    opacity: .65;
+    cursor: not-allowed;
 }
 
 /* AVISO */
@@ -334,79 +345,37 @@
 .disponibilidade-aviso {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
-    margin-top: 20px;
-    padding: 15px 16px;
+    gap: 13px;
+    margin-top: -5px;
+    padding: 17px 19px;
     border: 1px solid #f0dfb9;
-    border-radius: 9px;
+    border-radius: 11px;
     background: #fffaf0;
     color: #80601d;
-    font-size: .83rem;
-    line-height: 1.6;
+    font-size: .85rem;
+    line-height: 1.65;
 }
 
-.disponibilidade-aviso i {
+.disponibilidade-aviso > i {
     flex-shrink: 0;
     margin-top: 3px;
     color: #b7791f;
+    font-size: 1.05rem;
 }
 
-/* RESPONSIVIDADE */
-
-@media (max-width: 1100px) {
-    .pagina-disponibilidade {
-        padding: 25px 22px 30px;
-    }
+.disponibilidade-aviso strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #745313;
+    font-size: .88rem;
+    font-weight: 750;
 }
 
-@media (max-width: 700px) {
-    .pagina-disponibilidade {
-        gap: 20px;
-        padding: 22px 16px 28px;
-    }
-
-    .disponibilidade-introducao h2 {
-        font-size: 1.45rem;
-    }
-
-    .disponibilidade-resumo {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .disponibilidade-card {
-        padding: 19px;
-    }
-
-    .disponibilidade-dias {
-        grid-template-columns: 1fr;
-    }
-
-    .disponibilidade-acoes {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    #btnSelecionarTodos,
-    #btnSalvarDisponibilidade {
-        width: 100%;
-    }
+.disponibilidade-aviso p {
+    margin: 0;
 }
 
-@media (max-width: 420px) {
-    .disponibilidade-card-cabecalho {
-        gap: 10px;
-    }
-
-    .disponibilidade-card-cabecalho h3 {
-        font-size: 1rem;
-    }
-
-    .dia-disponibilidade {
-        min-height: 68px;
-        padding: 11px;
-    }
-}
+/* BOTÃO SAIR */
 
 #sidebar .sidebar-footer .btn-sair {
     display: flex !important;
@@ -420,10 +389,12 @@
     border-radius: 12px !important;
     background: rgba(220, 65, 65, .15) !important;
     color: #ffaaaa !important;
-    font-family: 'Inter', sans-serif !important;
+    font-family: inherit !important;
     font-size: 14px !important;
     font-weight: 700 !important;
     box-shadow: none !important;
+    cursor: pointer;
+    transition: background .2s, border-color .2s !important;
 }
 
 #sidebar .sidebar-footer .btn-sair i {
@@ -432,7 +403,104 @@
 }
 
 #sidebar .sidebar-footer .btn-sair:hover {
-    background: #b83232 !important;
     border-color: #b83232 !important;
+    background: #b83232 !important;
     color: #fff !important;
+}
+
+#sidebar .sidebar-footer .btn-sair:hover i {
+    color: #fff !important;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+    .pagina-disponibilidade {
+        padding: 26px 23px 32px;
+    }
+}
+
+@media (max-width: 700px) {
+    .pagina-disponibilidade {
+        gap: 20px;
+        padding: 22px 16px 28px;
+    }
+
+    .disponibilidade-introducao h2 {
+        font-size: 1.45rem;
+    }
+
+    .disponibilidade-introducao p {
+        font-size: .86rem;
+    }
+
+    .disponibilidade-resumo {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .disponibilidade-resumo-card {
+        min-height: 95px;
+        padding: 18px;
+    }
+
+    .disponibilidade-card {
+        padding: 20px 17px;
+    }
+
+    .disponibilidade-dias {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .disponibilidade-acoes {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #btnSelecionarTodos,
+    #btnSalvarDisponibilidade {
+        width: 100%;
+    }
+
+    .disponibilidade-aviso {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 420px) {
+    .pagina-disponibilidade {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    .disponibilidade-introducao h2 {
+        font-size: 1.3rem;
+    }
+
+    .disponibilidade-card-cabecalho {
+        gap: 10px;
+    }
+
+    .disponibilidade-card-cabecalho h3 {
+        font-size: 1rem;
+    }
+
+    .disponibilidade-icone-cabecalho {
+        width: 40px;
+        height: 40px;
+    }
+
+    .dia-disponibilidade {
+        min-height: 68px;
+        padding: 11px;
+    }
+
+    .dia-conteudo {
+        gap: 10px;
+    }
+
+    .dia-conteudo strong {
+        font-size: .85rem;
+    }
 }

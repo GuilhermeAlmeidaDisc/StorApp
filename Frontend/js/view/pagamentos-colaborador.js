@@ -2,101 +2,423 @@
 document.addEventListener('DOMContentLoaded', () => {
     'use strict';
 
-    const painelApi = window.painelColaboradorFetch;
+    const api = window.painelColaboradorFetch;
     const visualizar = new URLSearchParams(location.search).get('visualizar') === '1';
+    const $ = id => document.getElementById(id);
 
-    const $ = seletor => document.querySelector(seletor);
-    const formatarMoeda = valor => Number(valor || 0).toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-    });
-
-    const escapar = valor => String(valor ?? '').replace(/[&<>"']/g, caractere => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-    })[caractere]);
+    const elementos = {
+        sidebar: $('sidebar'),
+        overlay: $('sidebarOverlay'),
+        btnMenu: $('btnMenuMobile'),
+        btnFechar: $('btnFecharSidebar'),
+        btnSair: $('btnSair'),
+        btnNotificacoes: $('btnNotificacoes'),
+        painelNotificacoes: $('painelNotificacoes'),
+        indicadorNotificacoes: $('indicadorNotificacoes'),
+        totalNotificacoes: $('totalNotificacoes'),
+        btnMarcarTodas: $('btnMarcarTodasLidas'),
+        listaNotificacoes: $('listaNotificacoes'),
+        nomeSidebar: $('nomeColaboradorSidebar'),
+        nomeHeader: $('nomeColaboradorHeader'),
+        totalRecebido: $('totalRecebido'),
+        totalPendente: $('totalPendente'),
+        totalComissoes: $('totalComissoes'),
+        totalDestinado: $('totalDestinado'),
+        dataAtualizacao: $('dataAtualizacao'),
+        indicadorGateway: $('indicadorGateway'),
+        statusGateway: $('statusContaGateway'),
+        btnGateway: $('btnConectarMercadoPago'),
+        filtroStatus: $('filtroStatus'),
+        filtroPeriodo: $('filtroPeriodo'),
+        listaPagamentos: $('listaPagamentos'),
+        mensagem: $('mensagemFinanceiro')
+    };
 
     let pagamentos = [];
-    let conectado = false;
+    let notificacoes = [];
+    let contaConectada = false;
 
-    const demonstracao = [
-        {
-            servico: 'Instalação de chuveiro',
-            data: '2026-12-12',
-            valor: 180,
-            comissao: 27,
-            destinado: 153,
-            status: 'pago',
-            repasse: 'concluido'
-        },
-        {
-            servico: 'Manutenção elétrica',
-            data: '2026-12-10',
-            valor: 250,
-            comissao: 37.50,
-            destinado: 212.50,
-            status: 'pago',
-            repasse: 'aguardando_liberacao'
-        },
-        {
-            servico: 'Reparo hidráulico',
-            data: '2026-12-08',
-            valor: 120,
-            comissao: 18,
-            destinado: 102,
-            status: 'pendente',
-            repasse: 'nao_iniciado'
-        },
-        {
-            servico: 'Instalação de torneira',
-            data: '2026-12-05',
-            valor: 90,
-            comissao: 13.50,
-            destinado: 76.50,
-            status: 'falhou',
-            repasse: 'nao_iniciado'
+    const demonstracao = {
+        pagamentos: [
+            {
+                id: 1,
+                servico: 'Instalação de chuveiro',
+                data: '2026-12-12',
+                valor: 180,
+                comissao: 27,
+                destinado: 153,
+                status: 'pago',
+                repasse: 'concluido'
+            },
+            {
+                id: 2,
+                servico: 'Manutenção elétrica',
+                data: '2026-12-10',
+                valor: 250,
+                comissao: 37.50,
+                destinado: 212.50,
+                status: 'pago',
+                repasse: 'aguardando_liberacao'
+            },
+            {
+                id: 3,
+                servico: 'Reparo hidráulico',
+                data: '2026-12-08',
+                valor: 120,
+                comissao: 18,
+                destinado: 102,
+                status: 'pendente',
+                repasse: 'nao_iniciado'
+            },
+            {
+                id: 4,
+                servico: 'Instalação de torneira',
+                data: '2026-12-05',
+                valor: 90,
+                comissao: 13.50,
+                destinado: 76.50,
+                status: 'falhou',
+                repasse: 'nao_iniciado'
+            }
+        ],
+        notificacoes: [
+            {
+                id: 1,
+                titulo: 'Pagamento aprovado',
+                mensagem: 'Seu pagamento de R$ 180,00 foi aprovado.',
+                lida: false,
+                criada_em: '2026-12-12'
+            },
+            {
+                id: 2,
+                titulo: 'Repasse em processamento',
+                mensagem: 'Um repasse está aguardando liberação.',
+                lida: true,
+                criada_em: '2026-12-10'
+            }
+        ]
+    };
+
+    function escaparHTML(valor) {
+        return String(valor ?? '').replace(/[&<>"']/g, caractere => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        })[caractere]);
+    }
+
+    function formatarMoeda(valor) {
+        return Number(valor || 0).toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        });
+    }
+
+    function formatarData(data) {
+        if (!data) return '—';
+
+        const partes = String(data).match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+        if (partes) {
+            return `${partes[3]}/${partes[2]}/${partes[1]}`;
         }
-    ];
+
+        const convertida = new Date(data);
+
+        return Number.isNaN(convertida.getTime())
+            ? '—'
+            : convertida.toLocaleDateString('pt-BR');
+    }
 
     function exibirMensagem(mensagem) {
-        const elemento = $('#mensagemFinanceiro');
-        if (elemento) elemento.textContent = mensagem;
-    }
-
-    function atualizarGateway() {
-        const status = $('#statusContaGateway');
-        const indicador = $('#indicadorGateway');
-        const botao = $('#btnConectarMercadoPago');
-
-        if (status) status.textContent = conectado ? 'Conta conectada' : 'Conta não conectada';
-        if (indicador) indicador.classList.toggle('conectado', conectado);
-
-        if (botao) {
-            botao.innerHTML = conectado
-                ? '<i class="fas fa-check"></i> Conta conectada'
-                : '<i class="fas fa-link"></i> Conectar Mercado Pago';
+        if (elementos.mensagem) {
+            elementos.mensagem.textContent = mensagem;
         }
     }
 
-    function atualizarResumo() {
-        const pagos = pagamentos.filter(p => p.status === 'pago');
-        const pendentes = pagamentos.filter(p => p.status === 'pendente');
-
-        const recebido = pagos.reduce((total, p) => total + Number(p.valor || 0), 0);
-        const pendente = pendentes.reduce((total, p) => total + Number(p.valor || 0), 0);
-        const comissoes = pagos.reduce((total, p) => total + Number(p.comissao || 0), 0);
-        const destinado = pagos.reduce((total, p) => total + Number(p.destinado || 0), 0);
-
-        $('#totalRecebido').textContent = formatarMoeda(recebido);
-        $('#totalPendente').textContent = formatarMoeda(pendente);
-        $('#totalComissoes').textContent = formatarMoeda(comissoes);
-        $('#totalDestinado').textContent = formatarMoeda(destinado);
+    function obterLista(resposta, chave) {
+        if (Array.isArray(resposta)) return resposta;
+        if (Array.isArray(resposta?.[chave])) return resposta[chave];
+        if (Array.isArray(resposta?.dados?.[chave])) return resposta.dados[chave];
+        return [];
     }
 
-    function obterStatus(status) {
+    function obterUsuario(resposta) {
+        return resposta?.colaborador ||
+            resposta?.usuario ||
+            resposta?.perfil ||
+            resposta?.dados?.colaborador ||
+            resposta?.dados?.usuario ||
+            resposta?.dados ||
+            resposta;
+    }
+
+    // SIDEBAR — MESMAS CLASSES DO PAINEL
+    function abrirSidebar() {
+        elementos.sidebar?.classList.add('aberto');
+        elementos.overlay?.classList.add('ativo');
+        document.body.classList.add('sidebar-aberta');
+        elementos.btnMenu?.setAttribute('aria-expanded', 'true');
+    }
+
+    function fecharSidebar() {
+        elementos.sidebar?.classList.remove('aberto');
+        elementos.overlay?.classList.remove('ativo');
+        document.body.classList.remove('sidebar-aberta');
+        elementos.btnMenu?.setAttribute('aria-expanded', 'false');
+    }
+
+    function configurarSidebar() {
+        elementos.btnMenu?.addEventListener('click', () => {
+            elementos.sidebar?.classList.contains('aberto')
+                ? fecharSidebar()
+                : abrirSidebar();
+        });
+
+        elementos.btnFechar?.addEventListener('click', fecharSidebar);
+        elementos.overlay?.addEventListener('click', fecharSidebar);
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 991) fecharSidebar();
+        });
+    }
+
+    // NOTIFICAÇÕES
+    function notificacaoEstaLida(item) {
+        return item.lida === true ||
+            item.lida === 1 ||
+            item.lida === '1' ||
+            item.lido === true ||
+            item.lido === 1 ||
+            Boolean(item.lida_em);
+    }
+
+    function atualizarContadorNotificacoes() {
+        const total = notificacoes.filter(item => !notificacaoEstaLida(item)).length;
+
+        if (elementos.totalNotificacoes) {
+            elementos.totalNotificacoes.textContent =
+                `${total} não lida${total !== 1 ? 's' : ''}`;
+        }
+
+        if (elementos.indicadorNotificacoes) {
+            elementos.indicadorNotificacoes.hidden = total === 0;
+        }
+
+        if (elementos.btnMarcarTodas) {
+            elementos.btnMarcarTodas.disabled = total === 0;
+        }
+    }
+
+    function renderizarNotificacoes() {
+        if (!elementos.listaNotificacoes) return;
+
+        if (!notificacoes.length) {
+            elementos.listaNotificacoes.innerHTML = `
+                <div class="notificacoes-vazio">
+                    <i class="fa-regular fa-bell"></i>
+                    <p>Nenhuma notificação por enquanto.</p>
+                </div>
+            `;
+
+            atualizarContadorNotificacoes();
+            return;
+        }
+
+        elementos.listaNotificacoes.innerHTML = notificacoes.map(item => {
+            const id = Number(item.id);
+            const lida = notificacaoEstaLida(item);
+            const titulo = escaparHTML(item.titulo || item.tipo || 'Notificação');
+            const mensagem = escaparHTML(
+                item.mensagem || item.descricao || item.conteudo || ''
+            );
+            const data = formatarData(
+                item.criada_em || item.criado_em || item.data_criacao
+            );
+
+            return `
+                <article class="notificacao-item ${lida ? 'lida' : 'nao-lida'}" data-id="${id}">
+                    <div class="notificacao-conteudo">
+                        <strong>${titulo}</strong>
+                        <p>${mensagem}</p>
+                        <small>${data}</small>
+                    </div>
+
+                    <div class="notificacao-acoes">
+                        ${!lida ? `
+                            <button type="button" class="btn-notificacao-lida"
+                                data-acao="lida" data-id="${id}"
+                                aria-label="Marcar como lida">
+                                <i class="fa-solid fa-check"></i>
+                            </button>
+                        ` : ''}
+
+                        <button type="button" class="btn-notificacao-excluir"
+                            data-acao="excluir" data-id="${id}"
+                            aria-label="Excluir notificação">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }).join('');
+
+        atualizarContadorNotificacoes();
+    }
+
+    async function buscarNotificacoes() {
+        if (visualizar) {
+            notificacoes = demonstracao.notificacoes.map(item => ({ ...item }));
+            renderizarNotificacoes();
+            return;
+        }
+
+        if (typeof api?.buscarNotificacoesColaborador !== 'function') {
+            elementos.listaNotificacoes.innerHTML =
+                '<p class="notificacoes-vazio">Notificações indisponíveis.</p>';
+            return;
+        }
+
+        try {
+            const resposta = await api.buscarNotificacoesColaborador();
+            notificacoes = obterLista(resposta, 'notificacoes');
+            renderizarNotificacoes();
+        } catch (erro) {
+            console.error('Erro ao buscar notificações:', erro);
+            elementos.listaNotificacoes.innerHTML =
+                '<p class="notificacoes-vazio">Não foi possível carregar as notificações.</p>';
+        }
+    }
+
+    async function marcarTodasComoLidas() {
+        if (!notificacoes.some(item => !notificacaoEstaLida(item))) return;
+
+        try {
+            if (!visualizar) {
+                if (typeof api?.marcarTodasNotificacoesComoLidas !== 'function') {
+                    throw new Error('Serviço de notificações indisponível.');
+                }
+
+                await api.marcarTodasNotificacoesComoLidas();
+            }
+
+            notificacoes = notificacoes.map(item => ({
+                ...item,
+                lida: true,
+                lida_em: item.lida_em || new Date().toISOString()
+            }));
+
+            renderizarNotificacoes();
+        } catch (erro) {
+            console.error(erro);
+            exibirMensagem(erro.message || 'Não foi possível atualizar as notificações.');
+        }
+    }
+
+    async function acaoNotificacao(evento) {
+        const botao = evento.target.closest('button[data-acao]');
+        if (!botao) return;
+
+        const id = Number(botao.dataset.id);
+        const acao = botao.dataset.acao;
+
+        if (!Number.isSafeInteger(id) || id <= 0) return;
+
+        botao.disabled = true;
+
+        try {
+            if (visualizar) {
+                if (acao === 'excluir') {
+                    notificacoes = notificacoes.filter(item => Number(item.id) !== id);
+                } else {
+                    notificacoes = notificacoes.map(item =>
+                        Number(item.id) === id
+                            ? { ...item, lida: true }
+                            : item
+                    );
+                }
+            } else if (acao === 'lida') {
+                await api.marcarNotificacaoComoLida(id);
+
+                notificacoes = notificacoes.map(item =>
+                    Number(item.id) === id
+                        ? { ...item, lida: true }
+                        : item
+                );
+            } else if (acao === 'excluir') {
+                await api.excluirNotificacao(id);
+                notificacoes = notificacoes.filter(item => Number(item.id) !== id);
+            }
+
+            renderizarNotificacoes();
+        } catch (erro) {
+            console.error('Erro ao executar ação da notificação:', erro);
+            exibirMensagem(erro.message || 'Não foi possível atualizar a notificação.');
+            botao.disabled = false;
+        }
+    }
+
+    function alternarNotificacoes() {
+        const painel = elementos.painelNotificacoes;
+        if (!painel) return;
+
+        const aberto = !painel.hidden;
+        painel.hidden = aberto;
+
+        elementos.btnNotificacoes?.setAttribute('aria-expanded', String(!aberto));
+    }
+
+    function configurarNotificacoes() {
+        elementos.btnNotificacoes?.addEventListener('click', evento => {
+            evento.stopPropagation();
+            alternarNotificacoes();
+        });
+
+        elementos.painelNotificacoes?.addEventListener('click', evento => {
+            evento.stopPropagation();
+        });
+
+        document.addEventListener('click', evento => {
+            if (
+                !evento.target.closest('.notificacoes-wrapper') &&
+                elementos.painelNotificacoes &&
+                !elementos.painelNotificacoes.hidden
+            ) {
+                elementos.painelNotificacoes.hidden = true;
+                elementos.btnNotificacoes?.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        elementos.btnMarcarTodas?.addEventListener('click', marcarTodasComoLidas);
+        elementos.listaNotificacoes?.addEventListener('click', acaoNotificacao);
+    }
+
+    // RESUMO FINANCEIRO
+    function atualizarResumo() {
+        const pagos = pagamentos.filter(item => item.status === 'pago');
+        const pendentes = pagamentos.filter(item => item.status === 'pendente');
+
+        const recebido = pagos.reduce((total, item) =>
+            total + Number(item.valor || 0), 0);
+
+        const pendente = pendentes.reduce((total, item) =>
+            total + Number(item.valor || 0), 0);
+
+        const comissoes = pagos.reduce((total, item) =>
+            total + Number(item.comissao || 0), 0);
+
+        const destinado = pagos.reduce((total, item) =>
+            total + Number(item.destinado || 0), 0);
+
+        elementos.totalRecebido.textContent = formatarMoeda(recebido);
+        elementos.totalPendente.textContent = formatarMoeda(pendente);
+        elementos.totalComissoes.textContent = formatarMoeda(comissoes);
+        elementos.totalDestinado.textContent = formatarMoeda(destinado);
+    }
+
+    function obterTextoStatus(status) {
         const nomes = {
             pendente: 'Pendente',
             pago: 'Pago',
@@ -112,233 +434,176 @@ document.addEventListener('DOMContentLoaded', () => {
         return nomes[status] || 'Não informado';
     }
 
-    function formatarData(data) {
-        if (!data) return '—';
-
-        const dataObj = new Date(`${String(data).slice(0, 10)}T12:00:00`);
-
-        return Number.isNaN(dataObj.getTime())
-            ? '—'
-            : dataObj.toLocaleDateString('pt-BR');
-    }
-
+    // HISTÓRICO
     function renderizarPagamentos() {
-        const lista = $('#listaPagamentos');
-        const statusFiltro = $('#filtroStatus').value;
-        const periodo = $('#filtroPeriodo').value;
+        const statusFiltro = elementos.filtroStatus.value;
+        const periodo = elementos.filtroPeriodo.value;
 
         const limite = periodo === 'todos'
             ? null
             : new Date(Date.now() - Number(periodo) * 86400000);
 
-        const filtrados = pagamentos.filter(p => {
-            const data = new Date(`${String(p.data).slice(0, 10)}T12:00:00`);
+        const filtrados = pagamentos.filter(item => {
+            const partes = String(item.data || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+            const data = partes
+                ? new Date(Number(partes[1]), Number(partes[2]) - 1, Number(partes[3]))
+                : new Date(item.data);
 
-            return (statusFiltro === 'todos' || p.status === statusFiltro) &&
-                (!limite || data >= limite);
+            return (statusFiltro === 'todos' || item.status === statusFiltro) &&
+                (!limite || (!Number.isNaN(data.getTime()) && data >= limite));
         });
 
         if (!filtrados.length) {
-            lista.innerHTML = '<tr><td colspan="7" class="financeiro-vazio">Nenhuma movimentação encontrada.</td></tr>';
+            elementos.listaPagamentos.innerHTML = `
+                <tr>
+                    <td colspan="7" class="financeiro-vazio">
+                        Nenhuma movimentação financeira encontrada.
+                    </td>
+                </tr>
+            `;
             return;
         }
 
-        lista.innerHTML = filtrados.map(p => `
+        elementos.listaPagamentos.innerHTML = filtrados.map(item => `
             <tr>
-                <td>${escapar(p.servico)}</td>
-                <td>${formatarData(p.data)}</td>
-                <td>${formatarMoeda(p.valor)}</td>
-                <td>${formatarMoeda(p.comissao)}</td>
-                <td>${formatarMoeda(p.destinado)}</td>
-                <td>${escapar(obterStatus(p.status))}</td>
-                <td>${escapar(obterStatus(p.repasse))}</td>
+                <td>${escaparHTML(item.servico || item.servico_titulo || 'Serviço')}</td>
+                <td>${formatarData(item.data || item.criado_em)}</td>
+                <td>${formatarMoeda(item.valor)}</td>
+                <td>${formatarMoeda(item.comissao)}</td>
+                <td>${formatarMoeda(item.destinado)}</td>
+                <td>${escaparHTML(obterTextoStatus(item.status))}</td>
+                <td>${escaparHTML(obterTextoStatus(item.repasse))}</td>
             </tr>
         `).join('');
     }
 
-    function carregarNotificacoes(notificacoes = []) {
-        const lista = $('#listaNotificacoes');
-        const naoLidas = notificacoes.filter(n => !n.lida);
+    // MERCADO PAGO
+    function atualizarGateway() {
+        elementos.statusGateway.textContent = contaConectada
+            ? 'Conta conectada'
+            : 'Conta não conectada';
 
-        $('#totalNotificacoes').textContent = naoLidas.length;
-        $('#indicadorNotificacoes').classList.toggle('ativo', naoLidas.length > 0);
+        elementos.indicadorGateway.classList.toggle('conectado', contaConectada);
 
-        lista.innerHTML = notificacoes.length
-            ? notificacoes.map(n => `
-                <div class="notificacao-item ${n.lida ? 'lida' : 'nao-lida'}">
-                    <strong>${escapar(n.titulo || 'Notificação')}</strong>
-                    <p>${escapar(n.mensagem || n.conteudo || '')}</p>
-                </div>
-            `).join('')
-            : '<p class="notificacoes-vazio">Nenhuma notificação.</p>';
+        elementos.btnGateway.innerHTML = contaConectada
+            ? '<i class="fa-solid fa-check"></i> Conta conectada'
+            : '<i class="fa-solid fa-link"></i> Conectar Mercado Pago';
     }
 
-    function configurarNotificacoes() {
-        const botao = $('#btnNotificacoes');
-        const painel = $('#painelNotificacoes');
-
-        botao.addEventListener('click', () => {
-            const aberto = painel.classList.toggle('aberto');
-            botao.setAttribute('aria-expanded', String(aberto));
-        });
-
-        document.addEventListener('click', evento => {
-            if (!evento.target.closest('.notificacoes-container')) {
-                painel.classList.remove('aberto');
-                botao.setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        $('#btnMarcarTodasLidas').addEventListener('click', async () => {
+    function configurarGateway() {
+        elementos.btnGateway.addEventListener('click', () => {
             if (visualizar) {
-                carregarNotificacoes([]);
+                contaConectada = !contaConectada;
+                atualizarGateway();
+
+                exibirMensagem(contaConectada
+                    ? 'Simulação: conta Mercado Pago conectada.'
+                    : 'Simulação: conta Mercado Pago desconectada.');
+
                 return;
             }
 
-            try {
-                await painelApi.marcarTodasNotificacoesComoLidas();
-                await buscarNotificacoes();
-            } catch (erro) {
-                console.error('Erro ao atualizar notificações:', erro);
-            }
+            exibirMensagem(
+                'A integração de conexão OAuth do Mercado Pago ainda precisa ser vinculada a esta página.'
+            );
         });
     }
 
-    async function buscarNotificacoes() {
-        try {
-            const resultado = await painelApi.buscarNotificacoesColaborador();
-            carregarNotificacoes(Array.isArray(resultado) ? resultado : resultado?.notificacoes || []);
-        } catch (erro) {
-            console.error('Erro ao buscar notificações:', erro);
+    // SESSÃO
+    function encerrarSessao() {
+        if (visualizar) {
+            location.href = 'login.html';
+            return;
+        }
+
+        if (typeof api?.encerrarSessao === 'function') {
+            api.encerrarSessao();
         }
     }
 
-    function configurarSidebar() {
-        const sidebar = $('.sidebar');
-        const overlay = $('#sidebarOverlay');
-
-        const fechar = () => {
-            sidebar.classList.remove('sidebar-aberta');
-            overlay.classList.remove('ativo');
-        };
-
-        $('#btnMenuMobile').addEventListener('click', () => {
-            sidebar.classList.add('sidebar-aberta');
-            overlay.classList.add('ativo');
-        });
-
-        $('#btnFecharSidebar').addEventListener('click', fechar);
-        overlay.addEventListener('click', fechar);
-
-        document.addEventListener('keydown', evento => {
-            if (evento.key === 'Escape') {
-                fechar();
-                $('#painelNotificacoes').classList.remove('aberto');
-            }
-        });
-
-        window.addEventListener('resize', () => {
-            if (window.innerWidth > 991) fechar();
-        });
-    }
-
-    function configurarFiltros() {
-        $('#filtroStatus').addEventListener('change', renderizarPagamentos);
-        $('#filtroPeriodo').addEventListener('change', renderizarPagamentos);
-    }
-
+    // DADOS
     function carregarDemonstracao() {
-        pagamentos = [...demonstracao];
-        conectado = false;
+        pagamentos = demonstracao.pagamentos.map(item => ({ ...item }));
+        contaConectada = false;
 
-        $('#nomeColaboradorSidebar').textContent = 'Carlos Oliveira';
-        $('#nomeColaboradorHeader').textContent = 'Carlos Oliveira';
-
-        $('#dataAtualizacao').textContent = 'Dados demonstrativos';
+        elementos.nomeSidebar.textContent = 'Carlos Oliveira';
+        elementos.nomeHeader.textContent = 'Carlos Oliveira';
+        elementos.dataAtualizacao.textContent = 'Dados demonstrativos';
 
         atualizarResumo();
         renderizarPagamentos();
         atualizarGateway();
 
-        carregarNotificacoes([
-            {
-                titulo: 'Pagamento aprovado',
-                mensagem: 'Seu pagamento de R$ 180,00 foi aprovado.',
-                lida: false
-            },
-            {
-                titulo: 'Repasse em processamento',
-                mensagem: 'Um repasse está aguardando liberação.',
-                lida: true
-            }
-        ]);
-
-        $('#btnConectarMercadoPago').addEventListener('click', () => {
-            conectado = !conectado;
-            atualizarGateway();
-
-            exibirMensagem(conectado
-                ? 'Simulação: conta Mercado Pago conectada.'
-                : 'Simulação: conta Mercado Pago desconectada.');
-        });
-
-        $('#btnSair').addEventListener('click', () => {
-            location.href = '../index.html';
-        });
+        notificacoes = demonstracao.notificacoes.map(item => ({ ...item }));
+        renderizarNotificacoes();
     }
 
-    async function iniciarNormal() {
-        if (!painelApi) {
+    async function carregarDadosReais() {
+        if (!api) {
             location.href = 'login.html';
             return;
         }
 
-        const sessao = painelApi.obterSessao();
-
-        if (!sessao) {
+        if (typeof api.obterSessao === 'function' && !api.obterSessao()) {
             location.href = 'login.html';
             return;
         }
 
         try {
-            const perfil = await painelApi.buscarPerfilColaborador();
-            const colaborador = perfil?.colaborador || perfil?.usuario || perfil;
+            if (typeof api.buscarPerfilColaborador === 'function') {
+                const resposta = await api.buscarPerfilColaborador();
+                const perfil = obterUsuario(resposta);
+                const nome = perfil?.nome || 'Colaborador';
 
-            const nome = colaborador?.nome || 'Colaborador';
-
-            $('#nomeColaboradorSidebar').textContent = nome;
-            $('#nomeColaboradorHeader').textContent = nome;
+                elementos.nomeSidebar.textContent = nome;
+                elementos.nomeHeader.textContent = nome;
+            }
 
             await buscarNotificacoes();
 
-            $('#dataAtualizacao').textContent = 'Dados financeiros ainda não disponíveis';
+            pagamentos = [];
+            atualizarResumo();
+            renderizarPagamentos();
+            atualizarGateway();
+
+            elementos.dataAtualizacao.textContent = 'Aguardando integração financeira';
 
             exibirMensagem(
-                'A consulta financeira ainda aguarda a implementação dos endpoints no backend.'
+                'O histórico e os valores financeiros ainda precisam ser conectados aos endpoints correspondentes do backend.'
             );
-
-            $('#btnConectarMercadoPago').addEventListener('click', () => {
-                exibirMensagem(
-                    'A conexão OAuth do Mercado Pago ainda precisa ser integrada a esta página.'
-                );
-            });
-
-            $('#btnSair').addEventListener('click', () => {
-                painelApi.encerrarSessao();
-            });
         } catch (erro) {
-            console.error('Erro ao carregar dados:', erro);
+            console.error('Erro ao carregar dados financeiros:', erro);
             exibirMensagem('Não foi possível carregar os dados do colaborador.');
         }
     }
 
-    configurarSidebar();
-    configurarNotificacoes();
-    configurarFiltros();
-
-    if (visualizar) {
-        carregarDemonstracao();
-    } else {
-        iniciarNormal();
+    function configurarEventos() {
+        elementos.filtroStatus.addEventListener('change', renderizarPagamentos);
+        elementos.filtroPeriodo.addEventListener('change', renderizarPagamentos);
+        elementos.btnSair.addEventListener('click', encerrarSessao);
     }
+
+    async function inicializar() {
+        configurarSidebar();
+        configurarNotificacoes();
+        configurarGateway();
+        configurarEventos();
+
+        document.addEventListener('keydown', evento => {
+            if (evento.key === 'Escape') {
+                fecharSidebar();
+
+                elementos.painelNotificacoes.hidden = true;
+                elementos.btnNotificacoes.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        if (visualizar) {
+            carregarDemonstracao();
+        } else {
+            await carregarDadosReais();
+        }
+    }
+
+    inicializar();
 });

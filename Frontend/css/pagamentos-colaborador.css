@@ -555,3 +555,50 @@
         padding: 16px;
     }
 }
+
+/* PADRÃO DA SIDEBAR DO COLABORADOR */
+
+.sidebar.aberto {
+    transform: translateX(0);
+}
+
+.sidebar-overlay.ativo {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+@media (max-width: 991px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform .3s ease;
+    }
+
+    .sidebar.aberto {
+        transform: translateX(0);
+    }
+
+    body.sidebar-aberta {
+        overflow: hidden;
+    }
+}
+
+/* NOTIFICAÇÕES */
+
+.notificacoes-painel[hidden] {
+    display: none !important;
+}
+
+.notificacoes-painel:not([hidden]) {
+    display: block;
+}
+
+.btn-notificacoes {
+    cursor: pointer;
+}
+
+.btn-notificacoes:focus-visible,
+.btn-conectar-gateway:focus-visible {
+    outline: 3px solid rgba(22, 73, 124, .25);
+    outline-offset: 3px;
+}
