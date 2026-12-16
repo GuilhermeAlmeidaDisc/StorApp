@@ -1392,3 +1392,34 @@ button {
         transform: translateX(0);
     }
 }
+
+.sidebar-footer .btn-sair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    border: 1px solid rgba(255, 100, 100, .3);
+    border-radius: 12px;
+    background: rgba(220, 65, 65, .15);
+    color: #ffaaaa;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.sidebar-footer .btn-sair i {
+    color: #ff7777;
+    font-size: 16px;
+}
+
+.sidebar-footer .btn-sair:hover {
+    background: #b83232;
+    border-color: #b83232;
+    color: #fff;
+}
