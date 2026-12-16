@@ -1080,7 +1080,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         controlarFiltros();
         controlarAcoesPedidos();
-        controlarMenuMobile();
         controlarLogout();
 
         controlarPainelNotificacoes();
