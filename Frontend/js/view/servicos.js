@@ -229,26 +229,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================
-    // BOTÕES DE PERFIL
+    // PERFIL DO PROFISSIONAL
     // =========================================
 
-    const botoesPerfil = document.querySelectorAll('.btn-profile');
+    listaProfissionais.addEventListener('click', evento => {
+        const botao = evento.target.closest('.btn-profile');
+        if (!botao) return;
 
-    botoesPerfil.forEach(botao => {
+        const card = botao.closest('.professional-card');
+        const colaboradorId = botao.dataset.colaboradorId || card?.dataset.colaboradorId;
 
-        botao.addEventListener('click', () => {
+        if (colaboradorId && /^\\d+$/.test(colaboradorId)) {
+            window.location.href = `perfil-profissional.html?id=${encodeURIComponent(colaboradorId)}`;
+            return;
+        }
 
-            const nome = botao.dataset.profissional;
-
-            // Os perfis demonstrativos ainda não possuem
-            // uma página individual ou integração com o backend.
-
-            alert(
-                `O perfil de ${nome} estará disponível quando a integração com o backend for implementada.`
-            );
-
-        });
-
+        const demonstracao = botao.dataset.demo;
+        if (demonstracao) {
+            window.location.href = `perfil-profissional.html?demo=${encodeURIComponent(demonstracao)}`;
+        }
     });
 
     // =========================================
