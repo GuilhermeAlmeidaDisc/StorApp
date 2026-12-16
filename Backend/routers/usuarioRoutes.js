@@ -25,4 +25,6 @@ router.post("/recuperar-senha", limitarRecuperacao, recuperacaoSenhaController.s
 
 router.post("/redefinir-senha", limitarRecuperacao, recuperacaoSenhaController.redefinirSenha);
 
+router.post("/login-cliente", limitarLogin, usuarioController.loginCliente
+);
 module.exports = router;

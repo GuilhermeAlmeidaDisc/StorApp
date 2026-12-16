@@ -37,11 +37,21 @@ const origensPermitidas = (process.env.FRONTEND_URL || '')
     .filter(Boolean);
 
 function validarOrigem(origem, callback) {
-    if (!origem || origensPermitidas.includes(origem)) {
-        return callback(null, true);
-    }
+  if (!origem) {
+    return callback(null, true);
+  }
 
-    return callback(new Error('Origem não autorizada pelo CORS.'));
+  const localhostPermitido =
+    /^http:\/\/localhost:\d+$/.test(origem);
+
+  if (
+    origensPermitidas.includes(origem) ||
+    localhostPermitido
+  ) {
+    return callback(null, true);
+  }
+
+  return callback(new Error('Origem não autorizada pelo CORS.'));
 }
 
 app.use(cors({

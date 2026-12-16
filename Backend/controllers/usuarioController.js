@@ -3,6 +3,10 @@ const usuarioService = require('../services/usuarioServices.js');
 
 const { tratarErro } = require('../Middleware/tratarErro.js');
 
+const {
+    ErroAplicacao,
+    CODIGOS_ERRO
+} = require('../Middleware/erros.js');
 // ==========================================
 // CADASTRAR USUÁRIO
 // ==========================================
@@ -115,6 +119,36 @@ async function alterarSenha(req, res) {
         return tratarErro(erro, res);
     }
 }
+// ==========================================
+// CONEXAO COM O MOBILE
+// ==========================================
+
+async function loginCliente(req, res) {
+    try {
+        const { email, senha } = req.body || {};
+
+        const resultado = await usuarioService.loginUsuario(        
+            email,
+            senha
+        );
+
+        if (resultado.usuario.tipo !== 'cliente') {
+          throw new ErroAplicacao(
+       'Acesso permitido somente para clientes.',
+          CODIGOS_ERRO.ERRO_VALIDACAO
+);
+        }
+
+        return res.status(200).json({   
+            mensagem: 'Login realizado com sucesso.',
+            token: resultado.token,
+            usuario: resultado.usuario
+        });
+
+    } catch (erro) {
+        return tratarErro(erro, res);
+    }
+}
 
 // ==========================================
 // EXPORTAÇÕES
@@ -123,6 +157,7 @@ async function alterarSenha(req, res) {
 module.exports = {
     cadastrarUsuario,
     login,
+    loginCliente,
     buscarPerfil,
     atualizarPerfil,
     alterarSenha
