@@ -1,8 +1,10 @@
 const { app, BrowserWindow, shell } = require('electron');
+const { iniciarServidor } = require('./server');
 
-const APP_URL = 'https://storapp.vercel.app/html/home.html';
+let servidorLocal;
 
-function criarJanela() {
+async function criarJanela() {
+    const endereco = await iniciarServidor();
     const janela = new BrowserWindow({
         width: 1440,
         height: 900,
@@ -18,33 +20,37 @@ function criarJanela() {
         }
     });
 
-    janela.loadURL(APP_URL);
+    janela.loadURL(endereco);
 
     janela.webContents.setWindowOpenHandler(({ url }) => {
-        if (url.startsWith('https://') || url.startsWith('http://')) {
-            shell.openExternal(url);
-        }
+        if (/^https?:\/\//i.test(url)) shell.openExternal(url);
         return { action: 'deny' };
     });
 
     janela.webContents.on('will-navigate', (event, url) => {
-        if (!url.startsWith('https://storapp.vercel.app/')) {
+        if (!url.startsWith(endereco)) {
             event.preventDefault();
-            if (url.startsWith('https://') || url.startsWith('http://')) {
-                shell.openExternal(url);
-            }
+            if (/^https?:\/\//i.test(url)) shell.openExternal(url);
         }
     });
 }
 
-app.whenReady().then(() => {
-    criarJanela();
-
-    app.on('activate', () => {
-        if (BrowserWindow.getAllWindows().length === 0) criarJanela();
-    });
+app.whenReady().then(async () => {
+    try {
+        await criarJanela();
+        app.on('activate', () => {
+            if (BrowserWindow.getAllWindows().length === 0) criarJanela().catch(console.error);
+        });
+    } catch (erro) {
+        console.error('Não foi possível iniciar o StorAPP:', erro);
+        app.quit();
+    }
 });
 
 app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') app.quit();
+});
+
+app.on('before-quit', () => {
+    if (servidorLocal) servidorLocal.close();
 });
