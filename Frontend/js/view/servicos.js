@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function normalizarTexto(texto) {
         return String(texto || '').normalize('NFD')
-            .replace(/[\\u0300-\\u036f]/g, '').toLowerCase().trim();
+            .replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     }
 
     function escaparHTML(valor) {
@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 data-colaborador-id="${escaparHTML(profissional.id)}"
                 data-categoria="${escaparHTML(categorias.join('|'))}"
                 data-avaliacao="${profissional.avaliacao}"
-                data-nome="${escaparHTML([profissional.nome, ...titulos, categoriaTexto, local].join(' '))">
+                data-nome="${escaparHTML([profissional.nome, ...titulos, categoriaTexto, local].join(' '))}">
                 <div class="professional-photo professional-photo-placeholder">
                     <span class="professional-avatar"><i class="fa-solid fa-user"></i></span>
                     <span class="photo-tag">Perfil cadastrado</span>
@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const botaoPerfil = evento.target.closest('.btn-profile');
         if (botaoPerfil) {
             const id = botaoPerfil.dataset.colaboradorId;
-            if (id && /^\\d+$/.test(id)) {
+            if (id && /^\d+$/.test(id)) {
                 window.location.href = `perfil-profissional.html?id=${encodeURIComponent(id)}`;
             }
         }
