@@ -12,6 +12,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const iconeMenu = menuToggle.querySelector('i');
 
+    function atualizarAcoesAutenticacao() {
+        const acoes = document.querySelector('.header-actions');
+        if (!acoes) return;
+
+        let sessao = null;
+        for (const armazenamento of [localStorage, sessionStorage]) {
+            const token = armazenamento.getItem('token');
+            const usuarioTexto = armazenamento.getItem('usuario');
+            if (!token || !usuarioTexto) continue;
+            try {
+                const usuario = JSON.parse(usuarioTexto);
+                if (['cliente', 'colaborador', 'admin'].includes(usuario?.tipo)) {
+                    sessao = usuario;
+                    break;
+                }
+            } catch (erro) {
+                continue;
+            }
+        }
+
+        if (!sessao) return;
+
+        acoes.querySelector('.btn-entrar')?.remove();
+        acoes.querySelector('.btn-cadastrar')?.remove();
+        acoes.querySelector('.btn-painel')?.remove();
+
+        const destinos = {
+            cliente: 'painel-cliente.html',
+            colaborador: 'painel-colaborador.html',
+            admin: 'painel-administrativo.html'
+        };
+        const botaoPainel = document.createElement('a');
+        botaoPainel.href = destinos[sessao.tipo];
+        botaoPainel.className = 'btn-painel';
+        botaoPainel.innerHTML = '<i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Meu painel';
+        acoes.insertBefore(botaoPainel, menuToggle);
+    }
+
     // =========================================
     // ABRIR E FECHAR MENU
     // =========================================
