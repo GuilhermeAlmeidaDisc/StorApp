@@ -149,5 +149,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
 
     alterarMenu(false);
+    atualizarAcoesAutenticacao();
 
 });
