@@ -161,12 +161,26 @@ function validarDadosServico(dados) {
 // Buscar colaborador pelo usuário autenticado
 async function obterColaborador(usuarioId) {
     const id = validarId(usuarioId, 'ID do usuário');
+    let colaborador = await colaboradorModel.buscarPorUsuarioId(id);
 
-    const colaborador = await colaboradorModel.buscarPorUsuarioId(id);
+    if (!colaborador) {
+        try {
+            await colaboradorModel.cadastrar({
+                usuario_id: id,
+                bio: null,
+                cidade: null,
+                uf: null
+            });
+        } catch (erro) {
+            if (erro.code !== 'ER_DUP_ENTRY') throw erro;
+        }
+
+        colaborador = await colaboradorModel.buscarPorUsuarioId(id);
+    }
 
     if (!colaborador) {
         throw new ErroAplicacao(
-            'Perfil de colaborador não encontrado.',
+            'Não foi possível identificar seu perfil de colaborador. Entre em contato com o suporte.',
             CODIGOS_ERRO.NAO_ENCONTRADO
         );
     }
