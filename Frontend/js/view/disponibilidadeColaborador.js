@@ -384,6 +384,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function inicializar() {
+        if (modoVisualizacao) {
+            document.getElementById("nomeColaboradorSidebar").textContent = "Carlos Oliveira";
+            document.getElementById("nomeColaboradorHeader").textContent = "Carlos Oliveira";
+        } else {
+            api?.carregarNomeColaborador();
+        }
+
         configurarSidebar();
         configurarEventos();
         atualizarResumo();
