@@ -218,7 +218,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         listaConversas.innerHTML = conversas.map(conversa => {
             const id = conversa.id ?? conversa.conversa_id;
-            const nome = conversa.cliente_nome ??
+            const nome = conversa.outro_participante ??
+                conversa.cliente_nome ??
                 conversa.nome_cliente ??
                 conversa.nome ??
                 'Cliente';
@@ -266,7 +267,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         renderizarConversas();
 
-        const nome = conversa.cliente_nome ??
+        const nome = conversa.outro_participante ??
+            conversa.cliente_nome ??
             conversa.nome_cliente ??
             conversa.nome ??
             'Cliente';
