@@ -1,281 +1,165 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const api = window.enderecosFetch;
+    const painelApi = window.painelClienteFetch;
+    const lista = document.getElementById('listaEnderecos');
+    const form = document.getElementById('formEndereco');
+    const cardForm = document.getElementById('cardFormularioEndereco');
+    const feedback = document.getElementById('mensagemFeedback');
+    const contador = document.getElementById('contadorEnderecos');
+    const btnNovo = document.getElementById('btnNovoEndereco');
+    const btnFechar = document.getElementById('btnFecharFormulario');
+    const btnCancelar = document.getElementById('btnCancelarEndereco');
+    const btnSair = document.querySelector('.btn-sair');
+    let enderecos = [];
+    let editando = null;
 
-/* =====================================================
-   STORAPP — FETCH DE ENDEREÇOS
-===================================================== */
-
-const enderecosFetch = (() => {
-
-    const API_URL = window.CONFIG?.API_URL;
-
-    // ==================================================
-    // SESSÃO
-    // ==================================================
-
-    function obterSessao() {
-
-        if (window.painelClienteFetch?.obterSessao) {
-            return window.painelClienteFetch.obterSessao();
-        }
-
-        const token =
-            localStorage.getItem('token') ||
-            sessionStorage.getItem('token');
-
-        if (!token) {
-            throw new Error('Sessão não encontrada. Faça login novamente.');
-        }
-
-        return { token };
+    if (!api || !lista || !form) {
+        console.error('Não foi possível inicializar a página de endereços.');
+        return;
     }
 
-    function obterToken() {
+    const campo = id => document.getElementById(id);
+    const valor = id => campo(id)?.value.trim() || '';
+    const escapar = texto => String(texto ?? '').replace(/[&<>"']/g, c => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    })[c]);
 
-        const sessao = obterSessao();
-
-        const token =
-            sessao?.token ||
-            localStorage.getItem('token') ||
-            sessionStorage.getItem('token');
-
-        if (!token) {
-            throw new Error('Sessão expirada. Faça login novamente.');
-        }
-
-        return token;
+    function mensagem(texto, erro = false) {
+        feedback.hidden = false;
+        feedback.textContent = texto;
+        feedback.classList.toggle('erro', erro);
+        feedback.classList.toggle('sucesso', !erro);
     }
 
-    // ==================================================
-    // REQUISIÇÃO PADRÃO
-    // ==================================================
+    function abrirFormulario(endereco = null) {
+        editando = endereco?.id ?? null;
+        form.reset();
+        ['cep','rua','numero','complemento','bairro','cidade','uf','latitude','longitude']
+            .forEach(id => { if (endereco && campo(id)) campo(id).value = endereco[id] ?? ''; });
+        campo('tituloFormularioEndereco').textContent = endereco ? 'Editar endereço' : 'Adicionar novo endereço';
+        campo('btnSalvarEndereco').innerHTML = '<i class="fa-solid fa-check"></i> ' + (endereco ? 'Salvar alterações' : 'Salvar endereço');
+        cardForm.hidden = false;
+        cardForm.scrollIntoView({behavior:'smooth',block:'start'});
+    }
 
-    async function requisicao(endpoint, metodo = 'GET', dados = null) {
+    function fecharFormulario() {
+        cardForm.hidden = true;
+        editando = null;
+        form.reset();
+    }
 
-        const token = obterToken();
-
-        const configuracao = {
-            method: metodo,
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            }
-        };
-
-        if (dados !== null) {
-            configuracao.body = JSON.stringify(dados);
+    function renderizar() {
+        contador.textContent = enderecos.length + (enderecos.length === 1 ? ' endereço' : ' endereços');
+        if (!enderecos.length) {
+            lista.innerHTML = '<div class="enderecos-vazio"><i class="fa-solid fa-location-dot"></i><h3>Nenhum endereço cadastrado</h3><p>Adicione um endereço para facilitar suas próximas solicitações.</p></div>';
+            return;
         }
+        lista.innerHTML = enderecos.map(e => {
+            const local = [e.rua, e.numero, e.complemento, e.bairro, e.cidade, e.uf, e.cep]
+                .filter(Boolean).map(escapar).join(', ');
+            return `<article class="endereco-card" data-id="${escapar(e.id)}">
+                <div class="endereco-card-icone"><i class="fa-solid fa-house"></i></div>
+                <div class="endereco-card-conteudo"><h3>${escapar(e.rua || 'Endereço')}</h3><p>${local}</p></div>
+                <div class="endereco-card-acoes">
+                    <button type="button" data-editar="${escapar(e.id)}" aria-label="Editar endereço"><i class="fa-solid fa-pen"></i> Editar</button>
+                    <button type="button" data-remover="${escapar(e.id)}" aria-label="Desativar endereço"><i class="fa-solid fa-trash"></i> Remover</button>
+                </div>
+            </article>`;
+        }).join('');
+    }
 
-        let resposta;
-
+    async function carregar() {
+        lista.innerHTML = '<div class="enderecos-carregando"><i class="fa-solid fa-spinner fa-spin"></i><p>Carregando seus endereços...</p></div>';
         try {
-
-            resposta = await fetch(
-                `${API_URL}${endpoint}`,
-                configuracao
-            );
-
+            const resultado = await api.listarEnderecos();
+            enderecos = Array.isArray(resultado) ? resultado : (resultado.enderecos || resultado.dados || []);
+            renderizar();
         } catch (erro) {
-
-            throw new Error(
-                'Não foi possível conectar ao servidor. Verifique sua conexão.'
-            );
-
+            lista.innerHTML = '<div class="enderecos-erro"><p>Não foi possível carregar seus endereços.</p></div>';
+            mensagem(erro.message || 'Erro ao carregar endereços.', true);
         }
-
-        let resultado = {};
-
-        try {
-
-            resultado = await resposta.json();
-
-        } catch {
-
-            resultado = {};
-
-        }
-
-        if (!resposta.ok) {
-
-            if (resposta.status === 401) {
-                throw new Error(
-                    'Sua sessão expirou. Faça login novamente.'
-                );
-            }
-
-            if (resposta.status === 403) {
-                throw new Error(
-                    'Você não possui permissão para realizar esta operação.'
-                );
-            }
-
-            throw new Error(
-                resultado.mensagem ||
-                resultado.erro ||
-                'Não foi possível realizar a operação.'
-            );
-
-        }
-
-        return resultado;
-
     }
 
-    // ==================================================
-    // LISTAR ENDEREÇOS
-    // ==================================================
+    btnNovo?.addEventListener('click', () => abrirFormulario());
+    btnFechar?.addEventListener('click', fecharFormulario);
+    btnCancelar?.addEventListener('click', fecharFormulario);
 
-    async function listarEnderecos() {
-
-        return await requisicao(
-            '/enderecos',
-            'GET'
-        );
-
-    }
-
-    // ==================================================
-    // BUSCAR ENDEREÇO
-    // ==================================================
-
-    async function buscarEndereco(id) {
-
-        validarId(id);
-
-        return await requisicao(
-            `/enderecos/${id}`,
-            'GET'
-        );
-
-    }
-
-    // ==================================================
-    // CADASTRAR ENDEREÇO
-    // ==================================================
-
-    async function cadastrarEndereco(dados) {
-
-        validarDados(dados);
-
-        return await requisicao(
-            '/enderecos',
-            'POST',
-            normalizarDados(dados)
-        );
-
-    }
-
-    // ==================================================
-    // ATUALIZAR ENDEREÇO
-    // ==================================================
-
-    async function atualizarEndereco(id, dados) {
-
-        validarId(id);
-        validarDados(dados);
-
-        return await requisicao(
-            `/enderecos/${id}`,
-            'PUT',
-            normalizarDados(dados)
-        );
-
-    }
-
-    // ==================================================
-    // DESATIVAR ENDEREÇO
-    // ==================================================
-
-    async function desativarEndereco(id) {
-
-        validarId(id);
-
-        return await requisicao(
-            `/enderecos/${id}/desativar`,
-            'PATCH'
-        );
-
-    }
-
-    // ==================================================
-    // VALIDAÇÕES
-    // ==================================================
-
-    function validarId(id) {
-
-        const numero = Number(id);
-
-        if (
-            id === undefined ||
-            id === null ||
-            String(id).trim() === '' ||
-            !Number.isSafeInteger(numero) ||
-            numero <= 0
-        ) {
-            throw new Error('Identificador do endereço inválido.');
-        }
-
-    }
-
-    function validarDados(dados) {
-
-        if (!dados || typeof dados !== 'object') {
-            throw new Error('Os dados do endereço são inválidos.');
-        }
-
-        const camposObrigatorios = [
-            'cep',
-            'rua',
-            'numero',
-            'cidade',
-            'uf'
-        ];
-
-        for (const campo of camposObrigatorios) {
-
-            if (
-                dados[campo] === undefined ||
-                dados[campo] === null ||
-                String(dados[campo]).trim() === ''
-            ) {
-                throw new Error(
-                    `O campo ${campo} é obrigatório.`
-                );
-            }
-
-        }
-
-    }
-
-    // ==================================================
-    // NORMALIZAÇÃO
-    // ==================================================
-
-    function normalizarDados(dados) {
-
-        return {
-            cep: String(dados.cep).replace(/\D/g, ''),
-            rua: String(dados.rua).trim(),
-            numero: String(dados.numero).trim(),
-            complemento: String(dados.complemento || '').trim(),
-            bairro: String(dados.bairro || '').trim(),
-            cidade: String(dados.cidade).trim(),
-            uf: String(dados.uf).trim().toUpperCase()
+    form.addEventListener('submit', async evento => {
+        evento.preventDefault();
+        const dados = {
+            cep: valor('cep'), rua: valor('rua'), numero: valor('numero'),
+            complemento: valor('complemento'), bairro: valor('bairro'),
+            cidade: valor('cidade'), uf: valor('uf'),
+            latitude: valor('latitude') || null, longitude: valor('longitude') || null
         };
+        const botao = campo('btnSalvarEndereco');
+        botao.disabled = true;
+        try {
+            if (editando) await api.atualizarEndereco(editando, dados);
+            else await api.cadastrarEndereco(dados);
+            mensagem(editando ? 'Endereço atualizado com sucesso.' : 'Endereço cadastrado com sucesso.');
+            fecharFormulario();
+            await carregar();
+        } catch (erro) {
+            mensagem(erro.message || 'Não foi possível salvar o endereço.', true);
+        } finally {
+            botao.disabled = false;
+        }
+    });
 
+    lista.addEventListener('click', async evento => {
+        const editar = evento.target.closest('[data-editar]');
+        const remover = evento.target.closest('[data-remover]');
+        if (editar) {
+            const endereco = enderecos.find(e => String(e.id) === editar.dataset.editar);
+            if (endereco) abrirFormulario(endereco);
+        }
+        if (remover && window.confirm('Deseja realmente remover este endereço?')) {
+            remover.disabled = true;
+            try {
+                await api.desativarEndereco(remover.dataset.remover);
+                mensagem('Endereço removido com sucesso.');
+                await carregar();
+            } catch (erro) {
+                mensagem(erro.message || 'Não foi possível remover o endereço.', true);
+                remover.disabled = false;
+            }
+        }
+    });
+
+    campo('btnObterLocalizacao')?.addEventListener('click', () => {
+        if (!navigator.geolocation) return mensagem('Seu navegador não oferece geolocalização.', true);
+        navigator.geolocation.getCurrentPosition(pos => {
+            campo('latitude').value = pos.coords.latitude;
+            campo('longitude').value = pos.coords.longitude;
+            mensagem('Localização obtida com sucesso.');
+        }, () => mensagem('Não foi possível obter sua localização.', true));
+    });
+
+    campo('cep')?.addEventListener('input', evento => {
+        const cep = evento.target.value.replace(/\D/g, '').slice(0,8);
+        evento.target.value = cep.length > 5 ? cep.slice(0,5) + '-' + cep.slice(5) : cep;
+    });
+
+    btnSair?.addEventListener('click', () => {
+        painelApi?.encerrarSessao?.();
+        window.location.href = 'login.html';
+    });
+
+    async function iniciar() {
+        try {
+            painelApi?.obterSessao?.();
+            const perfil = await painelApi?.buscarPerfilCliente?.();
+            const usuario = perfil?.usuario || perfil?.dados || perfil;
+            const nome = usuario?.nome || 'Cliente';
+            if (campo('nomeClienteSidebar')) campo('nomeClienteSidebar').textContent = nome;
+            if (campo('nomeClienteHeader')) campo('nomeClienteHeader').textContent = nome.split(/\s+/)[0];
+        } catch (erro) {
+            window.location.href = 'login.html';
+            return;
+        }
+        await carregar();
     }
 
-    // ==================================================
-    // EXPORTAÇÃO
-    // ==================================================
-
-    return {
-        obterSessao,
-        listarEnderecos,
-        buscarEndereco,
-        cadastrarEndereco,
-        atualizarEndereco,
-        desativarEndereco
-    };
-
-})();
-
-window.enderecosFetch = enderecosFetch;
+    iniciar();
+});
