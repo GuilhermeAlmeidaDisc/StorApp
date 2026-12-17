@@ -21,6 +21,7 @@
     },
     "files": [
       "desktop/**/*",
+      "Frontend/**/*",
       "package.json"
     ],
     "win": {
