@@ -3,7 +3,7 @@
    STORAPP — FETCH DE ENDEREÇOS
 ===================================================== */
 
-const enderecosFetch = (() => {
+window.enderecosFetch = (() => {
 
     const API_URL = window.CONFIG?.API_URL;
 
@@ -277,5 +277,3 @@ const enderecosFetch = (() => {
     };
 
 })();
-
-window.enderecosFetch = enderecosFetch;
