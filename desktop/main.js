@@ -1,10 +1,9 @@
 const { app, BrowserWindow, shell } = require('electron');
 const { iniciarServidor } = require('./server');
 
-let servidorLocal;
-
 async function criarJanela() {
     const endereco = await iniciarServidor();
+    const origemLocal = new URL(endereco).origin;
     const janela = new BrowserWindow({
         width: 1440,
         height: 900,
@@ -28,7 +27,7 @@ async function criarJanela() {
     });
 
     janela.webContents.on('will-navigate', (event, url) => {
-        if (!url.startsWith(endereco)) {
+        if (new URL(url).origin !== origemLocal) {
             event.preventDefault();
             if (/^https?:\/\//i.test(url)) shell.openExternal(url);
         }
@@ -49,8 +48,4 @@ app.whenReady().then(async () => {
 
 app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') app.quit();
-});
-
-app.on('before-quit', () => {
-    if (servidorLocal) servidorLocal.close();
 });
