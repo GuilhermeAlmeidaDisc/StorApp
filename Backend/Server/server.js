@@ -31,6 +31,7 @@ const contatoRoutes = require('../routers/contatoRoutes.js');
 const pagamentoRoutes = require('../routers/pagamentoRoutes.js');
 
 const app = express();
+app.set('trust proxy', 1);
 
 const origensPermitidas = (process.env.FRONTEND_URL || '')
     .split(',')
