@@ -1,8 +1,8 @@
 const express = require('express');
 const router = express.Router();
 
-const pagamentoWebhookController = require('../Controller/pagamentoWebhookController.js');
-const pagamentoController = require('../Controller/pagamentoController.js');
+const pagamentoWebhookController = require('../controllers/pagamentoWebhookController.js');
+const pagamentoController = require('../controllers/pagamentoController.js');
 
 const { validarWebhook } = require('../Middleware/validarWebHook.js');
 const { autenticar } = require('../Middleware/autenticar.js');
