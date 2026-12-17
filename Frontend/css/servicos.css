@@ -430,6 +430,24 @@ img {
     background: #e5edf5;
 }
 
+.professional-photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #eaf2fa, #d5e3f1);
+}
+
+.professional-avatar {
+    display: grid;
+    place-items: center;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: #16497c;
+    color: #fff;
+    font-size: 38px;
+}
+
 .professional-photo img {
     width: 100%;
     height: 100%;
