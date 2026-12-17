@@ -591,6 +591,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     formulario?.addEventListener('submit', enviarMensagem);
     campoMensagem?.addEventListener('input', atualizarBotaoEnvio);
+    campoMensagem?.addEventListener('keydown', evento => {
+        if (evento.key === 'Enter' && !evento.shiftKey) {
+            evento.preventDefault();
+            formulario?.requestSubmit();
+        }
+    });
 
     btnNotificacoes?.addEventListener('click', evento => {
         evento.stopPropagation();
