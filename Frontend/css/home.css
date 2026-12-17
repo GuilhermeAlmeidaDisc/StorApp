@@ -1556,3 +1556,13 @@ header .btn-search:hover {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* Versão desktop: hero sem imagem temporariamente */
+.home-hero {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.home-hero-content {
+    max-width: 850px;
+}
