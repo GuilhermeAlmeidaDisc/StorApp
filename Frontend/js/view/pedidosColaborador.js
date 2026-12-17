@@ -886,7 +886,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     try {
-      const resposta = await painelApi.buscarNotificacoes();
+      const resposta = await painelApi.buscarNotificacoesColaborador();
       notificacoes = obterLista(resposta, ["notificacoes", "dados"]);
       renderizarNotificacoes();
     } catch (erro) {
