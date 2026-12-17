@@ -25,3 +25,18 @@ body{font-family:Inter,sans-serif;background:var(--perfil-fundo);color:var(--per
 .aviso-demo{margin-top:18px;padding:13px;border-radius:9px;background:#fff8e8;color:#805b16;font-size:12px;text-align:center}
 .estado-vazio{grid-column:1/-1;color:var(--perfil-cinza);font-size:13px}
 @media(max-width:650px){.perfil-container{width:min(100% - 24px,1100px);margin-top:24px}.perfil-cabecalho{align-items:flex-start;padding:21px}.perfil-avatar{width:68px;height:68px;font-size:27px}.btn-contato{width:100%;justify-content:center}.perfil-secao{padding:21px}}
+
+
+.modal-contratacao{width:min(540px,calc(100% - 28px));max-height:90vh;padding:0;border:0;border-radius:18px;box-shadow:0 20px 70px #0b1f3340;color:var(--perfil-texto)}
+.modal-contratacao::backdrop{background:#0b1f3380;backdrop-filter:blur(3px)}
+.form-contratacao{position:relative;display:grid;gap:10px;padding:28px;overflow:auto}
+.form-contratacao h2{margin:0;color:var(--perfil-escuro);font-size:1.45rem}
+.form-contratacao>p{margin:0 0 8px;color:var(--perfil-cinza)}
+.form-contratacao label{font-weight:600;font-size:.9rem}
+.form-contratacao input,.form-contratacao select,.form-contratacao textarea{width:100%;padding:11px 12px;border:1px solid #d6deea;border-radius:9px;background:#fff;color:var(--perfil-texto);font:inherit}
+.form-contratacao input:focus,.form-contratacao select:focus,.form-contratacao textarea:focus{outline:2px solid #245b8f40;border-color:var(--perfil-azul)}
+.fechar-contratacao{position:absolute;top:12px;right:16px;border:0;background:none;font-size:1.8rem;color:var(--perfil-cinza);cursor:pointer}
+.btn-enviar-contratacao{margin-top:8px;padding:13px;border:0;border-radius:9px;background:var(--perfil-azul);color:#fff;font-weight:700;cursor:pointer}
+.btn-enviar-contratacao:disabled{opacity:.65;cursor:wait}
+.mensagem-contratacao{min-height:20px;color:var(--perfil-azul);font-size:.9rem}
+@media(max-width:520px){.form-contratacao{padding:24px 18px}}
