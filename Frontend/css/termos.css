@@ -316,3 +316,50 @@ body {
         transform: none;
     }
 }
+
+/* REFINAMENTO VISUAL — LEITURA DOS TERMOS */
+.pagina-termos { padding:58px 24px 76px; background:radial-gradient(ellipse at 50% 0,rgba(36,91,143,.08),transparent 42%),var(--termos-fundo); }
+.termos-intro { max-width:780px; margin-bottom:34px; }
+.termos-selo { display:inline-flex; align-items:center; gap:8px; margin-bottom:22px; padding:8px 13px; border:1px solid rgba(22,73,124,.13); border-radius:999px; color:var(--termos-azul); background:#fff; font-size:.78rem; font-weight:700; }
+.termos-intro>i { display:flex; width:72px; height:72px; margin:0 auto 20px; border-radius:20px; color:#fff; background:linear-gradient(145deg,#245b8f,#0b1f33); box-shadow:0 12px 28px rgba(11,31,51,.18); font-size:2rem; }
+.termos-intro h1 { margin-bottom:13px; letter-spacing:-.045em; }
+.termos-intro p { max-width:650px; font-size:1rem; }
+.termos-atualizacao { display:inline-flex!important; align-items:center; gap:7px; margin-top:4px; padding:8px 12px; border-radius:8px; background:rgba(22,73,124,.07); color:var(--termos-azul)!important; font-size:.78rem!important; font-weight:600; }
+.termos-indice { max-width:1000px; margin:0 auto 18px; padding:22px 24px; border:1px solid var(--termos-borda); border-radius:16px; background:#fff; box-shadow:0 8px 26px rgba(11,31,51,.045); }
+.indice-cabecalho { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.indice-icone { display:grid; place-items:center; width:38px; height:38px; border-radius:11px; color:var(--termos-azul); background:var(--termos-azul-claro); }
+.indice-cabecalho strong,.indice-cabecalho small { display:block; }
+.indice-cabecalho strong { color:var(--termos-azul-escuro); font-size:.9rem; }
+.indice-cabecalho small { margin-top:2px; color:var(--termos-cinza); font-size:.76rem; }
+.indice-links { display:flex; flex-wrap:wrap; gap:8px; }
+.indice-links a { padding:8px 11px; border:1px solid #e6edf4; border-radius:8px; color:#34516d; background:#f8fafc; font-size:.78rem; font-weight:600; text-decoration:none; transition:.2s ease; }
+.indice-links a:hover { border-color:#b9cde0; color:var(--termos-azul); background:var(--termos-azul-claro); }
+.termos-leitura { max-width:1000px; margin:0 auto 20px; padding:0 3px; display:flex; align-items:center; gap:8px; color:var(--termos-cinza); font-size:.8rem; }
+.termos-leitura i { color:var(--termos-azul); }
+.termo-item { position:relative; overflow:hidden; padding:27px 30px 28px 34px; margin-bottom:14px; border-radius:13px; box-shadow:0 4px 16px rgba(11,31,51,.035); }
+.termo-item::before { content:""; position:absolute; inset:0 auto 0 0; width:4px; background:linear-gradient(180deg,#245b8f,#d9a441); }
+.termo-item:hover { transform:translateY(-2px); }
+.termo-item h2 { margin-bottom:10px; font-size:1.08rem; letter-spacing:-.015em; }
+.termo-item h2 i { width:20px; text-align:center; }
+.termo-item p { max-width:850px; font-size:.91rem; line-height:1.8; }
+.termos-conteudo [id] { scroll-margin-top:24px; }
+.termos-final { position:relative; overflow:hidden; border:0; color:#fff; background:linear-gradient(120deg,#0b1f33,#16497c); box-shadow:0 14px 32px rgba(11,31,51,.14); }
+.termos-final>i { color:#f1c66f; background:rgba(255,255,255,.12); }
+.termos-final h2 { color:#fff; }
+.termos-final p { color:rgba(255,255,255,.78); }
+.termos-final .btn-voltar { border-color:#d9a441; color:#0b1f33; background:#e8bd68; }
+.termos-final .btn-voltar:hover { border-color:#f1cd83; background:#f1cd83; color:#0b1f33; }
+.btn-contato { min-height:44px; }
+.btn-contato:focus-visible,.btn-voltar:focus-visible,.indice-links a:focus-visible { outline:3px solid #d9a441; outline-offset:3px; }
+@media(max-width:600px) {
+ .pagina-termos { padding:38px 16px 52px; }
+ .termos-selo { margin-bottom:17px; }
+ .termos-indice { padding:18px 16px; }
+ .indice-links { gap:7px; }
+ .indice-links a { padding:7px 9px; font-size:.73rem; }
+ .termo-item { padding:22px 18px 23px 23px; }
+ .termo-item h2 { font-size:1rem; }
+ .termo-item p { font-size:.89rem; }
+ .termos-leitura { align-items:flex-start; line-height:1.5; }
+}
+@media(prefers-reduced-motion:reduce) { .indice-links a { transition:none; } }

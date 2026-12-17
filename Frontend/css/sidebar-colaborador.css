@@ -153,3 +153,25 @@
 }
 #sidebar .sidebar-footer .btn-sair:hover i,
 #headerNav .sidebar-footer .btn-sair:hover i { color: #fff !important; }
+
+
+/* PADRÃO ÚNICO DO RODAPÉ DA SIDEBAR */
+.sidebar { padding-bottom: 20px; }
+.sidebar-footer { margin-top: auto; padding: 17px 0 0; }
+.sidebar-footer .btn-sair,
+#sidebar .sidebar-footer .btn-sair,
+#headerNav .sidebar-footer .btn-sair {
+    min-height: 46px !important;
+    padding: 0 13px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+}
+.sidebar-footer .btn-sair i,
+#sidebar .sidebar-footer .btn-sair i,
+#headerNav .sidebar-footer .btn-sair i { font-size: 14px !important; }
+@media (max-width: 991px) {
+    .sidebar { padding-bottom: 20px; }
+    .sidebar-footer { padding: 17px 0 0; }
+}
