@@ -310,7 +310,7 @@ async function criarPedido(usuarioId, dados) {
     let valorTotal = 0;
 
     if (servico.tipo_preco === 'fixo') {
-        valorTotal = Number(pedido.valor_total);
+        valorTotal = Number(servico.preco);
 
         if (!Number.isFinite(valorTotal) || valorTotal <= 0) {
             valorTotal = Number(servico.preco);
