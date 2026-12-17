@@ -1558,11 +1558,50 @@ header .btn-search:hover {
 }
 
 
-/* Versão desktop: hero sem imagem temporariamente */
-.home-hero {
-    grid-template-columns: minmax(0, 1fr);
+/* ENQUADRAMENTO DA IMAGEM HERO */
+.home-hero-visual {
+  min-width: 0;
 }
 
-.home-hero-content {
-    max-width: 850px;
+.hero-image-frame {
+  width: 100%;
+  max-width: 560px;
+  min-height: 0;
+  padding: 12px;
+  overflow: hidden;
+  border-radius: 26px;
+}
+
+.hero-image-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 62% center;
+  border-radius: 18px;
+}
+
+@media (max-width: 991px) {
+  .hero-image-frame {
+    max-width: 620px;
+  }
+
+  .hero-image-frame img {
+    object-position: 60% center;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-image-frame {
+    padding: 9px;
+    border-radius: 20px;
+  }
+
+  .hero-image-frame img {
+    aspect-ratio: 4 / 3;
+    object-position: 62% center;
+    border-radius: 13px;
+  }
 }
