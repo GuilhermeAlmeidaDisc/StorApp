@@ -116,6 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             id: 104,
+            colaborador_id: 4,
             status: 'concluido',
             servico_titulo: 'Pintura de quarto',
             colaborador_nome: 'Roberto Lima',
