@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StorAPP | Meu Perfil</title>
+
+    <meta name="description"
+        content="Gerencie seus dados pessoais e informações da sua conta StorAPP.">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/painel-cliente.css">
+    <link rel="stylesheet" href="../css/perfil-cliente.css">
+    <link rel="stylesheet" href="../css/responsividade.css">
+    <link rel="stylesheet" href="../css/painel-cliente-layout.css">
+</head>
+
+<body>
+
+    <div class="painel-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="painel-cliente.html">
+                    <span class="logo-texto">Stor<span>APP</span></span>
+                </a>
+            
+                <button type="button" class="btn-fechar-sidebar" id="btnFecharSidebar" aria-label="Fechar menu"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="sidebar-perfil">
+
+                <div class="perfil-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="perfil-info">
+                    <strong id="nomeClienteSidebar">Carregando...</strong>
+                    <span>Cliente</span>
+                </div>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <span class="nav-titulo">MENU PRINCIPAL</span>
+
+                <a href="painel-cliente.html" class="nav-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Visão geral</span>
+                </a>
+
+                <a href="servicos.html" class="nav-link">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Encontrar profissionais</span>
+                </a>
+
+                <a href="pedidos.html" class="nav-link">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>Meus pedidos</span>
+                </a>
+
+                <a href="favoritos.html" class="nav-link">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Favoritos</span>
+                </a>
+
+                <a href="mensagens.html" class="nav-link">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Mensagens</span>
+                </a>
+
+                <span class="nav-titulo nav-titulo-conta">MINHA CONTA</span>
+
+                <a href="perfil-cliente.html" class="nav-link active">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>Meu perfil</span>
+                </a>
+
+                <a href="enderecos.html" class="nav-link">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Meus endereços</span>
+                </a>
+
+                <a href="pagamentos.html" class="nav-link">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span>Pagamentos</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" class="btn-sair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair da conta</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <main class="painel-conteudo">
+
+            <!-- TOPBAR -->
+
+            <header class="painel-topbar">
+
+                <div class="topbar-esquerda">
+
+                    <button type="button"
+                        class="btn-menu-mobile"
+                        id="btnMenuMobile"
+                        aria-label="Abrir menu" aria-expanded="false">
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+                    <div class="topbar-titulo">
+                        <h1>Meu perfil</h1>
+                        <p>Gerencie suas informações pessoais.</p>
+                    </div>
+
+                </div>
+
+                <div class="topbar-direita">
+
+                    <div class="notificacoes-wrapper">
+
+                        <button type="button"
+                            class="btn-notificacoes"
+                            id="btnNotificacoes"
+                            aria-label="Notificações"
+                            aria-expanded="false">
+
+                            <i class="fa-regular fa-bell"></i>
+
+                            <span id="indicadorNotificacoes"
+                                class="indicador-notificacoes"
+                                style="display: none;">
+                                0
+                            </span>
+
+                        </button>
+
+                        <div class="notificacoes-painel"
+                            id="painelNotificacoes"
+                            hidden>
+
+                            <div class="notificacoes-cabecalho">
+
+                                <div>
+                                    <h3>Notificações</h3>
+                                    <span id="totalNotificacoes">0 não lidas</span>
+                                </div>
+
+                                <button type="button" id="btnMarcarTodasLidas">
+                                    Marcar todas como lidas
+                                </button>
+
+                            </div>
+
+                            <div class="notificacoes-lista" id="listaNotificacoes">
+
+                                <div class="notificacoes-vazio">
+                                    <i class="fa-regular fa-bell-slash"></i>
+                                    <p>Carregando notificações...</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="topbar-usuario">
+
+                        <div class="topbar-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <span id="nomeClienteHeader">Cliente</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- PÁGINA DO PERFIL -->
+
+            <section class="pagina-perfil">
+
+                <div class="perfil-introducao">
+
+                    <div>
+                        <span class="perfil-etiqueta">
+                            <i class="fa-solid fa-user"></i>
+                            MINHA CONTA
+                        </span>
+
+                        <h2>Informações pessoais</h2>
+
+                        <p>
+                            Mantenha seus dados atualizados para
+                            facilitar sua experiência no StorAPP.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- MENSAGENS DE FEEDBACK -->
+
+                <div id="mensagemFeedback"
+                    class="perfil-feedback"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <div class="perfil-layout">
+
+                    <!-- CARTÃO DE IDENTIFICAÇÃO -->
+
+                    <aside class="perfil-resumo">
+
+                        <div class="perfil-resumo-topo">
+
+                            <div class="perfil-avatar-grande">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+
+                            <h3 id="nomeResumoPerfil">Carregando...</h3>
+
+                            <span>Cliente StorAPP</span>
+
+                        </div>
+
+                        <div class="perfil-resumo-info">
+
+                            <div>
+                                <i class="fa-regular fa-envelope"></i>
+                                <span id="emailResumoPerfil">Carregando...</span>
+                            </div>
+
+                            <div>
+                                <i class="fa-solid fa-phone"></i>
+                                <span id="telefoneResumoPerfil">Não informado</span>
+                            </div>
+
+                        </div>
+
+                        <div class="perfil-resumo-rodape">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            Seus dados são protegidos.
+                        </div>
+
+                    </aside>
+
+                    <!-- FORMULÁRIO -->
+
+                    <div class="perfil-principal">
+
+                        <form id="formPerfil" novalidate>
+
+                            <div class="perfil-card">
+
+                                <div class="perfil-card-cabecalho">
+
+                                    <div>
+                                        <h3>Dados pessoais</h3>
+                                        <p>Informações utilizadas na sua conta.</p>
+                                    </div>
+
+                                    <span class="perfil-card-icone">
+                                        <i class="fa-solid fa-id-card"></i>
+                                    </span>
+
+                                </div>
+
+                                <div class="perfil-formulario">
+
+                                    <div class="perfil-campo">
+
+                                        <label for="nome">
+                                            Nome completo
+                                        </label>
+
+                                        <div class="perfil-input-wrapper">
+                                            <i class="fa-regular fa-user"></i>
+
+                                            <input type="text"
+                                                id="nome"
+                                                name="nome"
+                                                placeholder="Digite seu nome completo"
+                                                maxlength="150"
+                                                autocomplete="name"
+                                                required>
+                                        </div>
+
+                                        <small class="campo-erro"
+                                            id="erroNome"></small>
+
+                                    </div>
+
+                                    <div class="perfil-campo">
+
+                                        <label for="email">
+                                            E-mail
+                                        </label>
+
+                                        <div class="perfil-input-wrapper">
+                                            <i class="fa-regular fa-envelope"></i>
+
+                                            <input type="email"
+                                                id="email"
+                                                name="email"
+                                                placeholder="seuemail@exemplo.com"
+                                                autocomplete="email"
+                                                readonly
+                                                required>
+                                        </div>
+
+                                        <small class="campo-ajuda">
+                                            O e-mail está vinculado à sua conta.
+                                        </small>
+
+                                    </div>
+
+                                    <div class="perfil-campo">
+
+                                        <label for="telefone">
+                                            Telefone
+                                        </label>
+
+                                        <div class="perfil-input-wrapper">
+                                            <i class="fa-solid fa-phone"></i>
+
+                                            <input type="tel"
+                                                id="telefone"
+                                                name="telefone"
+                                                placeholder="(00) 00000-0000"
+                                                maxlength="20"
+                                                autocomplete="tel">
+                                        </div>
+
+                                        <small class="campo-erro"
+                                            id="erroTelefone"></small>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="perfil-card-acoes">
+
+                                    <button type="reset"
+                                        class="btn-perfil-cancelar"
+                                        id="btnCancelarEdicao">
+                                        Cancelar
+                                    </button>
+
+                                    <button type="submit"
+                                        class="btn-perfil-salvar"
+                                        id="btnSalvarPerfil">
+                                        <i class="fa-solid fa-check"></i>
+                                        Salvar alterações
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                        <!-- SEGURANÇA -->
+
+                        <div class="perfil-card perfil-seguranca">
+
+                            <div class="perfil-seguranca-icone">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+
+                            <div class="perfil-seguranca-conteudo">
+
+                                <h3>Segurança da conta</h3>
+
+                                <p>
+                                    Mantenha sua senha protegida e
+                                    atualize-a sempre que necessário.
+                                </p>
+
+                            </div>
+
+                            <a href="seguranca.html"
+                                class="btn-perfil-seguranca">
+                                Alterar senha
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+
+            <footer class="painel-footer">
+
+                <p>
+                    &copy; 2026 StorAPP. Todos os direitos reservados.
+                </p>
+
+                <div>
+                    <a href="termosUso.html">Termos de uso</a>
+                    <a href="seguranca.html">Privacidade e segurança</a>
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- SCRIPTS -->
+
+    <script src="../js/config.js" defer></script>
+
+    <script src="../js/fetch/painelClienteFetch.js" defer></script>
+    <script src="../js/fetch/perfilClienteFetch.js" defer></script>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="../js/view/clienteLayout.js" defer></script>
+    <script src="../js/view/perfilCliente.js" defer></script>
+
+</body>
+
+</html>

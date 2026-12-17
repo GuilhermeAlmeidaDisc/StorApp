@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gerencie os dias de disponibilidade para atender clientes no StorAPP.">
+    <title>StorAPP | Minha disponibilidade</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">\n    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">\n    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/painel-cliente.css">
+    <link rel="stylesheet" href="../css/disponibilidade-colaborador.css">
+    <link rel="stylesheet" href="../css/responsividade.css">
+    
+    <link rel="stylesheet" href="../css/sidebar-colaborador.css">
+</head>
+<body>
+    <div class="painel-container">
+        
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="painel-colaborador.html">
+                    <span class="logo-texto">Stor<span>APP</span></span>
+                </a>
+
+                <button type="button" class="btn-fechar-sidebar" id="btnFecharSidebar" aria-label="Fechar menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-perfil">
+                <div class="perfil-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+
+                <div class="perfil-info">
+                    <strong id="nomeColaboradorSidebar">Carregando...</strong>
+                    <span>Colaborador</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Menu principal">
+
+                <span class="nav-titulo">MENU PRINCIPAL</span>
+
+                <a href="painel-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Visão geral</span>
+                </a>
+
+                <a href="pedidos-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>Solicitações</span>
+                </a>
+
+                <a href="servicos-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Meus serviços</span>
+                </a>
+
+                <a href="disponibilidade-colaborador.html" class="nav-link active" aria-current="page" >
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Disponibilidade</span>
+                </a>
+
+                <a href="avaliacoes-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Minhas avaliações</span>
+                </a>
+
+                <a href="mensagens-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Mensagens</span>
+                </a>
+
+                <span class="nav-titulo nav-titulo-conta">MINHA CONTA</span>
+
+                <a href="perfil-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Meu perfil</span>
+                </a>
+
+                <a href="pagamentos-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Financeiro</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" class="btn-sair" id="btnSair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair da conta</span>
+                </button>
+            </div>
+
+        </aside>
+
+
+        <main class="painel-conteudo">
+            <header class="painel-topbar">
+                <div class="topbar-esquerda">
+                    <button class="btn-menu-mobile" id="btnMenuMobile" aria-label="Abrir menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div>
+                        <span class="topbar-saudaçao">Organize seus atendimentos</span>
+                        <h1>Minha disponibilidade</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-direita">
+                    <div class="notificacoes-wrapper">
+                        <button class="btn-notificacoes" id="btnNotificacoes" aria-label="Notificações">
+                            <i class="far fa-bell"></i>
+                            <span class="indicador-notificacoes" id="indicadorNotificacoes" hidden></span>
+                        </button>
+
+                        <div class="notificacoes-painel" id="painelNotificacoes" hidden>
+                            <div class="notificacoes-cabecalho">
+                                <strong>Notificações</strong>
+                                <span id="totalNotificacoes">0</span>
+                            </div>
+                            <button id="btnMarcarTodasLidas" class="btn-marcar-todas-lidas">
+                                Marcar todas como lidas
+                            </button>
+                            <div class="notificacoes-lista" id="listaNotificacoes"></div>
+                        </div>
+                    </div>
+                    <span class="topbar-nome-usuario" id="nomeColaboradorHeader">Colaborador</span>
+                </div>
+            </header>
+
+            <section class="pagina-disponibilidade">
+                <div class="disponibilidade-introducao">
+                    <div>
+                        <span class="disponibilidade-etiqueta">AGENDA PROFISSIONAL</span>
+                        <h2>Seus dias de atendimento</h2>
+                        <p>Informe em quais dias da semana você está disponível para receber solicitações.</p>
+                    </div>
+                </div>
+
+                <div id="mensagemFeedback" class="disponibilidade-feedback" hidden></div>
+
+                <section class="disponibilidade-resumo">
+                    <article class="disponibilidade-resumo-card">
+                        <div class="resumo-icone"><i class="fas fa-calendar-check"></i></div>
+                        <div>
+                            <span>Dias disponíveis</span>
+                            <strong id="totalDiasDisponiveis">0</strong>
+                        </div>
+                    </article>
+                    <article class="disponibilidade-resumo-card">
+                        <div class="resumo-icone"><i class="fas fa-calendar-times"></i></div>
+                        <div>
+                            <span>Dias indisponíveis</span>
+                            <strong id="totalDiasIndisponiveis">7</strong>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="disponibilidade-card">
+                    <div class="disponibilidade-card-cabecalho">
+                        <div>
+                            <h3>Selecione seus dias</h3>
+                            <p>Marque os dias em que você aceita realizar atendimentos.</p>
+                        </div>
+                        <span class="disponibilidade-icone-cabecalho">
+                            <i class="fas fa-calendar-week"></i>
+                        </span>
+                    </div>
+
+                    <form id="formDisponibilidade">
+                        <div class="disponibilidade-dias">
+                            <label class="dia-disponibilidade">
+                                <input type="checkbox" name="dias" value="segunda">
+                                <span class="dia-conteudo">
+                                    <span class="dia-abreviado">SEG</span>
+                                    <strong>Segunda-feira</strong>
+                                    <i class="fas fa-check"></i>
+                                </span>
+                            </label>
+                            <label class="dia-disponibilidade">
+                                <input type="checkbox" name="dias" value="terca">
+                                <span class="dia-conteudo">
+                                    <span class="dia-abreviado">TER</span>
+                                    <strong>Terça-feira</strong>
+                                    <i class="fas fa-check"></i>
+                                </span>
+                            </label>
+                            <label class="dia-disponibilidade">
+                                <input type="checkbox" name="dias" value="quarta">
+                                <span class="dia-conteudo">
+                                    <span class="dia-abreviado">QUA</span>
+                                    <strong>Quarta-feira</strong>
+                                    <i class="fas fa-check"></i>
+                                </span>
+                            </label>
+                            <label class="dia-disponibilidade">
+                                <input type="checkbox" name="dias" value="quinta">
+                                <span class="dia-conteudo">
+                                    <span class="dia-abreviado">QUI</span>
+                                    <strong>Quinta-feira</strong>
+                                    <i class="fas fa-check"></i>
+                                </span>
+                            </label>
+                            <label class="dia-disponibilidade">
+                                <input type="checkbox" name="dias" value="sexta">
+                                <span class="dia-conteudo">
+                                    <span class="dia-abreviado">SEX</span>
+                                    <strong>Sexta-feira</strong>
+                                    <i class="fas fa-check"></i>
+                                </span>
+                            </label>
+                            <label class="dia-disponibilidade">
+                                <input type="checkbox" name="dias" value="sabado">
+                                <span class="dia-conteudo">
+                                    <span class="dia-abreviado">SÁB</span>
+                                    <strong>Sábado</strong>
+                                    <i class="fas fa-check"></i>
+                                </span>
+                            </label>
+                            <label class="dia-disponibilidade">
+                                <input type="checkbox" name="dias" value="domingo">
+                                <span class="dia-conteudo">
+                                    <span class="dia-abreviado">DOM</span>
+                                    <strong>Domingo</strong>
+                                    <i class="fas fa-check"></i>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="disponibilidade-acoes">
+                            <button type="button" id="btnSelecionarTodos" class="btn-selecionar-todos">
+                                Selecionar todos
+                            </button>
+                            <button type="submit" id="btnSalvarDisponibilidade" class="btn-salvar-disponibilidade">
+                                <i class="fas fa-save"></i> Salvar disponibilidade
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <div class="disponibilidade-aviso">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Importante</strong>
+                        <p>A disponibilidade informa os dias em que você pode atender. Os horários específicos de cada serviço podem ser combinados com o cliente por meio das mensagens.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/fetch/painelColaboradorFetch.js"></script>
+    <script src="../js/fetch/disponibilidadeColaboradorFetch.js"></script>
+    <script src="../js/view/disponibilidadeColaborador.js"></script>
+</body>
+</html>

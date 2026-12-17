@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StorAPP | Mensagens</title>
+    <meta name="description" content="Converse com seus clientes e acompanhe os atendimentos pelo StorAPP.">
+
+    <link rel="icon" href="../Imagens/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/painel-cliente.css">
+    <link rel="stylesheet" href="../css/painel-colaborador.css">
+    <link rel="stylesheet" href="../css/responsividade.css">
+    <link rel="stylesheet" href="../css/mensagens.css">
+    <link rel="stylesheet" href="../css/mensagensColaborador.css">
+    <link rel="stylesheet" href="../css/sidebar-colaborador.css">
+</head>
+
+<body>
+
+    <div class="painel-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="headerNav">
+
+            <div class="sidebar-logo">
+                <a href="painel-colaborador.html">
+                    <span class="logo-texto">Stor<span>APP</span></span>
+                </a>
+
+                <button type="button" class="btn-fechar-sidebar" id="btnFecharSidebar" aria-label="Fechar menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-perfil">
+                <div class="perfil-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+
+                <div class="perfil-info">
+                    <strong id="nomeColaboradorSidebar">Carregando...</strong>
+                    <span>Colaborador</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Menu principal">
+
+                <span class="nav-titulo">MENU PRINCIPAL</span>
+
+                <a href="painel-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Visão geral</span>
+                </a>
+
+                <a href="pedidos-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>Solicitações</span>
+                </a>
+
+                <a href="servicos-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Meus serviços</span>
+                </a>
+
+                <a href="disponibilidade-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Disponibilidade</span>
+                </a>
+
+                <a href="avaliacoes-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Minhas avaliações</span>
+                </a>
+
+                <a href="mensagens-colaborador.html" class="nav-link active" aria-current="page">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Mensagens</span>
+                </a>
+
+                <span class="nav-titulo nav-titulo-conta">MINHA CONTA</span>
+
+                <a href="perfil-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Meu perfil</span>
+                </a>
+
+                <a href="pagamentos-colaborador.html" class="nav-link">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Financeiro</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" class="btn-sair" id="btnSair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair da conta</span>
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="painel-conteudo">
+
+            <!-- TOPBAR -->
+            <header class="painel-topbar">
+
+                <div class="topbar-esquerda">
+
+                    <button
+                        type="button"
+                        class="btn-menu-mobile"
+                        id="btnMenuMobile"
+                        aria-label="Abrir menu"
+                        aria-expanded="false">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div class="topbar-titulo">
+                        <span>Painel do colaborador</span>
+                        <h1>Mensagens</h1>
+                    </div>
+
+                </div>
+
+                <div class="topbar-direita">
+
+                    <div class="notificacoes-wrapper">
+
+                        <button type="button" class="btn-notificacoes" id="btnNotificacoes" aria-label="Notificações">
+                            <i class="fa-regular fa-bell"></i>
+
+                            <span class="indicador-notificacoes" id="indicadorNotificacoes" hidden></span>
+                        </button>
+
+                        <div class="notificacoes-painel" id="painelNotificacoes" hidden>
+
+                            <div class="notificacoes-cabecalho">
+                                <div>
+                                    <strong>Notificações</strong>
+                                    <span id="totalNotificacoes">0 não lidas</span>
+                                </div>
+
+                                <button type="button" id="btnMarcarTodasLidas">
+                                    Marcar todas como lidas
+                                </button>
+                            </div>
+
+                            <div class="notificacoes-lista" id="listaNotificacoes">
+                                <p>Carregando notificações...</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="topbar-usuario">
+                        <div class="topbar-avatar">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+
+                        <span id="nomeColaboradorHeader">Colaborador</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- PÁGINA DE MENSAGENS -->
+            <section class="pagina-mensagens">
+
+                <div class="mensagens-introducao">
+                    <h2>Suas conversas</h2>
+                    <p>Comunique-se com seus clientes e acompanhe os atendimentos.</p>
+                </div>
+
+                <div class="mensagens-container">
+
+                    <!-- LISTA DE CONVERSAS -->
+                    <aside class="conversas-sidebar">
+
+                        <div class="conversas-cabecalho">
+                            <div>
+                                <h3>Conversas</h3>
+                                <span id="totalConversas">0 conversas</span>
+                            </div>
+                        </div>
+
+                        <div class="conversas-pesquisa">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input
+                                type="search"
+                                id="pesquisarConversa"
+                                placeholder="Buscar conversa..."
+                                aria-label="Buscar conversa">
+                        </div>
+
+                        <div class="conversas-filtros">
+                            <button type="button" class="filtro-conversa active" data-filtro="todas">
+                                Todas
+                            </button>
+
+                            <button type="button" class="filtro-conversa" data-filtro="nao_lidas">
+                                Não lidas
+                            </button>
+                        </div>
+
+                        <div class="lista-conversas" id="listaConversas">
+                            <div class="conversas-carregando">
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+                                <p>Carregando conversas...</p>
+                            </div>
+                        </div>
+
+                    </aside>
+
+                    <!-- ÁREA DA CONVERSA -->
+                    <section class="conversa-area" id="conversaArea">
+
+                        <div class="conversa-inicial" id="conversaInicial">
+                            <div class="conversa-inicial-icone">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+
+                            <h3>Suas mensagens</h3>
+
+                            <p>
+                                Selecione uma conversa para visualizar as mensagens
+                                e continuar o atendimento ao seu cliente.
+                            </p>
+                        </div>
+
+                        <div class="conversa-conteudo" id="conversaConteudo" hidden>
+
+                            <!-- CABEÇALHO DA CONVERSA -->
+                            <div class="conversa-topo">
+
+                                <div class="conversa-profissional">
+                                    <div class="conversa-avatar" id="avatarCliente">
+                                        <i class="fa-solid fa-user"></i>
+                                    </div>
+
+                                    <div class="conversa-profissional-info">
+                                        <h3 id="nomeCliente">Cliente</h3>
+                                        <span id="statusCliente">Conversa</span>
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="btn-info-conversa"
+                                    id="btnInfoConversa"
+                                    aria-label="Informações da conversa">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                </button>
+
+                            </div>
+
+                            <!-- REFERÊNCIA DO PEDIDO -->
+                            <div class="conversa-pedido" id="referenciaPedido" hidden>
+                                <div>
+                                    <i class="fa-solid fa-clipboard-list"></i>
+
+                                    <div>
+                                        <span>Atendimento relacionado</span>
+                                        <strong id="numeroPedido">Pedido #0</strong>
+                                    </div>
+                                </div>
+
+                                <a href="pedidos-colaborador.html" id="linkPedido">
+                                    Ver pedido
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                            <!-- MENSAGENS -->
+                            <div class="conversa-mensagens" id="listaMensagens">
+                                <div class="mensagens-carregando">
+                                    <i class="fa-solid fa-spinner fa-spin"></i>
+                                    <p>Carregando mensagens...</p>
+                                </div>
+                            </div>
+
+                            <!-- ENVIO -->
+                            <form class="mensagem-formulario" id="formMensagem">
+
+                                <div class="mensagem-input-wrapper">
+                                    <textarea
+                                        id="campoMensagem"
+                                        maxlength="2000"
+                                        rows="1"
+                                        placeholder="Digite sua mensagem..."
+                                        aria-label="Digite sua mensagem"></textarea>
+
+                                    <span id="contadorCaracteres">0/2000</span>
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    class="btn-enviar-mensagem"
+                                    id="btnEnviarMensagem"
+                                    disabled
+                                    aria-label="Enviar mensagem">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+            <footer class="painel-footer">
+                <span>© 2026 StorAPP. Todos os direitos reservados.</span>
+
+                <div>
+                    <a href="termosUso.html">Termos de uso</a>
+                    <a href="seguranca.html">Segurança</a>
+                </div>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SCRIPTS -->
+    <script src="../js/config.js"></script>
+    <script src="../js/fetch/painelClienteFetch.js"></script>
+    <script src="../js/fetch/painelColaboradorFetch.js"></script>
+    <script src="../js/fetch/mensagensColaboradorFetch.js"></script>
+    <script src="../js/view/painelColaborador.js"></script>
+    <script src="../js/view/mensagensColaborador.js"></script>
+
+</body>
+</html>

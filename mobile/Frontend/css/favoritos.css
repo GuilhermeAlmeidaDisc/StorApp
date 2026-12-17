@@ -1,0 +1,470 @@
+
+/* ======================================================
+   FAVORITOS - ESTRUTURA GERAL
+====================================================== */
+
+.pagina-favoritos {
+    padding: 35px 40px;
+    min-height: calc(100vh - 150px);
+}
+
+/* ======================================================
+   INTRODUÇÃO
+====================================================== */
+
+.favoritos-introducao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.favoritos-legenda {
+    display: inline-block;
+    color: #16497c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.favoritos-introducao h2 {
+    color: #0b1f33;
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.favoritos-introducao p {
+    color: #6b7785;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0;
+}
+
+.btn-explorar-servicos {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 20px;
+    background: #16497c;
+    color: #fff;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s, transform .2s;
+}
+
+.btn-explorar-servicos:hover {
+    background: #0b1f33;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* ======================================================
+   RESUMO DOS FAVORITOS
+====================================================== */
+
+.favoritos-resumo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 25px;
+    max-width: 300px;
+    background: #fff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    margin-bottom: 35px;
+    box-shadow: 0 3px 12px rgba(11, 31, 51, .04);
+}
+
+.favoritos-resumo-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: #fff0f0;
+    color: #dc5252;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.favoritos-resumo div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.favoritos-resumo span {
+    color: #778391;
+    font-size: 12px;
+}
+
+.favoritos-resumo strong {
+    color: #0b1f33;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+/* ======================================================
+   CABEÇALHO DA LISTA
+====================================================== */
+
+.favoritos-conteudo {
+    width: 100%;
+}
+
+.favoritos-lista-cabecalho {
+    margin-bottom: 22px;
+}
+
+.favoritos-lista-cabecalho h2 {
+    color: #0b1f33;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.favoritos-lista-cabecalho p {
+    color: #7b8794;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ======================================================
+   LISTA DE FAVORITOS
+====================================================== */
+
+.favoritos-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* ======================================================
+   CARD DO PROFISSIONAL
+====================================================== */
+
+.favorito-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(11, 31, 51, .04);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.favorito-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(11, 31, 51, .08);
+}
+
+.favorito-card-topo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.favorito-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    background: #eaf1f8;
+    color: #16497c;
+    border-radius: 50%;
+    font-size: 23px;
+}
+
+.favorito-identificacao {
+    flex: 1;
+    min-width: 0;
+}
+
+.favorito-identificacao h3 {
+    color: #0b1f33;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.favorito-identificacao span {
+    color: #7b8794;
+    font-size: 12px;
+}
+
+.favorito-verificado {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #2384c6;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* ======================================================
+   AVALIAÇÃO
+====================================================== */
+
+.favorito-avaliacao {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #d9a441;
+    font-size: 14px;
+}
+
+.favorito-avaliacao strong {
+    color: #0b1f33;
+    font-size: 13px;
+}
+
+.favorito-avaliacao span {
+    color: #8a96a3;
+    font-size: 12px;
+}
+
+/* ======================================================
+   LOCALIZAÇÃO
+====================================================== */
+
+.favorito-localizacao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6d7b89;
+    font-size: 13px;
+}
+
+.favorito-localizacao i {
+    color: #16497c;
+}
+
+/* ======================================================
+   AÇÕES
+====================================================== */
+
+.favorito-acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #edf0f4;
+}
+
+.btn-ver-profissional,
+.btn-remover-favorito {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-ver-profissional {
+    flex: 1;
+    background: #16497c;
+    border: 1px solid #16497c;
+    color: #fff;
+    text-decoration: none;
+}
+
+.btn-ver-profissional:hover {
+    background: #0b1f33;
+    border-color: #0b1f33;
+    color: #fff;
+}
+
+.btn-remover-favorito {
+    background: #fff;
+    border: 1px solid #e5bcbc;
+    color: #c34c4c;
+}
+
+.btn-remover-favorito:hover {
+    background: #fff0f0;
+    border-color: #c34c4c;
+}
+
+.btn-remover-favorito:disabled,
+.btn-ver-profissional:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* ======================================================
+   CARREGAMENTO
+====================================================== */
+
+.favoritos-carregando {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    grid-column: 1 / -1;
+    min-height: 200px;
+    color: #16497c;
+    font-size: 14px;
+}
+
+.favoritos-carregando i {
+    font-size: 28px;
+}
+
+.favoritos-carregando p {
+    margin: 0;
+}
+
+/* ======================================================
+   ESTADO VAZIO
+====================================================== */
+
+.favoritos-vazio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    grid-column: 1 / -1;
+    min-height: 280px;
+    padding: 30px;
+    background: #fff;
+    border: 1px dashed #d5dee8;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.favoritos-vazio i {
+    color: #c5d1de;
+    font-size: 45px;
+}
+
+.favoritos-vazio h3 {
+    color: #0b1f33;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.favoritos-vazio p {
+    color: #7b8794;
+    font-size: 13px;
+    max-width: 400px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.favoritos-vazio a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    margin-top: 8px;
+    background: #16497c;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.favoritos-vazio a:hover {
+    background: #0b1f33;
+}
+
+/* ======================================================
+   ERRO
+====================================================== */
+
+.favoritos-erro {
+    grid-column: 1 / -1;
+    padding: 25px;
+    background: #fff5f5;
+    border: 1px solid #f1cccc;
+    border-radius: 12px;
+    color: #b33e3e;
+    text-align: center;
+}
+
+.favoritos-erro i {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.favoritos-erro p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* ======================================================
+   RESPONSIVIDADE
+====================================================== */
+
+@media (max-width: 1100px) {
+    .favoritos-lista {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .pagina-favoritos {
+        padding: 25px 20px;
+    }
+
+    .favoritos-introducao {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .favoritos-introducao h2 {
+        font-size: 23px;
+    }
+
+    .favoritos-resumo {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .pagina-favoritos {
+        padding: 20px 15px;
+    }
+
+    .favorito-card {
+        padding: 17px;
+    }
+
+    .favorito-acoes {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .btn-ver-profissional,
+    .btn-remover-favorito {
+        width: 100%;
+    }
+
+    .favorito-card-topo {
+        align-items: flex-start;
+    }
+}

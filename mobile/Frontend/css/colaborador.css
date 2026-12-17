@@ -1,0 +1,763 @@
+
+/* ======================================================
+   STORAPP - PÁGINA SEJA UM PROFISSIONAL
+====================================================== */
+
+:root {
+    --col-primary: #16497c;
+    --col-primary-dark: #0b1f33;
+    --col-primary-light: #eaf2fa;
+    --col-text: #172b40;
+    --col-muted: #718096;
+    --col-border: #e2e8f0;
+    --col-white: #ffffff;
+    --col-background: #f6f8fb;
+}
+
+/* ======================================================
+   CONFIGURAÇÕES GERAIS
+====================================================== */
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--col-text);
+    background: var(--col-white);
+}
+
+.colaborador-hero,
+.colaborador-benefits-section,
+.colaborador-steps-section,
+.colaborador-cta {
+    width: 100%;
+}
+
+.colaborador-hero a,
+.colaborador-cta a {
+    text-decoration: none;
+}
+
+/* ======================================================
+   HERO
+====================================================== */
+
+.colaborador-hero {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+
+    min-height: 650px;
+    padding: 90px max(8%, calc((100% - 1200px) / 2));
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(63, 132, 190, 0.28),
+            transparent 28%
+        ),
+        linear-gradient(
+            120deg,
+            #0b1f33 0%,
+            #123d66 55%,
+            #16497c 100%
+        );
+
+    color: var(--col-white);
+}
+
+.colaborador-hero::before {
+    content: "";
+
+    position: absolute;
+    right: -180px;
+    bottom: -300px;
+
+    width: 600px;
+    height: 600px;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.colaborador-hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 650px;
+}
+
+.colaborador-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 25px;
+    padding: 10px 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: #d9eaff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.colaborador-eyebrow i {
+    color: #82c0ff;
+}
+
+.colaborador-hero h1 {
+    max-width: 650px;
+    margin-bottom: 24px;
+
+    color: var(--col-white);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+}
+
+.colaborador-hero h1 span {
+    display: block;
+    color: #8fc6ff;
+}
+
+.colaborador-hero-content > p {
+    max-width: 540px;
+    margin-bottom: 30px;
+
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* ======================================================
+   BENEFÍCIOS DO HERO
+====================================================== */
+
+.colaborador-beneficios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 25px;
+
+    margin-bottom: 35px;
+}
+
+.colaborador-beneficio {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.colaborador-beneficio i {
+    color: #8fc6ff;
+    font-size: 15px;
+}
+
+/* ======================================================
+   BOTÕES DO HERO
+====================================================== */
+
+.colaborador-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-cadastrar-colaborador {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    min-height: 54px;
+    padding: 0 24px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    background: var(--col-white);
+    color: var(--col-primary-dark);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn-cadastrar-colaborador:hover {
+    transform: translateY(-3px);
+
+    background: #eaf3ff;
+    color: var(--col-primary-dark);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+.btn-cadastrar-colaborador i {
+    font-size: 13px;
+}
+
+.btn-conhecer {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 50px;
+    padding: 0 15px;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: color 0.2s ease;
+}
+
+.btn-conhecer:hover {
+    color: var(--col-white);
+}
+
+/* ======================================================
+   ILUSTRAÇÃO DO HERO
+====================================================== */
+
+.colaborador-hero-icon {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 400px;
+}
+
+.colaborador-icon-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 285px;
+    height: 285px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.2),
+            rgba(255, 255, 255, 0.04) 70%
+        );
+
+    box-shadow:
+        0 0 0 25px rgba(255, 255, 255, 0.035),
+        0 0 0 55px rgba(255, 255, 255, 0.025);
+}
+
+.colaborador-icon-circle i {
+    color: var(--col-white);
+    font-size: 125px;
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.2));
+}
+
+.colaborador-floating-icon {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 17px;
+
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(10px);
+
+    color: var(--col-white);
+    font-size: 20px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.floating-one {
+    top: 75px;
+    right: 15%;
+    color: #ffd36b;
+}
+
+.floating-two {
+    bottom: 75px;
+    left: 12%;
+    color: #8ee6bd;
+}
+
+/* ======================================================
+   TÍTULOS DAS SEÇÕES
+====================================================== */
+
+.colaborador-section-heading {
+    max-width: 720px;
+    margin: 0 auto 55px;
+
+    text-align: center;
+}
+
+.section-kicker {
+    display: inline-block;
+    margin-bottom: 15px;
+
+    color: var(--col-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.colaborador-section-heading h2 {
+    margin-bottom: 17px;
+
+    color: var(--col-primary-dark);
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.colaborador-section-heading h2 span {
+    color: var(--col-primary);
+}
+
+.colaborador-section-heading p {
+    max-width: 620px;
+    margin: 0 auto;
+
+    color: var(--col-muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ======================================================
+   SEÇÃO DE BENEFÍCIOS
+====================================================== */
+
+.colaborador-benefits-section {
+    padding: 105px 8%;
+
+    background: var(--col-white);
+}
+
+.colaborador-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.colaborador-benefit-card {
+    padding: 30px 24px;
+
+    border: 1px solid var(--col-border);
+    border-radius: 16px;
+
+    background: var(--col-white);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.colaborador-benefit-card:hover {
+    transform: translateY(-7px);
+
+    border-color: #b8d3ef;
+
+    box-shadow: 0 16px 35px rgba(11, 31, 51, 0.08);
+}
+
+.colaborador-benefit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+
+    margin-bottom: 24px;
+
+    border-radius: 15px;
+
+    background: var(--col-primary-light);
+    color: var(--col-primary);
+
+    font-size: 21px;
+}
+
+.colaborador-benefit-card h3 {
+    margin-bottom: 12px;
+
+    color: var(--col-primary-dark);
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.colaborador-benefit-card p {
+    margin: 0;
+
+    color: var(--col-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ======================================================
+   SEÇÃO COMO FUNCIONA
+====================================================== */
+
+.colaborador-steps-section {
+    padding: 105px 8%;
+
+    background: var(--col-background);
+}
+
+.colaborador-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.colaborador-step {
+    position: relative;
+
+    padding: 35px 30px;
+
+    border: 1px solid var(--col-border);
+    border-radius: 17px;
+
+    background: var(--col-white);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.colaborador-step:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(11, 31, 51, 0.07);
+}
+
+.colaborador-step-number {
+    position: absolute;
+    top: 24px;
+    right: 25px;
+
+    color: #dce8f4;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.colaborador-step-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    margin-bottom: 27px;
+
+    border-radius: 16px;
+
+    background: var(--col-primary);
+    color: var(--col-white);
+
+    font-size: 23px;
+}
+
+.colaborador-step h3 {
+    margin-bottom: 12px;
+
+    color: var(--col-primary-dark);
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.colaborador-step p {
+    margin: 0;
+
+    color: var(--col-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ======================================================
+   CHAMADA FINAL
+====================================================== */
+
+.colaborador-cta {
+    padding: 85px 8%;
+
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(80, 147, 207, 0.25),
+            transparent 30%
+        ),
+        linear-gradient(
+            115deg,
+            #0b1f33,
+            #16497c
+        );
+
+    color: var(--col-white);
+}
+
+.colaborador-cta-content {
+    max-width: 900px;
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+.colaborador-cta-content > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 22px;
+
+    color: #9dceff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.colaborador-cta h2 {
+    max-width: 800px;
+    margin: 0 auto 20px;
+
+    color: var(--col-white);
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.colaborador-cta p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.colaborador-cta a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    min-height: 54px;
+    padding: 0 25px;
+
+    border-radius: 10px;
+
+    background: var(--col-white);
+    color: var(--col-primary-dark);
+
+    font-size: 14px;
+    font-weight: 750;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.colaborador-cta a:hover {
+    transform: translateY(-3px);
+
+    background: #eaf3ff;
+    color: var(--col-primary-dark);
+}
+
+/* ======================================================
+   RESPONSIVIDADE - TABLETS
+====================================================== */
+
+@media (max-width: 1050px) {
+
+    .colaborador-hero {
+        grid-template-columns: 1fr 0.7fr;
+        padding: 75px 6%;
+    }
+
+    .colaborador-hero h1 {
+        font-size: 48px;
+    }
+
+    .colaborador-icon-circle {
+        width: 230px;
+        height: 230px;
+    }
+
+    .colaborador-icon-circle i {
+        font-size: 100px;
+    }
+
+    .colaborador-benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ======================================================
+   RESPONSIVIDADE - CELULARES
+====================================================== */
+
+@media (max-width: 768px) {
+
+    .colaborador-hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+
+        padding: 75px 7% 55px;
+    }
+
+    .colaborador-hero h1 {
+        font-size: 43px;
+        letter-spacing: -1.7px;
+    }
+
+    .colaborador-hero-content > p {
+        font-size: 14px;
+    }
+
+    .colaborador-hero-icon {
+        min-height: 290px;
+        margin-top: 30px;
+    }
+
+    .colaborador-icon-circle {
+        width: 200px;
+        height: 200px;
+    }
+
+    .colaborador-icon-circle i {
+        font-size: 85px;
+    }
+
+    .floating-one {
+        top: 30px;
+        right: 20%;
+    }
+
+    .floating-two {
+        bottom: 35px;
+        left: 20%;
+    }
+
+    .colaborador-beneficios {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .colaborador-hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .btn-cadastrar-colaborador,
+    .btn-conhecer {
+        justify-content: center;
+    }
+
+    .colaborador-benefits-section,
+    .colaborador-steps-section {
+        padding: 75px 6%;
+    }
+
+    .colaborador-section-heading {
+        margin-bottom: 38px;
+    }
+
+    .colaborador-benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .colaborador-steps-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .colaborador-benefit-card,
+    .colaborador-step {
+        padding: 26px;
+    }
+
+    .colaborador-cta {
+        padding: 70px 7%;
+    }
+
+}
+
+/* ======================================================
+   RESPONSIVIDADE - CELULARES PEQUENOS
+====================================================== */
+
+@media (max-width: 420px) {
+
+    .colaborador-hero {
+        padding: 60px 22px 45px;
+    }
+
+    .colaborador-hero h1 {
+        font-size: 36px;
+    }
+
+    .colaborador-eyebrow {
+        font-size: 9px;
+    }
+
+    .colaborador-hero-content > p {
+        font-size: 13px;
+    }
+
+    .colaborador-benefit-card h3,
+    .colaborador-step h3 {
+        font-size: 16px;
+    }
+
+    .colaborador-section-heading h2 {
+        font-size: 29px;
+    }
+
+    .colaborador-cta h2 {
+        font-size: 30px;
+    }
+
+}

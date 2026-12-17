@@ -1,0 +1,916 @@
+
+:root {
+    --serv-azul: #16497c;
+    --serv-azul-escuro: #0b1f33;
+    --serv-azul-claro: #eaf2fa;
+    --serv-destaque: #d9a441;
+    --serv-fundo: #f4f7fb;
+    --serv-branco: #fff;
+    --serv-texto: #243447;
+    --serv-cinza: #718096;
+    --serv-borda: #e5eaf0;
+    --serv-sombra: 0 5px 20px rgba(11,31,51,.055);
+}
+
+body {
+    background: var(--serv-fundo);
+    font-family: 'Inter', sans-serif;
+    color: var(--serv-texto);
+}
+
+.pagina-servicos-colaborador {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+    min-width: 0;
+    padding: 30px 34px;
+    color: var(--serv-texto);
+    font-family: 'Inter', sans-serif;
+}
+
+.pagina-servicos-colaborador *,
+.pagina-servicos-colaborador *::before,
+.pagina-servicos-colaborador *::after {
+    box-sizing: border-box;
+}
+
+/* INTRODUÇÃO */
+
+.servicos-colab-introducao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 30px;
+    border: 1px solid var(--serv-borda);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: var(--serv-sombra);
+}
+
+.servicos-colab-etiqueta,
+.servicos-colab-subtitulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+    color: var(--serv-azul);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.servicos-colab-introducao h2 {
+    margin: 0 0 8px;
+    color: var(--serv-azul-escuro);
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -.4px;
+}
+
+.servicos-colab-introducao p {
+    max-width: 620px;
+    margin: 0;
+    color: var(--serv-cinza);
+    font-size: .86rem;
+    line-height: 1.6;
+}
+
+.btn-novo-servico,
+.btn-salvar-servico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 45px;
+    padding: 0 19px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--serv-azul);
+    color: #fff;
+    font-family: inherit;
+    font-size: .84rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.btn-novo-servico {
+    flex-shrink: 0;
+}
+
+.btn-novo-servico:hover,
+.btn-salvar-servico:hover {
+    background: var(--serv-azul-escuro);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 13px rgba(22,73,124,.15);
+}
+
+.btn-novo-servico:disabled,
+.btn-salvar-servico:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* FEEDBACK */
+
+.servicos-colab-feedback {
+    padding: 14px 17px;
+    margin-top: -10px;
+    border: 1px solid var(--serv-borda);
+    border-radius: 10px;
+    background: #fff;
+    font-size: .85rem;
+}
+
+.servicos-colab-feedback[hidden] {
+    display: none !important;
+}
+
+.servicos-colab-feedback.sucesso {
+    border-color: #b7e4cb;
+    background: #f0faf4;
+    color: #237347;
+}
+
+.servicos-colab-feedback.erro {
+    border-color: #f2c4c4;
+    background: #fff5f5;
+    color: #a83232;
+}
+
+/* RESUMO */
+
+.servicos-colab-resumo {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+}
+
+.servico-resumo-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    min-height: 112px;
+    padding: 21px 20px;
+    border: 1px solid var(--serv-borda);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: var(--serv-sombra);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.servico-resumo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(11,31,51,.09);
+}
+
+.servico-resumo-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    font-size: 1.1rem;
+}
+
+.servico-resumo-icone.total {
+    background: #eaf2fa;
+    color: #16497c;
+}
+
+.servico-resumo-icone.ativo {
+    background: #e8f7ef;
+    color: #27935a;
+}
+
+.servico-resumo-icone.inativo {
+    background: #fff5df;
+    color: #c18b22;
+}
+
+.servico-resumo-card > div:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.servico-resumo-card span {
+    margin-bottom: 5px;
+    color: var(--serv-cinza);
+    font-size: .76rem;
+    font-weight: 500;
+}
+
+.servico-resumo-card strong {
+    color: var(--serv-azul-escuro);
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* FORMULÁRIO E LISTAGEM */
+
+.servico-formulario-card,
+.servicos-colab-listagem {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid var(--serv-borda);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: var(--serv-sombra);
+}
+
+.servico-formulario-card[hidden],
+[hidden] {
+    display: none !important;
+}
+
+.servico-formulario-cabecalho,
+.servicos-colab-listagem-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 23px;
+}
+
+.servico-formulario-cabecalho h3,
+.servicos-colab-listagem-cabecalho h3 {
+    margin: 0 0 6px;
+    color: var(--serv-azul-escuro);
+    font-size: 1.08rem;
+    font-weight: 700;
+}
+
+.servico-formulario-cabecalho p,
+.servicos-colab-listagem-cabecalho p {
+    margin: 0;
+    color: var(--serv-cinza);
+    font-size: .79rem;
+    line-height: 1.5;
+}
+
+.servicos-colab-subtitulo {
+    margin-bottom: 7px;
+}
+
+.btn-fechar-formulario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 37px;
+    height: 37px;
+    border: 1px solid var(--serv-borda);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--serv-cinza);
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-fechar-formulario:hover {
+    background: var(--serv-fundo);
+    color: var(--serv-azul-escuro);
+}
+
+#formServico {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.servico-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 19px;
+}
+
+.servico-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.servico-campo-completo {
+    grid-column: 1 / -1;
+}
+
+.servico-campo label,
+.servico-filtro-campo label {
+    color: var(--serv-azul-escuro);
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.servico-campo input,
+.servico-campo select,
+.servico-campo textarea,
+.servico-filtro-campo input,
+.servico-filtro-campo select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: var(--serv-texto);
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 400;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.servico-campo textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.55;
+}
+
+.servico-campo input:focus,
+.servico-campo select:focus,
+.servico-campo textarea:focus,
+.servico-filtro-campo input:focus,
+.servico-filtro-campo select:focus {
+    border-color: var(--serv-azul);
+    box-shadow: 0 0 0 3px rgba(22,73,124,.09);
+}
+
+.servico-campo input::placeholder,
+.servico-campo textarea::placeholder,
+.servico-filtro-campo input::placeholder {
+    color: #a0aab7;
+}
+
+.servico-campo .campo-invalido {
+    border-color: #dc5555;
+    box-shadow: 0 0 0 3px rgba(220,85,85,.08);
+}
+
+.servico-erro {
+    color: #c0392b;
+    font-size: .76rem;
+}
+
+.servico-contador {
+    display: flex;
+    justify-content: flex-end;
+    color: var(--serv-cinza);
+    font-size: .73rem;
+}
+
+.servico-input-moeda {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    overflow: hidden;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.servico-input-moeda:focus-within {
+    border-color: var(--serv-azul);
+    box-shadow: 0 0 0 3px rgba(22,73,124,.09);
+}
+
+.servico-input-moeda > span {
+    padding: 0 13px;
+    color: var(--serv-cinza);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.servico-input-moeda input {
+    min-height: 42px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none !important;
+}
+
+.servico-campo small {
+    color: var(--serv-cinza);
+    font-size: .76rem;
+}
+
+.servico-formulario-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 11px;
+    padding-top: 5px;
+}
+
+.btn-cancelar-servico {
+    min-height: 44px;
+    padding: 0 19px;
+    border: 1px solid var(--serv-borda);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--serv-texto);
+    font-family: inherit;
+    font-size: .84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-cancelar-servico:hover {
+    background: var(--serv-fundo);
+}
+
+/* CABEÇALHO DA LISTAGEM */
+
+.servicos-colab-listagem-cabecalho {
+    margin-bottom: 22px;
+}
+
+.btn-atualizar-servicos {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 15px;
+    border: 1px solid var(--serv-borda);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--serv-azul);
+    font-family: inherit;
+    font-size: .8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-atualizar-servicos:hover {
+    border-color: #bfd0e1;
+    background: var(--serv-azul-claro);
+}
+
+/* FILTROS */
+
+.servicos-colab-filtros {
+    display: grid;
+    grid-template-columns: minmax(140px,.8fr) minmax(180px,1fr) minmax(220px,1.7fr);
+    gap: 14px;
+    margin-bottom: 20px;
+    padding: 17px;
+    border: 1px solid #edf0f4;
+    border-radius: 11px;
+    background: #f9fafc;
+}
+
+.servico-filtro-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.servico-filtro-campo label {
+    font-size: .77rem;
+}
+
+.servico-filtro-campo input,
+.servico-filtro-campo select {
+    min-height: 42px;
+    padding: 9px 11px;
+    font-size: .81rem;
+}
+
+.servico-campo-busca {
+    position: relative;
+}
+
+.servico-campo-busca i {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    color: #94a3b3;
+    font-size: .82rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.servico-campo-busca input {
+    padding-left: 36px;
+}
+
+.servicos-colab-resultados-cabecalho {
+    margin-bottom: 13px;
+    color: var(--serv-cinza);
+    font-size: .79rem;
+}
+
+/* CARDS DE SERVIÇOS */
+
+.servicos-colab-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.servico-colab-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    min-width: 0;
+    padding: 19px 20px;
+    border: 1px solid var(--serv-borda);
+    border-radius: 12px;
+    background: #fff;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+
+.servico-colab-item:hover {
+    transform: translateY(-2px);
+    border-color: #c9d9e9;
+    box-shadow: 0 6px 17px rgba(11,31,51,.06);
+}
+
+.servico-colab-dados {
+    flex: 1;
+    min-width: 0;
+}
+
+.servico-colab-cabecalho {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 9px;
+}
+
+.servico-colab-cabecalho h3 {
+    margin: 0;
+    color: var(--serv-azul-escuro);
+    font-size: .94rem;
+    font-weight: 700;
+}
+
+.servico-colab-dados p {
+    margin: 0 0 12px;
+    color: var(--serv-cinza);
+    font-size: .81rem;
+    line-height: 1.6;
+}
+
+.servico-colab-metadados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--serv-cinza);
+    font-size: .76rem;
+}
+
+.servico-colab-metadados span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.servico-colab-metadados i {
+    color: var(--serv-azul);
+}
+
+.servico-colab-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #e8f7ef;
+    color: #237347;
+    font-size: .68rem;
+    font-weight: 650;
+}
+
+.servico-colab-status.inativo {
+    background: #fff5df;
+    color: #a87818;
+}
+
+.servico-colab-acoes {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.btn-servico-acao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--serv-borda);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--serv-texto);
+    font-family: inherit;
+    font-size: .77rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-editar-servico:hover {
+    border-color: var(--serv-azul);
+    background: var(--serv-azul-claro);
+    color: var(--serv-azul);
+}
+
+.btn-alternar-servico:hover {
+    border-color: var(--serv-destaque);
+    background: #fff8e9;
+    color: #9a6b16;
+}
+
+/* ESTADOS DA LISTAGEM */
+
+.servicos-colab-carregando,
+.lista-servicos-vazia,
+.lista-servicos-carregando,
+.lista-servicos-erro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    min-height: 145px;
+    padding: 30px 20px;
+    border: 1px dashed var(--serv-borda);
+    border-radius: 10px;
+    background: #fafbfd;
+    color: var(--serv-cinza);
+    font-size: .83rem;
+    text-align: center;
+}
+
+.servicos-colab-carregando i {
+    color: var(--serv-azul);
+}
+
+.lista-servicos-vazia {
+    flex-direction: column;
+}
+
+.lista-servicos-vazia i {
+    color: #a8b8c9;
+    font-size: 1.8rem;
+}
+
+/* MODAL */
+
+#modalConfirmarServico .modal-content {
+    overflow: hidden;
+    border: 1px solid var(--serv-borda);
+    border-radius: 14px;
+    box-shadow: 0 15px 45px rgba(11,31,51,.14);
+    font-family: 'Inter',sans-serif;
+}
+
+#modalConfirmarServico .modal-header {
+    padding: 19px 22px;
+    border-bottom: 1px solid var(--serv-borda);
+}
+
+#modalConfirmarServico .modal-title {
+    color: var(--serv-azul-escuro);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+#modalConfirmarServico .modal-body {
+    padding: 22px;
+    color: var(--serv-texto);
+    font-size: .87rem;
+    line-height: 1.6;
+}
+
+#modalConfirmarServico .modal-footer {
+    gap: 9px;
+    padding: 15px 22px;
+    border-top: 1px solid var(--serv-borda);
+}
+
+.btn-modal-cancelar,
+.btn-modal-confirmar {
+    min-height: 39px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: .8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-modal-cancelar {
+    border: 1px solid var(--serv-borda);
+    background: #fff;
+    color: var(--serv-texto);
+}
+
+.btn-modal-cancelar:hover {
+    background: var(--serv-fundo);
+}
+
+.btn-modal-confirmar {
+    border: 0;
+    background: var(--serv-azul);
+    color: #fff;
+}
+
+.btn-modal-confirmar:hover {
+    background: var(--serv-azul-escuro);
+}
+
+/* RODAPÉ */
+
+.pagina-servicos-colaborador .painel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 0 5px;
+    border-top: 1px solid var(--serv-borda);
+    color: var(--serv-cinza);
+    font-size: .72rem;
+}
+
+.pagina-servicos-colaborador .painel-footer div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.pagina-servicos-colaborador .painel-footer a {
+    color: var(--serv-cinza);
+    text-decoration: none;
+    transition: color .2s;
+}
+
+.pagina-servicos-colaborador .painel-footer a:hover {
+    color: var(--serv-azul);
+}
+
+/* SIDEBAR: utiliza o padrão compartilhado em sidebar-colaborador.css */
+
+/* FONTE CONSISTENTE */
+
+.pagina-servicos-colaborador button,
+.pagina-servicos-colaborador input,
+.pagina-servicos-colaborador select,
+.pagina-servicos-colaborador textarea,
+#headerNav .sidebar-footer button {
+    font-family: 'Inter',sans-serif;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1200px) {
+    .pagina-servicos-colaborador {
+        padding: 27px 25px;
+    }
+
+    .servicos-colab-filtros {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .servico-filtro-campo:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 900px) {
+    .servico-colab-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .servico-colab-acoes {
+        width: 100%;
+    }
+
+    .servico-colab-acoes button {
+        flex: 1;
+    }
+}
+
+@media (max-width: 650px) {
+    .pagina-servicos-colaborador {
+        gap: 20px;
+        padding: 22px 17px;
+    }
+
+    .servicos-colab-introducao {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 23px 21px;
+    }
+
+    .servicos-colab-introducao h2 {
+        font-size: 1.4rem;
+    }
+
+    .servicos-colab-introducao p {
+        font-size: .82rem;
+    }
+
+    .btn-novo-servico {
+        width: 100%;
+    }
+
+    .servicos-colab-resumo {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .servico-resumo-card {
+        min-height: 90px;
+        padding: 16px;
+    }
+
+    .servico-resumo-icone {
+        width: 43px;
+        height: 43px;
+    }
+
+    .servico-form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .servico-campo-completo {
+        grid-column: auto;
+    }
+
+    .servico-formulario-card,
+    .servicos-colab-listagem {
+        padding: 20px 17px;
+    }
+
+    .servicos-colab-filtros {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+
+    .servico-filtro-campo:last-child {
+        grid-column: auto;
+    }
+
+    .servico-formulario-acoes {
+        flex-direction: column-reverse;
+    }
+
+    .servico-formulario-acoes button {
+        width: 100%;
+    }
+
+    .pagina-servicos-colaborador .painel-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px 0 5px;
+    }
+}
+
+@media (max-width: 420px) {
+    .servicos-colab-listagem-cabecalho,
+    .servico-formulario-cabecalho {
+        align-items: flex-start;
+    }
+
+    .servicos-colab-listagem-cabecalho {
+        flex-direction: column;
+    }
+
+    .btn-atualizar-servicos {
+        width: 100%;
+    }
+
+    .servico-colab-metadados {
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .servico-colab-acoes {
+        flex-direction: column;
+    }
+
+    .servico-colab-acoes button {
+        width: 100%;
+    }
+}
