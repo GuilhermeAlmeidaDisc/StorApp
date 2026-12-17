@@ -766,49 +766,7 @@ body {
     color: var(--serv-azul);
 }
 
-/* SIDEBAR E BOTÃO SAIR */
-
-#headerNav .sidebar-footer {
-    margin-top: auto;
-    padding: 18px 16px 22px;
-    border-top: 1px solid rgba(255,255,255,.10);
-}
-
-#headerNav .sidebar-footer .btn-sair {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 11px !important;
-    width: 100% !important;
-    min-height: 46px !important;
-    padding: 0 15px !important;
-    border: 1px solid rgba(255,110,110,.20) !important;
-    border-radius: 10px !important;
-    background: rgba(220,65,65,.09) !important;
-    color: #ffaaaa !important;
-    font-family: 'Inter',sans-serif !important;
-    font-size: .85rem !important;
-    font-weight: 600 !important;
-    box-shadow: none !important;
-    cursor: pointer;
-    transition: .2s ease;
-}
-
-#headerNav .sidebar-footer .btn-sair i {
-    color: #ffaaaa !important;
-    font-size: .95rem !important;
-}
-
-#headerNav .sidebar-footer .btn-sair:hover {
-    border-color: rgba(255,110,110,.35) !important;
-    background: rgba(220,65,65,.17) !important;
-    color: #fff !important;
-}
-
-#headerNav .sidebar-footer .btn-sair:focus-visible {
-    outline: 2px solid var(--serv-destaque);
-    outline-offset: 3px;
-}
+/* SIDEBAR: utiliza o padrão compartilhado em sidebar-colaborador.css */
 
 /* FONTE CONSISTENTE */
 
@@ -926,10 +884,6 @@ body {
         align-items: flex-start;
         flex-direction: column;
         padding: 18px 0 5px;
-    }
-
-    #headerNav .sidebar-footer {
-        padding: 14px 16px 18px;
     }
 }
 
