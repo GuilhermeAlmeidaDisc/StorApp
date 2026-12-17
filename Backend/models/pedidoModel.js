@@ -101,10 +101,18 @@ async function buscarPorIdDoColaborador(pedidoId, colaboradorId) {
             u.email AS email_cliente,
             s.titulo AS titulo_servico,
             s.tipo_preco AS tipo_preco,
-            s.preco AS preco_servico
+            s.preco AS preco_servico,
+            e.cep AS cep,
+            e.rua AS rua,
+            e.numero AS numero,
+            e.complemento AS complemento,
+            e.bairro AS bairro,
+            e.cidade AS cidade,
+            e.uf AS uf
          FROM pedidos p
          INNER JOIN usuarios u ON u.id = p.cliente_id
          INNER JOIN servicos s ON s.id = p.servico_id
+         LEFT JOIN enderecos e ON e.id = p.endereco_id
          WHERE p.id = ?
          AND p.colaborador_id = ?`,
         [pedidoId, colaboradorId]
@@ -141,10 +149,18 @@ async function listarPorColaborador(colaboradorId) {
             u.nome AS nome_cliente,
             s.titulo AS titulo_servico,
             s.tipo_preco AS tipo_preco,
-            s.preco AS preco_servico
+            s.preco AS preco_servico,
+            e.cep AS cep,
+            e.rua AS rua,
+            e.numero AS numero,
+            e.complemento AS complemento,
+            e.bairro AS bairro,
+            e.cidade AS cidade,
+            e.uf AS uf
          FROM pedidos p
          INNER JOIN usuarios u ON u.id = p.cliente_id
          INNER JOIN servicos s ON s.id = p.servico_id
+         LEFT JOIN enderecos e ON e.id = p.endereco_id
          WHERE p.colaborador_id = ?
          ORDER BY p.criado_em DESC`,
         [colaboradorId]
