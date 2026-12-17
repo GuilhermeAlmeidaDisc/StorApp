@@ -770,3 +770,135 @@
     }
 
 }
+
+
+/* =====================================================
+   CARDS DE ENDEREÇO — ACABAMENTO VISUAL
+===================================================== */
+
+.endereco-card {
+    position: relative;
+    overflow: hidden;
+    padding: 22px;
+    border: 1px solid #e3eaf1;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #fff 0%, #fbfdff 100%);
+    box-shadow: 0 5px 18px rgba(11, 31, 51, 0.045);
+}
+
+.endereco-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: linear-gradient(180deg, #245b8f, #d9a441);
+    opacity: .9;
+}
+
+.endereco-card:hover {
+    transform: translateY(-3px);
+    border-color: #cbdbea;
+    box-shadow: 0 14px 30px rgba(11, 31, 51, .09);
+}
+
+.endereco-card-topo {
+    margin-bottom: 17px;
+}
+
+.endereco-card-identificacao {
+    gap: 12px;
+}
+
+.endereco-card-icone {
+    width: 45px;
+    height: 45px;
+    border: 1px solid #dce8f4;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #edf5fc, #e3eef8);
+    color: #16497c;
+    font-size: 17px;
+}
+
+.endereco-card-identificacao h4 {
+    font-size: 13px;
+    letter-spacing: -.1px;
+}
+
+.endereco-card-identificacao span {
+    font-size: 10px;
+}
+
+.endereco-card-acoes {
+    gap: 7px;
+}
+
+.btn-editar-endereco,
+.btn-remover-endereco {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.endereco-card-corpo {
+    display: grid;
+    gap: 8px;
+    padding-top: 16px;
+}
+
+.endereco-card-corpo p {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #647487;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.endereco-card-corpo p i {
+    width: 13px;
+    margin-top: 2px;
+    color: #8a9db1;
+    text-align: center;
+    font-size: 10px;
+}
+
+.endereco-card-corpo .endereco-linha-principal {
+    display: block;
+    margin-bottom: 2px;
+    color: #0b1f33;
+    font-size: 14px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.endereco-card-rodape {
+    margin-top: 17px;
+    padding-top: 13px;
+    color: #718096;
+    font-size: 10px;
+}
+
+.endereco-card-rodape i {
+    color: #245b8f;
+}
+
+@media (max-width: 560px) {
+    .endereco-card {
+        padding: 18px 16px 18px 19px;
+    }
+
+    .endereco-card-topo {
+        align-items: flex-start;
+    }
+
+    .endereco-card-acoes {
+        gap: 5px;
+    }
+
+    .btn-editar-endereco,
+    .btn-remover-endereco {
+        width: 32px;
+        height: 32px;
+    }
+}
