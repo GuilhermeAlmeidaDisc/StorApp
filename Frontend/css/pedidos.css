@@ -577,3 +577,157 @@
         padding-left: 14px;
     }
 }
+
+
+/* Ações disponíveis após a conclusão do serviço */
+.pedido-item-acoes-concluido {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e8edf2;
+}
+
+.btn-pedido-acao.avaliar,
+.btn-pedido-acao.favoritar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #d7e1eb;
+    background: #f7f9fc;
+    color: #16497c;
+}
+
+.btn-pedido-acao.avaliar:hover,
+.btn-pedido-acao.favoritar:hover {
+    border-color: #16497c;
+    background: #edf4fb;
+}
+
+.pedido-acao-concluida {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #526273;
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.pedido-acao-concluida.avaliado i {
+    color: #d9a441;
+}
+
+.pedido-acao-concluida.favoritado i {
+    color: #d34d62;
+}
+
+.modal-avaliacao-pedido {
+    width: min(92vw, 480px);
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(11, 31, 51, .25);
+}
+
+.modal-avaliacao-pedido::backdrop {
+    background: rgba(7, 20, 34, .62);
+}
+
+.form-avaliacao-pedido {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 30px;
+}
+
+.form-avaliacao-pedido h2 {
+    margin: 0;
+    color: #0b1f33;
+    font-size: 1.45rem;
+}
+
+.form-avaliacao-pedido p {
+    margin: 0 0 8px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.form-avaliacao-pedido label {
+    color: #24384d;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.form-avaliacao-pedido select,
+.form-avaliacao-pedido textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d7e1eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #24384d;
+    font: inherit;
+}
+
+.form-avaliacao-pedido textarea {
+    resize: vertical;
+}
+
+.avaliacao-etiqueta {
+    color: #b08022;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.fechar-modal-avaliacao {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: 0;
+    background: transparent;
+    color: #64748b;
+    font-size: 1.7rem;
+    cursor: pointer;
+}
+
+.btn-enviar-avaliacao {
+    margin-top: 8px;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #16497c;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-enviar-avaliacao:hover {
+    background: #0b1f33;
+}
+
+.btn-enviar-avaliacao:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+
+@media (max-width: 576px) {
+    .pedido-item-acoes-concluido {
+        flex-direction: column;
+    }
+
+    .pedido-item-acoes-concluido .btn-pedido-acao,
+    .pedido-item-acoes-concluido .pedido-acao-concluida {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .form-avaliacao-pedido {
+        padding: 26px 20px;
+    }
+}
