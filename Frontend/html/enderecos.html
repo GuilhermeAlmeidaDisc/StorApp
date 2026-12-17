@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StorAPP | Meus endereços</title>
+
+    <meta name="description"
+        content="Gerencie os endereços cadastrados na sua conta StorAPP.">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/painel-cliente.css">
+    <link rel="stylesheet" href="../css/enderecos.css">
+    <link rel="stylesheet" href="../css/responsividade.css">
+    <link rel="stylesheet" href="../css/painel-cliente-layout.css">
+</head>
+
+<body>
+
+    <div class="painel-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="painel-cliente.html">
+                    <span class="logo-texto">Stor<span>APP</span></span>
+                </a>
+            
+                <button type="button" class="btn-fechar-sidebar" id="btnFecharSidebar" aria-label="Fechar menu"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="sidebar-perfil">
+
+                <div class="perfil-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="perfil-info">
+                    <strong id="nomeClienteSidebar">Carregando...</strong>
+                    <span>Cliente</span>
+                </div>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <span class="nav-titulo">MENU PRINCIPAL</span>
+
+                <a href="painel-cliente.html" class="nav-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Visão geral</span>
+                </a>
+
+                <a href="servicos.html" class="nav-link">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Encontrar profissionais</span>
+                </a>
+
+                <a href="pedidos.html" class="nav-link">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>Meus pedidos</span>
+                </a>
+
+                <a href="favoritos.html" class="nav-link">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Favoritos</span>
+                </a>
+
+                <a href="mensagens.html" class="nav-link">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Mensagens</span>
+                </a>
+
+                <span class="nav-titulo nav-titulo-conta">MINHA CONTA</span>
+
+                <a href="perfil-cliente.html" class="nav-link">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>Meu perfil</span>
+                </a>
+
+                <a href="enderecos.html" class="nav-link active">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Meus endereços</span>
+                </a>
+
+                <a href="pagamentos.html" class="nav-link">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span>Pagamentos</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" class="btn-sair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sair da conta</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <main class="painel-conteudo">
+
+            <!-- TOPBAR -->
+
+            <header class="painel-topbar">
+
+                <div class="topbar-esquerda">
+
+                    <button type="button"
+                        class="btn-menu-mobile"
+                        id="btnMenuMobile"
+                        aria-label="Abrir menu" aria-expanded="false">
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+                    <div class="topbar-titulo">
+                        <h1>Meus endereços</h1>
+                        <p>Gerencie os locais onde deseja receber atendimento.</p>
+                    </div>
+
+                </div>
+
+                <div class="topbar-direita">
+
+                    <div class="notificacoes-wrapper">
+
+                        <button type="button"
+                            class="btn-notificacoes"
+                            id="btnNotificacoes"
+                            aria-label="Notificações"
+                            aria-expanded="false">
+
+                            <i class="fa-regular fa-bell"></i>
+
+                            <span id="indicadorNotificacoes"
+                                class="indicador-notificacoes"
+                                style="display: none;">
+                                0
+                            </span>
+
+                        </button>
+
+                        <div class="notificacoes-painel"
+                            id="painelNotificacoes"
+                            hidden>
+
+                            <div class="notificacoes-cabecalho">
+
+                                <div>
+                                    <h3>Notificações</h3>
+                                    <span id="totalNotificacoes">0 não lidas</span>
+                                </div>
+
+                                <button type="button" id="btnMarcarTodasLidas">
+                                    Marcar todas como lidas
+                                </button>
+
+                            </div>
+
+                            <div class="notificacoes-lista" id="listaNotificacoes">
+
+                                <div class="notificacoes-vazio">
+                                    <i class="fa-regular fa-bell-slash"></i>
+                                    <p>Carregando notificações...</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="topbar-usuario">
+
+                        <div class="topbar-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <span id="nomeClienteHeader">Cliente</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- PÁGINA DE ENDEREÇOS -->
+
+            <section class="pagina-enderecos">
+
+                <!-- INTRODUÇÃO -->
+
+                <div class="enderecos-introducao">
+
+                    <div>
+                        <span class="enderecos-etiqueta">
+                            <i class="fa-solid fa-location-dot"></i>
+                            MINHA CONTA
+                        </span>
+
+                        <h2>Seus endereços</h2>
+
+                        <p>
+                            Cadastre e organize os locais onde os profissionais
+                            poderão realizar seus serviços.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                        class="btn-adicionar-endereco"
+                        id="btnNovoEndereco">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Adicionar endereço
+
+                    </button>
+
+                </div>
+
+                <!-- FEEDBACK -->
+
+                <div id="mensagemFeedback"
+                    class="enderecos-feedback"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <!-- FORMULÁRIO -->
+
+                <section class="endereco-formulario-card"
+                    id="cardFormularioEndereco"
+                    hidden>
+
+                    <div class="endereco-formulario-cabecalho">
+
+                        <div>
+                            <span class="endereco-formulario-etiqueta">
+                                CADASTRO DE ENDEREÇO
+                            </span>
+
+                            <h3 id="tituloFormularioEndereco">
+                                Adicionar novo endereço
+                            </h3>
+
+                            <p>
+                                Preencha os dados do local onde deseja receber atendimento.
+                            </p>
+                        </div>
+
+                        <button type="button"
+                            class="btn-fechar-formulario"
+                            id="btnFecharFormulario"
+                            aria-label="Fechar formulário">
+
+                            <i class="fa-solid fa-xmark"></i>
+
+                        </button>
+
+                    </div>
+
+                    <form id="formEndereco" novalidate>
+
+                        <div class="endereco-formulario-grid">
+
+                            <!-- CEP -->
+
+                            <div class="endereco-campo">
+                                <label for="cep">CEP</label>
+
+                                <div class="endereco-input-wrapper">
+                                    <i class="fa-solid fa-envelopes-bulk"></i>
+
+                                    <input type="text"
+                                        id="cep"
+                                        name="cep"
+                                        placeholder="00000-000"
+                                        maxlength="9"
+                                        inputmode="numeric"
+                                        autocomplete="postal-code"
+                                        required>
+                                </div>
+
+                                <small class="endereco-erro" id="erroCep"></small>
+                            </div>
+
+                            <!-- RUA -->
+
+                            <div class="endereco-campo endereco-campo-largo">
+                                <label for="rua">Rua / Logradouro</label>
+
+                                <div class="endereco-input-wrapper">
+                                    <i class="fa-solid fa-road"></i>
+
+                                    <input type="text"
+                                        id="rua"
+                                        name="rua"
+                                        placeholder="Nome da rua ou avenida"
+                                        maxlength="150"
+                                        autocomplete="address-line1"
+                                        required>
+                                </div>
+
+                                <small class="endereco-erro" id="erroRua"></small>
+                            </div>
+
+                            <!-- NÚMERO -->
+
+                            <div class="endereco-campo">
+                                <label for="numero">Número</label>
+
+                                <div class="endereco-input-wrapper">
+                                    <i class="fa-solid fa-hashtag"></i>
+
+                                    <input type="text"
+                                        id="numero"
+                                        name="numero"
+                                        placeholder="Número"
+                                        maxlength="10"
+                                        required>
+                                </div>
+
+                                <small class="endereco-erro" id="erroNumero"></small>
+                            </div>
+
+                            <!-- COMPLEMENTO -->
+
+                            <div class="endereco-campo">
+                                <label for="complemento">
+                                    Complemento
+                                    <span>(opcional)</span>
+                                </label>
+
+                                <div class="endereco-input-wrapper">
+                                    <i class="fa-solid fa-building"></i>
+
+                                    <input type="text"
+                                        id="complemento"
+                                        name="complemento"
+                                        placeholder="Apartamento, bloco, casa..."
+                                        maxlength="80">
+                                </div>
+
+                                <small class="endereco-erro" id="erroComplemento"></small>
+                            </div>
+
+                            <!-- BAIRRO -->
+
+                            <div class="endereco-campo">
+                                <label for="bairro">
+                                    Bairro
+                                    <span>(opcional)</span>
+                                </label>
+
+                                <div class="endereco-input-wrapper">
+                                    <i class="fa-solid fa-map"></i>
+
+                                    <input type="text"
+                                        id="bairro"
+                                        name="bairro"
+                                        placeholder="Nome do bairro"
+                                        maxlength="80"
+                                        autocomplete="address-level3">
+                                </div>
+
+                                <small class="endereco-erro" id="erroBairro"></small>
+                            </div>
+
+                            <!-- CIDADE -->
+
+                            <div class="endereco-campo">
+                                <label for="cidade">Cidade</label>
+
+                                <div class="endereco-input-wrapper">
+                                    <i class="fa-solid fa-city"></i>
+
+                                    <input type="text"
+                                        id="cidade"
+                                        name="cidade"
+                                        placeholder="Sua cidade"
+                                        maxlength="80"
+                                        autocomplete="address-level2"
+                                        required>
+                                </div>
+
+                                <small class="endereco-erro" id="erroCidade"></small>
+                            </div>
+
+                            <!-- UF -->
+
+                            <div class="endereco-campo endereco-campo-uf">
+                                <label for="uf">Estado (UF)</label>
+
+                                <div class="endereco-input-wrapper">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+
+                                    <input type="text"
+                                        id="uf"
+                                        name="uf"
+                                        placeholder="SP"
+                                        maxlength="2"
+                                        autocomplete="address-level1"
+                                        required>
+                                </div>
+
+                                <small class="endereco-erro" id="erroUf"></small>
+                            </div>
+
+                        </div>
+
+                        <!-- LOCALIZAÇÃO -->
+
+                        <div class="endereco-localizacao">
+
+                            <div class="endereco-localizacao-icone">
+                                <i class="fa-solid fa-crosshairs"></i>
+                            </div>
+
+                            <div class="endereco-localizacao-texto">
+                                <strong>Localização do endereço</strong>
+
+                                <p>
+                                    Permita que o navegador obtenha sua localização
+                                    para melhorar a busca por profissionais próximos.
+                                </p>
+                            </div>
+
+                            <button type="button"
+                                id="btnObterLocalizacao"
+                                class="btn-obter-localizacao">
+
+                                <i class="fa-solid fa-location-crosshairs"></i>
+                                Usar minha localização
+
+                            </button>
+
+                        </div>
+
+                        <input type="hidden" id="latitude" name="latitude">
+                        <input type="hidden" id="longitude" name="longitude">
+
+                        <div class="endereco-formulario-acoes">
+
+                            <button type="button"
+                                class="btn-endereco-cancelar"
+                                id="btnCancelarEndereco">
+
+                                Cancelar
+
+                            </button>
+
+                            <button type="submit"
+                                class="btn-endereco-salvar"
+                                id="btnSalvarEndereco">
+
+                                <i class="fa-solid fa-check"></i>
+                                Salvar endereço
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- CABEÇALHO DA LISTA -->
+
+                <div class="enderecos-lista-cabecalho">
+
+                    <div>
+                        <h3>Endereços cadastrados</h3>
+                        <p>Gerencie os locais salvos na sua conta.</p>
+                    </div>
+
+                    <span class="enderecos-contador" id="contadorEnderecos">
+                        0 endereços
+                    </span>
+
+                </div>
+
+                <!-- LISTA DE ENDEREÇOS -->
+
+                <div class="enderecos-lista" id="listaEnderecos">
+
+                    <div class="enderecos-carregando">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <p>Carregando seus endereços...</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+
+            <footer class="painel-footer">
+
+                <p>
+                    &copy; 2026 StorAPP. Todos os direitos reservados.
+                </p>
+
+                <div>
+                    <a href="termosUso.html">Termos de uso</a>
+                    <a href="seguranca.html">Privacidade e segurança</a>
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- SCRIPTS -->
+
+    <script src="../js/config.js" defer></script>
+
+    <script src="../js/fetch/painelClienteFetch.js" defer></script>
+    <script src="../js/fetch/enderecosFetch.js" defer></script>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="../js/view/clienteLayout.js" defer></script>
+    <script src="../js/view/enderecos.js" defer></script>
+
+</body>
+
+</html>

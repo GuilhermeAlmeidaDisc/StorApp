@@ -1,0 +1,177 @@
+/* STORAPP — SIDEBAR PADRONIZADA DO COLABORADOR */
+.sidebar {
+    width: 265px;
+    padding: 24px 16px 18px;
+    background: #0b1f33;
+    color: #fff;
+    scrollbar-width: thin;
+    scrollbar-color: #34506c transparent;
+}
+.sidebar-logo {
+    min-height: 54px;
+    padding: 0 8px 20px;
+    border-bottom-color: rgba(255,255,255,.10);
+}
+.sidebar-logo a {
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+.sidebar-logo .logo-texto > span { color: #d9a441; }
+.sidebar-perfil {
+    margin: 20px 0 24px;
+    padding: 13px 11px;
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 12px;
+    background: rgba(255,255,255,.06);
+}
+.sidebar-perfil .perfil-avatar {
+    width: 42px;
+    height: 42px;
+    background: #eaf2fa;
+    color: #16497c;
+}
+.sidebar-perfil .perfil-info strong {
+    max-width: 155px;
+    font-size: 12px;
+    font-weight: 650;
+}
+.sidebar-perfil .perfil-info span {
+    color: #aebdce;
+    font-size: 11px;
+}
+.sidebar-nav { gap: 5px; }
+.sidebar-nav .nav-titulo {
+    margin: 0 10px 8px;
+    color: #91a4b9;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.15px;
+}
+.sidebar-nav .nav-titulo-conta { margin-top: 23px; }
+.sidebar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #c5d1df;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.35;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.sidebar-nav .nav-link i {
+    width: 19px;
+    flex: 0 0 19px;
+    font-size: 14px;
+    text-align: center;
+}
+.sidebar-nav .nav-link:hover {
+    border-color: rgba(255,255,255,.07);
+    background: rgba(255,255,255,.07);
+    color: #fff;
+}
+.sidebar-nav .nav-link.active,
+.sidebar-nav .nav-link[aria-current="page"] {
+    border-color: rgba(217,164,65,.20);
+    background: #16497c;
+    color: #fff;
+    font-weight: 700;
+}
+.sidebar-footer {
+    margin-top: auto;
+    padding: 17px 4px 2px;
+    border-top: 1px solid rgba(255,255,255,.10);
+}
+.sidebar-footer .btn-sair {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 11px;
+    width: 100%;
+    min-height: 45px;
+    padding: 0 13px;
+    border: 1px solid rgba(255,110,110,.20);
+    border-radius: 9px;
+    background: rgba(220,65,65,.10);
+    color: #ffaaaa;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 650;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.sidebar-footer .btn-sair i { width: 19px; color: #ff8888; text-align: center; }
+.sidebar-footer .btn-sair:hover {
+    border-color: rgba(255,110,110,.40);
+    background: #b83232;
+    color: #fff;
+}
+.sidebar-footer .btn-sair:hover i { color: #fff; }
+.sidebar .btn-fechar-sidebar { border-radius: 9px; }
+.sidebar .btn-fechar-sidebar:focus-visible,
+.sidebar-nav .nav-link:focus-visible,
+.sidebar-footer .btn-sair:focus-visible {
+    outline: 2px solid #d9a441;
+    outline-offset: 2px;
+}
+@media (max-width: 991px) {
+    .sidebar { width: min(285px, 85vw); padding: 22px 16px 18px; }
+    .sidebar-footer { padding-top: 14px; }
+}
+
+/* Neutraliza regras antigas com maior especificidade em algumas páginas. */
+#sidebar .sidebar-footer .btn-sair,
+#headerNav .sidebar-footer .btn-sair {
+    justify-content: flex-start !important;
+    min-height: 45px !important;
+    padding: 0 13px !important;
+    border-radius: 9px !important;
+    font-size: 12.5px !important;
+    font-weight: 650 !important;
+    background: rgba(220,65,65,.10) !important;
+    color: #ffaaaa !important;
+}
+#sidebar .sidebar-footer .btn-sair i,
+#headerNav .sidebar-footer .btn-sair i {
+    color: #ff8888 !important;
+    font-size: 14px !important;
+}
+#sidebar .sidebar-footer .btn-sair:hover,
+#headerNav .sidebar-footer .btn-sair:hover {
+    background: #b83232 !important;
+    border-color: rgba(255,110,110,.40) !important;
+    color: #fff !important;
+}
+#sidebar .sidebar-footer .btn-sair:hover i,
+#headerNav .sidebar-footer .btn-sair:hover i { color: #fff !important; }
+
+
+/* PADRÃO ÚNICO DO RODAPÉ DA SIDEBAR */
+.sidebar { padding-bottom: 20px; }
+.sidebar-footer { margin-top: auto; padding: 17px 0 0; }
+.sidebar-footer .btn-sair,
+#sidebar .sidebar-footer .btn-sair,
+#headerNav .sidebar-footer .btn-sair {
+    min-height: 46px !important;
+    padding: 0 13px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+}
+.sidebar-footer .btn-sair i,
+#sidebar .sidebar-footer .btn-sair i,
+#headerNav .sidebar-footer .btn-sair i { font-size: 14px !important; }
+@media (max-width: 991px) {
+    .sidebar { padding-bottom: 20px; }
+    .sidebar-footer { padding: 17px 0 0; }
+}

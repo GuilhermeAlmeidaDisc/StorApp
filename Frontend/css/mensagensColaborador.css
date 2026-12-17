@@ -1,0 +1,785 @@
+/* =========================================
+   STORAPP — MENSAGENS DO COLABORADOR
+   ========================================= */
+
+:root {
+    --mens-azul: #16497c;
+    --mens-escuro: #0b1f33;
+    --mens-dourado: #d9a441;
+    --mens-fundo: #f4f7fb;
+    --mens-borda: #e7edf3;
+    --mens-texto: #243447;
+    --mens-cinza: #718096;
+    --mens-branco: #fff;
+    --mens-sombra: 0 5px 22px rgba(11,31,51,.055);
+}
+
+.pagina-mensagens {
+    width: 100%;
+    min-width: 0;
+    padding: 26px 32px 30px;
+}
+
+.mensagens-introducao {
+    margin-bottom: 20px;
+}
+
+.mensagens-introducao h2 {
+    margin: 0 0 6px;
+    color: var(--mens-escuro);
+    font-size: 1.3rem;
+    font-weight: 750;
+}
+
+.mensagens-introducao p {
+    margin: 0;
+    color: var(--mens-cinza);
+    font-size: .84rem;
+}
+
+/* ÁREA PRINCIPAL */
+
+.mensagens-container {
+    display: grid;
+    grid-template-columns: 330px minmax(0,1fr);
+    height: min(690px, calc(100vh - 245px));
+    min-height: 520px;
+    overflow: hidden;
+    border: 1px solid var(--mens-borda);
+    border-radius: 15px;
+    background: var(--mens-branco);
+    box-shadow: var(--mens-sombra);
+}
+
+/* LISTA DE CONVERSAS */
+
+.conversas-sidebar {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-right: 1px solid var(--mens-borda);
+    background: #fff;
+}
+
+.conversas-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 21px 20px 15px;
+}
+
+.conversas-cabecalho h3 {
+    margin: 0 0 5px;
+    color: var(--mens-escuro);
+    font-size: 1rem;
+    font-weight: 750;
+}
+
+.conversas-cabecalho span {
+    color: var(--mens-cinza);
+    font-size: .75rem;
+}
+
+.conversas-pesquisa {
+    position: relative;
+    padding: 5px 16px 13px;
+}
+
+.conversas-pesquisa > i {
+    position: absolute;
+    top: 17px;
+    left: 29px;
+    color: #94a3b3;
+    font-size: .8rem;
+}
+
+.conversas-pesquisa input {
+    width: 100%;
+    height: 41px;
+    padding: 0 12px 0 36px;
+    border: 1px solid var(--mens-borda);
+    border-radius: 8px;
+    outline: none;
+    background: #f8fafc;
+    color: var(--mens-texto);
+    font-family: inherit;
+    font-size: .79rem;
+    transition: .2s;
+}
+
+.conversas-pesquisa input:focus {
+    border-color: var(--mens-azul);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(22,73,124,.08);
+}
+
+.conversas-filtros {
+    display: flex;
+    gap: 7px;
+    padding: 0 16px 13px;
+    border-bottom: 1px solid var(--mens-borda);
+}
+
+.filtro-conversa {
+    padding: 7px 13px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--mens-cinza);
+    font-family: inherit;
+    font-size: .73rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.filtro-conversa:hover {
+    background: #f3f6fa;
+    color: var(--mens-azul);
+}
+
+.filtro-conversa.active {
+    border-color: #dce8f4;
+    background: #eaf2fa;
+    color: var(--mens-azul);
+}
+
+.lista-conversas {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.conversa-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 15px 17px;
+    border: 0;
+    border-bottom: 1px solid #f0f3f6;
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: background .18s;
+}
+
+.conversa-item:hover {
+    background: #f8fafc;
+}
+
+.conversa-item.ativa {
+    background: #edf4fb;
+    box-shadow: inset 3px 0 var(--mens-azul);
+}
+
+.conversa-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    overflow: hidden;
+    border: 1px solid #dce8f4;
+    border-radius: 50%;
+    background: #eaf2fa;
+    color: var(--mens-azul);
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.conversa-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.conversa-info strong {
+    display: block;
+    overflow: hidden;
+    color: var(--mens-escuro);
+    font-size: .82rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conversa-info p {
+    margin: 5px 0 0;
+    overflow: hidden;
+    color: var(--mens-cinza);
+    font-size: .73rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conversa-detalhes {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.conversa-detalhes small {
+    color: #9aa7b5;
+    font-size: .65rem;
+}
+
+.conversa-nao-lidas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: var(--mens-dourado);
+    color: #fff;
+    font-size: .65rem;
+    font-weight: 700;
+}
+
+.conversa-nao-lidas:empty {
+    display: none;
+}
+
+/* CONVERSA ABERTA */
+
+.conversa-area {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #f8fafc;
+}
+
+.conversa-inicial[hidden] {
+    display: none !important;
+}
+
+.conversa-inicial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    flex-direction: column;
+    padding: 35px;
+    text-align: center;
+}
+
+.conversa-inicial-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 20px;
+    border-radius: 22px;
+    background: #eaf2fa;
+    color: var(--mens-azul);
+    font-size: 1.9rem;
+}
+
+.conversa-inicial h3 {
+    margin: 0 0 9px;
+    color: var(--mens-escuro);
+    font-size: 1.05rem;
+    font-weight: 750;
+}
+
+.conversa-inicial p {
+    max-width: 340px;
+    margin: 0;
+    color: var(--mens-cinza);
+    font-size: .82rem;
+    line-height: 1.7;
+}
+
+.conversa-conteudo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.conversa-conteudo[hidden] {
+    display: none !important;
+}
+
+.conversa-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    min-height: 76px;
+    padding: 13px 22px;
+    border-bottom: 1px solid var(--mens-borda);
+    background: #fff;
+}
+
+.conversa-profissional {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.conversa-profissional .conversa-avatar {
+    width: 44px;
+    height: 44px;
+}
+
+.conversa-profissional-info {
+    min-width: 0;
+}
+
+.conversa-profissional-info h3 {
+    margin: 0 0 4px;
+    overflow: hidden;
+    color: var(--mens-escuro);
+    font-size: .9rem;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conversa-profissional-info span {
+    color: var(--mens-cinza);
+    font-size: .72rem;
+}
+
+.btn-info-conversa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    border: 1px solid var(--mens-borda);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--mens-azul);
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-info-conversa:hover {
+    background: #eaf2fa;
+    border-color: #d3e2f1;
+}
+
+/* REFERÊNCIA DO PEDIDO */
+
+.conversa-pedido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 11px 21px;
+    border-bottom: 1px solid #e8eef4;
+    background: #f0f5fa;
+}
+
+.conversa-pedido[hidden] {
+    display: none !important;
+}
+
+.conversa-pedido > div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.conversa-pedido > div > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--mens-azul);
+    font-size: .85rem;
+}
+
+.conversa-pedido > div > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.conversa-pedido span {
+    color: var(--mens-cinza);
+    font-size: .67rem;
+}
+
+.conversa-pedido strong {
+    color: var(--mens-escuro);
+    font-size: .76rem;
+}
+
+.conversa-pedido a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--mens-azul);
+    font-size: .72rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.conversa-pedido a:hover {
+    color: #b78628;
+}
+
+/* HISTÓRICO DE MENSAGENS */
+
+.conversa-mensagens {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 0;
+    padding: 23px 25px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.mensagem-item {
+    display: flex;
+    width: 100%;
+}
+
+.mensagem-item.minha-mensagem {
+    justify-content: flex-end;
+}
+
+.mensagem-item.outra-mensagem {
+    justify-content: flex-start;
+}
+
+.mensagem-balao {
+    max-width: min(72%, 490px);
+    padding: 12px 15px;
+    border-radius: 13px;
+    box-shadow: 0 2px 7px rgba(11,31,51,.045);
+    overflow-wrap: anywhere;
+}
+
+.minha-mensagem .mensagem-balao {
+    border-bottom-right-radius: 4px;
+    background: var(--mens-azul);
+    color: #fff;
+}
+
+.outra-mensagem .mensagem-balao {
+    border: 1px solid var(--mens-borda);
+    border-bottom-left-radius: 4px;
+    background: #fff;
+    color: var(--mens-texto);
+}
+
+.mensagem-balao p {
+    margin: 0;
+    font-size: .82rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.mensagem-balao small {
+    display: block;
+    margin-top: 7px;
+    color: inherit;
+    opacity: .7;
+    font-size: .64rem;
+    text-align: right;
+}
+
+/* FORMULÁRIO */
+
+.mensagem-formulario {
+    display: flex;
+    align-items: flex-end;
+    gap: 11px;
+    flex-shrink: 0;
+    padding: 15px 19px;
+    border-top: 1px solid var(--mens-borda);
+    background: #fff;
+}
+
+.mensagem-input-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.mensagem-input-wrapper textarea {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    max-height: 115px;
+    padding: 12px 48px 12px 14px;
+    resize: none;
+    border: 1px solid #e1e8ef;
+    border-radius: 10px;
+    outline: none;
+    background: #f8fafc;
+    color: var(--mens-texto);
+    font-family: inherit;
+    font-size: .82rem;
+    line-height: 1.5;
+    transition: .2s;
+}
+
+.mensagem-input-wrapper textarea:focus {
+    border-color: var(--mens-azul);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(22,73,124,.07);
+}
+
+.mensagem-input-wrapper textarea::placeholder {
+    color: #9aa7b5;
+}
+
+#contadorCaracteres {
+    position: absolute;
+    right: 12px;
+    bottom: 13px;
+    color: #9aa7b5;
+    font-size: .62rem;
+    pointer-events: none;
+}
+
+.btn-enviar-mensagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 10px;
+    background: var(--mens-azul);
+    color: #fff;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-enviar-mensagem:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: var(--mens-escuro);
+}
+
+.btn-enviar-mensagem:disabled {
+    background: #b8c5d2;
+    cursor: not-allowed;
+}
+
+/* ESTADOS */
+
+.conversas-carregando,
+.mensagens-carregando {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 150px;
+    padding: 25px;
+    color: var(--mens-cinza);
+    font-size: .78rem;
+    text-align: center;
+}
+
+.conversas-carregando i,
+.mensagens-carregando i {
+    color: var(--mens-azul);
+    font-size: 1.2rem;
+}
+
+.conversas-carregando p,
+.mensagens-carregando p {
+    margin: 0;
+}
+
+.mensagens-vazio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 150px;
+    padding: 25px;
+    color: var(--mens-cinza);
+    font-size: .8rem;
+    text-align: center;
+}
+
+.mensagens-vazio i {
+    color: #aab8c7;
+    font-size: 1.8rem;
+}
+
+/* SCROLL */
+
+.lista-conversas::-webkit-scrollbar,
+.conversa-mensagens::-webkit-scrollbar {
+    width: 5px;
+}
+
+.lista-conversas::-webkit-scrollbar-thumb,
+.conversa-mensagens::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #cbd5e1;
+}
+
+/* RODAPÉ DA PÁGINA */
+
+.pagina-mensagens + .painel-footer {
+    margin-top: 22px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .pagina-mensagens {
+        padding: 23px 22px;
+    }
+
+    .mensagens-container {
+        grid-template-columns: 290px minmax(0,1fr);
+    }
+
+    .conversa-mensagens {
+        padding: 20px 17px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .pagina-mensagens {
+        padding: 19px 15px 24px;
+    }
+
+    .mensagens-container {
+        display: flex;
+        position: relative;
+        height: calc(100dvh - 190px);
+        min-height: 440px;
+        border-radius: 12px;
+    }
+
+    .conversas-sidebar {
+        width: 100%;
+        min-width: 100%;
+        border-right: 0;
+    }
+
+    .conversa-area {
+        display: none;
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .mensagens-container.conversa-aberta .conversas-sidebar {
+        display: none;
+    }
+
+    .mensagens-container.conversa-aberta .conversa-area {
+        display: flex;
+    }
+
+    .conversa-topo {
+        min-height: 68px;
+        padding: 11px 14px;
+    }
+
+    .conversa-mensagens {
+        padding: 17px 12px;
+    }
+
+    .mensagem-balao {
+        max-width: 85%;
+    }
+
+    .mensagem-formulario {
+        padding: 11px;
+    }
+
+    .conversa-pedido {
+        padding: 10px 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pagina-mensagens {
+        padding: 15px 11px 20px;
+    }
+
+    .mensagens-introducao h2 {
+        font-size: 1.12rem;
+    }
+
+    .mensagens-introducao p {
+        font-size: .76rem;
+        line-height: 1.5;
+    }
+
+    .mensagens-container {
+        height: calc(100dvh - 175px);
+        min-height: 400px;
+    }
+
+    .conversas-cabecalho {
+        padding: 17px 15px 12px;
+    }
+
+    .conversas-pesquisa {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .conversas-pesquisa > i {
+        left: 25px;
+    }
+
+    .conversas-filtros {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .conversa-item {
+        padding: 13px 12px;
+    }
+
+    .conversa-pedido {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .mensagem-balao {
+        max-width: 90%;
+        padding: 10px 12px;
+    }
+
+    .mensagem-balao p {
+        font-size: .78rem;
+    }
+
+    .btn-enviar-mensagem {
+        width: 42px;
+        height: 42px;
+    }
+}

@@ -1,0 +1,459 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Serviços | StorAPP</title>
+
+    <meta
+        name="description"
+        content="Encontre profissionais próximos, compare avaliações e encontre o serviço ideal no StorAPP."
+    />
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/servicos.css">
+  <link rel="stylesheet" href="../css/responsividade.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+
+    <script src="../js/config.js" defer></script>
+    <script src="../js/view/menu.js" defer></script>
+    <script src="../js/view/servicos.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+        
+    <header class="header">
+        <div class="header-container">
+
+            <a href="home.html" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-store"></i>
+                </span>
+                <span>StorAPP</span>
+            </a>
+
+            <nav class="nav-links" id="headerNav">
+                <a href="home.html">Início</a>
+                <a href="servicos.html" class="active" aria-current="page">Serviços</a>
+                <a href="colaborador.html">Seja um profissional</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="login.html" class="btn-entrar">Entrar</a>
+                <a href="cadastro.html" class="btn-cadastrar">Cadastrar</a>
+
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    id="headerMenuToggle"
+                    aria-label="Abrir menu"
+                    aria-expanded="false"
+                    aria-controls="headerNav"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- BUSCA -->
+        <section class="hero">
+            <div class="container hero-content">
+
+                <span class="hero-tag">
+                    <i class="fa-solid fa-location-dot"></i>
+                    SERVIÇOS NA SUA REGIÃO
+                </span>
+
+                <h1>Encontre o profissional ideal</h1>
+
+                <p class="hero-description">
+                    Compare avaliações, encontre especialistas perto de você
+                    e contrate serviços com mais praticidade e confiança.
+                </p>
+
+                <form class="search-box" id="formBuscaServicos">
+
+                    <div class="search-field">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <div class="search-field-content">
+                            <label for="campoBusca">
+                                Qual serviço você precisa?
+                            </label>
+
+                            <input
+                                id="campoBusca"
+                                type="search"
+                                placeholder="Ex.: eletricista, limpeza..."
+                            />
+                        </div>
+                    </div>
+
+                    <div class="search-field search-location">
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <div class="search-field-content">
+                            <label for="campoLocalizacao">
+                                Onde você precisa?
+                            </label>
+
+                            <input
+                                id="campoLocalizacao"
+                                type="text"
+                                placeholder="Digite seu bairro ou CEP"
+                            />
+                        </div>
+                    </div>
+
+                    <button class="btn-buscar" type="submit">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Buscar profissionais
+                    </button>
+
+                </form>
+
+                <div class="trust-items">
+                    <span>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Mais confiança na contratação
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-star"></i>
+                        Avaliações de clientes
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Profissionais por proximidade
+                    </span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CATEGORIAS -->
+        <section class="section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Explore por categoria</h2>
+                        <p>Encontre o serviço ideal para sua necessidade.</p>
+                    </div>
+
+                    <a href="#profissionais" class="text-link">
+                        Ver profissionais
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="category-grid">
+
+                    <button type="button" class="category-card" data-categoria="Manutenção">
+                        <span class="category-icon">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </span>
+                        <span>Manutenção</span>
+                    </button>
+
+                    <button type="button" class="category-card" data-categoria="Tecnologia">
+                        <span class="category-icon">
+                            <i class="fa-solid fa-laptop"></i>
+                        </span>
+                        <span>Tecnologia</span>
+                    </button>
+
+                    <button type="button" class="category-card" data-categoria="Design">
+                        <span class="category-icon">
+                            <i class="fa-solid fa-palette"></i>
+                        </span>
+                        <span>Design</span>
+                    </button>
+
+                    <button type="button" class="category-card" data-categoria="Limpeza">
+                        <span class="category-icon">
+                            <i class="fa-solid fa-broom"></i>
+                        </span>
+                        <span>Limpeza</span>
+                    </button>
+
+                    <button type="button" class="category-card" data-categoria="Educação">
+                        <span class="category-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </span>
+                        <span>Educação</span>
+                    </button>
+
+                    <button type="button" class="category-card" data-categoria="Beleza">
+                        <span class="category-icon">
+                            <i class="fa-solid fa-scissors"></i>
+                        </span>
+                        <span>Beleza</span>
+                    </button>
+
+                    <button type="button" class="category-card" data-categoria="Construção">
+                        <span class="category-icon">
+                            <i class="fa-solid fa-trowel-bricks"></i>
+                        </span>
+                        <span>Construção</span>
+                    </button>
+
+                    <button type="button" class="category-card" data-categoria="Transporte">
+                        <span class="category-icon">
+                            <i class="fa-solid fa-truck"></i>
+                        </span>
+                        <span>Transporte</span>
+                    </button>
+
+                    <button type="button" class="category-card" data-categoria="Outros">
+                        <span class="category-icon">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </span>
+                        <span>Outros</span>
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFISSIONAIS -->
+        <section class="professionals-section" id="profissionais">
+            <div class="container">
+
+                <div class="section-heading professional-heading">
+                    <div>
+                        <h2>Profissionais recomendados</h2>
+                        <p>Compare especialistas e escolha o melhor para você.</p>
+                    </div>
+
+                    <span class="professional-count" id="contadorResultados">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Carregando profissionais...
+                    </span>
+                </div>
+
+                <!-- FILTROS -->
+                <div class="filters">
+
+                    <div class="filter-select">
+                        <i class="fa-solid fa-layer-group"></i>
+
+                        <select id="filtroCategoria" aria-label="Filtrar categoria">
+                            <option value="">Todas as categorias</option>
+                            <option value="Manutenção">Manutenção</option>
+                            <option value="Tecnologia">Tecnologia</option>
+                            <option value="Limpeza">Limpeza</option>
+                            <option value="Design">Design</option>
+                            <option value="Educação">Educação</option>
+                            <option value="Beleza">Beleza</option>
+                            <option value="Construção">Construção</option>
+                            <option value="Transporte">Transporte</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-select">
+                        <i class="fa-solid fa-star"></i>
+
+                        <select id="filtroAvaliacao" aria-label="Filtrar avaliação">
+                            <option value="0">Todas as avaliações</option>
+                            <option value="4">4 estrelas ou mais</option>
+                            <option value="4.5">4,5 estrelas ou mais</option>
+                            <option value="4.8">4,8 estrelas ou mais</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-select">
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <select id="filtroDistancia" aria-label="Filtrar distância">
+                            <option value="10">Até 10 km</option>
+                            <option value="3">Até 3 km</option>
+                            <option value="5">Até 5 km</option>
+                            <option value="20">Até 20 km</option>
+                        </select>
+                    </div>
+
+                    <label class="availability-filter">
+                        <input type="checkbox" id="filtroDisponivel">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        Disponível hoje
+                    </label>
+
+                </div>
+
+                <!-- LISTA DE PROFISSIONAIS -->
+                <div class="professionals-grid" id="listaProfissionais">
+                    <div class="loading-services">Carregando profissionais cadastrados...</div>
+                </div>
+
+                <!-- ESTADO VAZIO -->
+                <div class="empty-state" id="estadoVazio">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h3>Nenhum profissional encontrado</h3>
+                    <p>Tente mudar a busca ou ampliar os filtros.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEJA UM PROFISSIONAL -->
+        <section class="cta" id="seja-profissional">
+            <div class="container">
+
+                <div class="cta-box">
+                    <div>
+                        <h2>Ofereça seus serviços no StorAPP</h2>
+                        <p>Conecte-se a novos clientes e divulgue seu trabalho.</p>
+                    </div>
+
+                    <a href="cadastro.html" class="btn-profissional">
+                        Quero ser profissional
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- COMO FUNCIONA -->
+        <section class="section como-funciona" id="como-funciona">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Contratar ficou mais fácil</h2>
+                        <p>Encontre, compare e escolha o profissional ideal.</p>
+                    </div>
+                </div>
+
+                <div class="steps-grid">
+
+                    <div class="step-card">
+                        <span class="category-icon">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                        <h3>1. Encontre</h3>
+                        <p>Pesquise o serviço de que você precisa.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="category-icon">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </span>
+                        <h3>2. Compare</h3>
+                        <p>Analise avaliações, preços e distância.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="category-icon">
+                            <i class="fa-solid fa-handshake"></i>
+                        </span>
+                        <h3>3. Contrate</h3>
+                        <p>Escolha o profissional ideal para você.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER PADRÃO -->
+    <footer class="storapp-footer">
+
+        <div class="footer-container">
+
+            <!-- MARCA -->
+
+            <div class="footer-brand">
+
+                <a href="home.html" class="footer-logo">
+
+                    <span class="footer-logo-icon">
+                        <i class="fa-solid fa-store"></i>
+                    </span>
+
+                    <span>StorAPP</span>
+
+                </a>
+
+                <p>
+                    Conectando pessoas a soluções.
+                    Encontre profissionais e serviços com facilidade.
+                </p>
+
+            </div>
+
+
+            <!-- NAVEGAÇÃO -->
+
+            <div class="footer-navigation">
+
+                <h3>Navegação</h3>
+
+                <a href="home.html">Início</a>
+                <a href="servicos.html">Serviços</a>
+                <a href="colaborador.html">Seja um profissional</a>
+                <a href="contato.html">Contato</a>
+
+            </div>
+
+
+            <!-- INFORMAÇÕES -->
+
+            <div class="footer-information">
+
+                <h3>Informações</h3>
+
+                <a href="sobre.html">Sobre nós</a>
+                <a href="termosUso.html">Termos de uso</a>
+                <a href="seguranca.html">Segurança</a>
+                <a href="contato.html">Central de contato</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PARTE INFERIOR -->
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 StorAPP. Todos os direitos reservados.
+            </p>
+
+            <span>
+                Feito para conectar pessoas.
+                <i class="fa-solid fa-heart"></i>
+            </span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

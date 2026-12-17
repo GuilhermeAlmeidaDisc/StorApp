@@ -1,0 +1,151 @@
+/* PAINEL DO CLIENTE — ALINHADO AO PADRÃO DO PAINEL DO COLABORADOR */
+.pagina-cliente {
+    width: 100%;
+    min-width: 0;
+    padding: 30px 34px;
+}
+.cliente-boas-vindas {
+    margin-bottom: 28px;
+}
+.cliente-boas-vindas .btn-novo-servico {
+    white-space: nowrap;
+}
+.cliente-pedidos-card {
+    min-height: 100%;
+}
+.cliente-pedidos-card .solicitacoes-lista {
+    min-height: 170px;
+}
+.cliente-pedidos-card .solicitacao-item {
+    align-items: center;
+}
+.cliente-pedido-detalhes {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+.cliente-pedido-detalhes strong {
+    overflow: hidden;
+    color: var(--colab-texto);
+    font-size: .84rem;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.cliente-pedido-detalhes span {
+    color: var(--colab-secundario);
+    font-size: .73rem;
+}
+.cliente-pedido-lateral {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.cliente-pedido-valor {
+    color: var(--colab-azul);
+    font-size: .72rem;
+    font-weight: 700;
+}
+.cliente-conta-card {
+    display: flex;
+    flex-direction: column;
+}
+.cliente-conta-conteudo {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    flex: 1;
+    padding: 10px 5px 0;
+    text-align: center;
+}
+.cliente-conta-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin-bottom: 13px;
+    border: 4px solid #edf3f9;
+    border-radius: 50%;
+    background: var(--colab-azul-claro);
+    color: var(--colab-azul);
+    font-size: 1.8rem;
+}
+.cliente-conta-conteudo h4 {
+    margin: 0 0 8px;
+    color: var(--colab-azul-escuro);
+    font-size: 1rem;
+    font-weight: 700;
+}
+.cliente-conta-conteudo p {
+    max-width: 250px;
+    margin: 0 0 20px;
+    color: var(--colab-secundario);
+    font-size: .76rem;
+    line-height: 1.6;
+}
+.cliente-conta-conteudo .btn-editar-perfil {
+    margin-top: auto;
+}
+.pagina-cliente .painel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 0 5px;
+    border-top: 1px solid var(--colab-borda);
+    color: var(--colab-secundario);
+    font-size: .72rem;
+}
+.pagina-cliente .painel-footer div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+.pagina-cliente .painel-footer a {
+    color: var(--colab-secundario);
+    transition: color .2s;
+}
+.pagina-cliente .painel-footer a:hover {
+    color: var(--colab-azul);
+}
+@media (max-width: 900px) {
+    .pagina-cliente { padding: 25px 24px; }
+    .colaborador-conteudo-grid { grid-template-columns: 1fr; }
+    .cliente-conta-card { min-height: 320px; }
+}
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform .3s ease;
+    }
+    .sidebar.aberto { transform: translateX(0); }
+    .btn-menu-mobile, .btn-fechar-sidebar { display: inline-flex; }
+    .sidebar-overlay.ativo {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+    body.sidebar-aberta { overflow: hidden; }
+}
+@media (max-width: 650px) {
+    .pagina-cliente { padding: 22px 17px; }
+    .cliente-boas-vindas { align-items: flex-start; flex-direction: column; padding: 25px 22px; }
+    .cliente-boas-vindas .btn-novo-servico { width: 100%; }
+    .colaborador-indicadores { gap: 12px; }
+    .indicador-card { align-items: flex-start; flex-direction: column; gap: 11px; padding: 16px; }
+    .indicador-icone { width: 42px; height: 42px; }
+    .colaborador-card { padding: 20px 17px; }
+    .atalhos-grid { grid-template-columns: 1fr; }
+    .pagina-cliente .painel-footer { align-items: flex-start; flex-direction: column; }
+    .cliente-pedido-lateral { align-items: flex-start; }
+}
+@media (max-width: 400px) {
+    .colaborador-indicadores { grid-template-columns: 1fr; }
+    .indicador-card { align-items: center; flex-direction: row; }
+    .colaborador-card-cabecalho { flex-direction: column; }
+    .solicitacao-item { align-items: flex-start; flex-direction: column; }
+}

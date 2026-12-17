@@ -1,0 +1,365 @@
+
+:root {
+    --termos-azul: #16497c;
+    --termos-azul-escuro: #0b1f33;
+    --termos-azul-claro: #eaf2f9;
+    --termos-fundo: #f5f7fa;
+    --termos-texto: #243447;
+    --termos-cinza: #6b7a8c;
+    --termos-borda: #e2e8f0;
+    --termos-branco: #ffffff;
+}
+
+body {
+    background: var(--termos-fundo);
+    color: var(--termos-texto);
+}
+
+/* ESTRUTURA PRINCIPAL */
+
+.pagina-termos {
+    padding: 65px 8% 80px;
+}
+
+/* INTRODUÇÃO */
+
+.termos-intro {
+    max-width: 850px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.termos-intro > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin-bottom: 25px;
+    border-radius: 24px;
+    color: var(--termos-azul);
+    background: var(--termos-azul-claro);
+    font-size: 2.8rem;
+}
+
+.termos-intro h1 {
+    margin-bottom: 20px;
+    color: var(--termos-azul-escuro);
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.termos-intro p {
+    max-width: 750px;
+    margin: 0 auto 18px;
+    color: var(--termos-cinza);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.termos-intro span {
+    display: inline-block;
+    color: var(--termos-cinza);
+    font-size: 0.85rem;
+}
+
+/* CONTEÚDO DOS TERMOS */
+
+.termos-conteudo {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.termo-item {
+    padding: 30px;
+    margin-bottom: 20px;
+    border: 1px solid var(--termos-borda);
+    border-radius: 14px;
+    background: var(--termos-branco);
+    box-shadow: 0 6px 20px rgba(11, 31, 51, 0.035);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.termo-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(22, 73, 124, 0.25);
+    box-shadow: 0 10px 25px rgba(11, 31, 51, 0.07);
+}
+
+.termo-item h2 {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 16px;
+    color: var(--termos-azul-escuro);
+    font-size: 1.3rem;
+    font-weight: 750;
+    line-height: 1.45;
+}
+
+.termo-item h2 i {
+    flex-shrink: 0;
+    margin-top: 4px;
+    color: var(--termos-azul);
+    font-size: 1.15rem;
+}
+
+.termo-item p {
+    margin: 0;
+    color: var(--termos-cinza);
+    font-size: 0.97rem;
+    line-height: 1.85;
+}
+
+/* BOTÃO DE CONTATO */
+
+.btn-contato {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 13px 21px;
+    border: 1px solid var(--termos-azul);
+    border-radius: 9px;
+    color: var(--termos-branco);
+    background: var(--termos-azul);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.btn-contato:hover {
+    color: var(--termos-branco);
+    background: var(--termos-azul-escuro);
+    border-color: var(--termos-azul-escuro);
+    box-shadow: 0 6px 16px rgba(11, 31, 51, 0.15);
+    transform: translateY(-2px);
+}
+
+/* FINAL DA PÁGINA */
+
+.termos-final {
+    max-width: 1000px;
+    margin: 45px auto 0;
+    padding: 45px 30px;
+    border: 1px solid var(--termos-borda);
+    border-radius: 18px;
+    text-align: center;
+    background: var(--termos-branco);
+    box-shadow: 0 8px 25px rgba(11, 31, 51, 0.04);
+}
+
+.termos-final > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+    color: var(--termos-azul);
+    background: var(--termos-azul-claro);
+    font-size: 1.9rem;
+}
+
+.termos-final h2 {
+    margin-bottom: 15px;
+    color: var(--termos-azul-escuro);
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.termos-final p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--termos-cinza);
+    font-size: 0.97rem;
+    line-height: 1.8;
+}
+
+/* BOTÃO VOLTAR */
+
+.btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 22px;
+    padding: 13px 25px;
+    border: 1px solid var(--termos-azul);
+    border-radius: 9px;
+    color: var(--termos-branco);
+    background: var(--termos-azul);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.btn-voltar:hover {
+    color: var(--termos-branco);
+    background: var(--termos-azul-escuro);
+    border-color: var(--termos-azul-escuro);
+    transform: translateY(-2px);
+}
+
+/* ACESSIBILIDADE */
+
+.btn-contato:focus-visible,
+.btn-voltar:focus-visible {
+    outline: 3px solid var(--termos-azul);
+    outline-offset: 4px;
+}
+
+/* RESPONSIVIDADE - TABLETS */
+
+@media (max-width: 900px) {
+    .pagina-termos {
+        padding: 55px 5% 70px;
+    }
+
+    .termos-intro {
+        margin-bottom: 45px;
+    }
+
+    .termo-item {
+        padding: 27px;
+    }
+}
+
+/* RESPONSIVIDADE - CELULARES */
+
+@media (max-width: 600px) {
+    .pagina-termos {
+        padding: 40px 5% 55px;
+    }
+
+    .termos-intro {
+        margin-bottom: 35px;
+    }
+
+    .termos-intro > i {
+        width: 70px;
+        height: 70px;
+        font-size: 2.3rem;
+    }
+
+    .termos-intro h1 {
+        font-size: 1.9rem;
+    }
+
+    .termos-intro p {
+        font-size: 0.95rem;
+    }
+
+    .termo-item {
+        padding: 23px 20px;
+        margin-bottom: 16px;
+    }
+
+    .termo-item h2 {
+        gap: 10px;
+        font-size: 1.1rem;
+    }
+
+    .termo-item h2 i {
+        font-size: 1rem;
+    }
+
+    .termo-item p {
+        font-size: 0.92rem;
+        line-height: 1.75;
+    }
+
+    .termos-final {
+        margin-top: 30px;
+        padding: 32px 20px;
+    }
+
+    .termos-final h2 {
+        font-size: 1.3rem;
+    }
+
+    .termos-final p {
+        font-size: 0.92rem;
+    }
+
+    .btn-contato,
+    .btn-voltar {
+        width: 100%;
+    }
+}
+
+/* REDUÇÃO DE MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    .termo-item,
+    .btn-contato,
+    .btn-voltar {
+        transition: none;
+    }
+
+    .termo-item:hover,
+    .btn-contato:hover,
+    .btn-voltar:hover {
+        transform: none;
+    }
+}
+
+/* REFINAMENTO VISUAL — LEITURA DOS TERMOS */
+.pagina-termos { padding:58px 24px 76px; background:radial-gradient(ellipse at 50% 0,rgba(36,91,143,.08),transparent 42%),var(--termos-fundo); }
+.termos-intro { max-width:780px; margin-bottom:34px; }
+.termos-selo { display:inline-flex; align-items:center; gap:8px; margin-bottom:22px; padding:8px 13px; border:1px solid rgba(22,73,124,.13); border-radius:999px; color:var(--termos-azul); background:#fff; font-size:.78rem; font-weight:700; }
+.termos-intro>i { display:flex; width:72px; height:72px; margin:0 auto 20px; border-radius:20px; color:#fff; background:linear-gradient(145deg,#245b8f,#0b1f33); box-shadow:0 12px 28px rgba(11,31,51,.18); font-size:2rem; }
+.termos-intro h1 { margin-bottom:13px; letter-spacing:-.045em; }
+.termos-intro p { max-width:650px; font-size:1rem; }
+.termos-atualizacao { display:inline-flex!important; align-items:center; gap:7px; margin-top:4px; padding:8px 12px; border-radius:8px; background:rgba(22,73,124,.07); color:var(--termos-azul)!important; font-size:.78rem!important; font-weight:600; }
+.termos-indice { max-width:1000px; margin:0 auto 18px; padding:22px 24px; border:1px solid var(--termos-borda); border-radius:16px; background:#fff; box-shadow:0 8px 26px rgba(11,31,51,.045); }
+.indice-cabecalho { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.indice-icone { display:grid; place-items:center; width:38px; height:38px; border-radius:11px; color:var(--termos-azul); background:var(--termos-azul-claro); }
+.indice-cabecalho strong,.indice-cabecalho small { display:block; }
+.indice-cabecalho strong { color:var(--termos-azul-escuro); font-size:.9rem; }
+.indice-cabecalho small { margin-top:2px; color:var(--termos-cinza); font-size:.76rem; }
+.indice-links { display:flex; flex-wrap:wrap; gap:8px; }
+.indice-links a { padding:8px 11px; border:1px solid #e6edf4; border-radius:8px; color:#34516d; background:#f8fafc; font-size:.78rem; font-weight:600; text-decoration:none; transition:.2s ease; }
+.indice-links a:hover { border-color:#b9cde0; color:var(--termos-azul); background:var(--termos-azul-claro); }
+.termos-leitura { max-width:1000px; margin:0 auto 20px; padding:0 3px; display:flex; align-items:center; gap:8px; color:var(--termos-cinza); font-size:.8rem; }
+.termos-leitura i { color:var(--termos-azul); }
+.termo-item { position:relative; overflow:hidden; padding:27px 30px 28px 34px; margin-bottom:14px; border-radius:13px; box-shadow:0 4px 16px rgba(11,31,51,.035); }
+.termo-item::before { content:""; position:absolute; inset:0 auto 0 0; width:4px; background:linear-gradient(180deg,#245b8f,#d9a441); }
+.termo-item:hover { transform:translateY(-2px); }
+.termo-item h2 { margin-bottom:10px; font-size:1.08rem; letter-spacing:-.015em; }
+.termo-item h2 i { width:20px; text-align:center; }
+.termo-item p { max-width:850px; font-size:.91rem; line-height:1.8; }
+.termos-conteudo [id] { scroll-margin-top:24px; }
+.termos-final { position:relative; overflow:hidden; border:0; color:#fff; background:linear-gradient(120deg,#0b1f33,#16497c); box-shadow:0 14px 32px rgba(11,31,51,.14); }
+.termos-final>i { color:#f1c66f; background:rgba(255,255,255,.12); }
+.termos-final h2 { color:#fff; }
+.termos-final p { color:rgba(255,255,255,.78); }
+.termos-final .btn-voltar { border-color:#d9a441; color:#0b1f33; background:#e8bd68; }
+.termos-final .btn-voltar:hover { border-color:#f1cd83; background:#f1cd83; color:#0b1f33; }
+.btn-contato { min-height:44px; }
+.btn-contato:focus-visible,.btn-voltar:focus-visible,.indice-links a:focus-visible { outline:3px solid #d9a441; outline-offset:3px; }
+@media(max-width:600px) {
+ .pagina-termos { padding:38px 16px 52px; }
+ .termos-selo { margin-bottom:17px; }
+ .termos-indice { padding:18px 16px; }
+ .indice-links { gap:7px; }
+ .indice-links a { padding:7px 9px; font-size:.73rem; }
+ .termo-item { padding:22px 18px 23px 23px; }
+ .termo-item h2 { font-size:1rem; }
+ .termo-item p { font-size:.89rem; }
+ .termos-leitura { align-items:flex-start; line-height:1.5; }
+}
+@media(prefers-reduced-motion:reduce) { .indice-links a { transition:none; } }

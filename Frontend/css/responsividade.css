@@ -1,0 +1,112 @@
+
+/* =========================================
+   MENU GERAL
+========================================= */
+
+@media (min-width: 769px) {
+    .menu,
+    .menu-toggle {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .img-logo {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .navbar-nav {
+        display: none;
+    }
+
+    .menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100vw;
+        height: 100vh;
+        background: #000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .3s ease;
+    }
+
+    .menu ul {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .menu ul li {
+        list-style: none;
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity .3s ease, transform .3s ease;
+    }
+
+    .menu a {
+        color: #fff;
+        font-size: 2rem;
+        text-decoration: none;
+        transition: .3s;
+    }
+
+    .menu a:hover {
+        transform: scale(1.1);
+        color: #ff5c00;
+    }
+
+    .menu-toggle {
+        display: block;
+        border: 0;
+        background: none;
+        color: rgb(95,46,46);
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    .menu-toggle:hover {
+        color: #ff5c00;
+    }
+
+    .menu.active {
+        min-width: 100vw;
+        min-height: 100vh;
+        background: #000;
+        color: #fff;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    #search {
+        display: flex;
+    }
+
+    /* =====================================
+       SERVIÇOS
+    ===================================== */
+
+    .servicos {
+        padding: 50px 20px;
+    }
+
+    .servicos-grid {
+        grid-template-columns: 1fr;
+        padding: 10px 45px 50px;
+    }
+
+    .servico-card {
+        height: 320px;
+    }
+
+    .servicos-header h2 {
+        font-size: 1.8rem;
+    }
+}

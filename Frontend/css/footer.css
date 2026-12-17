@@ -1,0 +1,222 @@
+
+/* ======================================================
+   FOOTER PADRÃO - STORAPP
+====================================================== */
+
+.storapp-footer {
+    width: 100%;
+    background: #0b1f33;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.storapp-footer,
+.storapp-footer * {
+    box-sizing: border-box;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr;
+    gap: 60px;
+
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 65px 30px 55px;
+}
+
+/* MARCA */
+
+.footer-brand {
+    max-width: 350px;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 18px;
+
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+}
+
+.footer-logo:hover {
+    color: #ffffff;
+}
+
+.footer-logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    background: #16497c;
+    color: #ffffff;
+
+    font-size: 18px;
+}
+
+.footer-brand p {
+    max-width: 300px;
+    margin: 0;
+
+    color: #a9b9ca;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* COLUNAS DE LINKS */
+
+.footer-navigation,
+.footer-information {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.footer-navigation h3,
+.footer-information h3 {
+    margin: 0 0 8px;
+
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.footer-navigation a,
+.footer-information a {
+    color: #a9b9ca;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-decoration: none;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.footer-navigation a:hover,
+.footer-information a:hover {
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+/* PARTE INFERIOR */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 22px 30px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-bottom p,
+.footer-bottom span {
+    margin: 0;
+
+    color: #a9b9ca;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.footer-bottom span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.footer-bottom i {
+    color: #75aee8;
+}
+
+/* ACESSIBILIDADE */
+
+.storapp-footer a:focus-visible {
+    outline: 2px solid #8fc5f5;
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+/* ======================================================
+   TABLETS
+====================================================== */
+
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 25px;
+
+        padding: 50px 25px 40px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+        max-width: 100%;
+    }
+
+    .footer-brand p {
+        max-width: 450px;
+    }
+}
+
+/* ======================================================
+   CELULARES
+====================================================== */
+
+@media (max-width: 480px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+
+        padding: 45px 25px 35px;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+
+        padding: 20px 25px;
+    }
+}
+
+/* REDUÇÃO DE MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-navigation a,
+    .footer-information a {
+        transition: none;
+    }
+}
