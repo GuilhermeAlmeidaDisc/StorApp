@@ -4,6 +4,7 @@ const router = express.Router();
 const disponibilidadeController = require('../controllers/disponibilidadeController.js');
 const { autenticar } = require('../Middleware/autenticar.js');
 
+router.get('/minhas', autenticar, disponibilidadeController.listarMinhasDisponibilidades);
 router.get('/colaborador/:id', autenticar, disponibilidadeController.listarPorColaborador);
 
 router.put('/minhas', autenticar, disponibilidadeController.atualizarDisponibilidade);
