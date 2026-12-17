@@ -259,6 +259,10 @@
     background: #f8fafc;
 }
 
+.conversa-inicial[hidden] {
+    display: none !important;
+}
+
 .conversa-inicial {
     display: flex;
     align-items: center;

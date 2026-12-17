@@ -23,6 +23,15 @@ async function listarPorColaborador(req, res) {
 }
 
 // Atualizar disponibilidade
+async function listarMinhasDisponibilidades(req, res) {
+    try {
+        const disponibilidades = await disponibilidadeServices.listarMinhasDisponibilidades(req.usuario.id);
+        return res.status(200).json({ mensagem: 'Disponibilidade encontrada com sucesso.', disponibilidades });
+    } catch (erro) {
+        return tratarErro(erro, res);
+    }
+}
+
 async function atualizarDisponibilidade(req, res) {
     try {
         const usuario_id = req.usuario.id;
@@ -66,6 +75,7 @@ async function buscarPorColaboradorEDia(req, res) {
 
 module.exports = {
     listarPorColaborador,
+    listarMinhasDisponibilidades,
     atualizarDisponibilidade,
     buscarPorColaboradorEDia
 };

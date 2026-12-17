@@ -89,28 +89,6 @@ document.addEventListener("DOMContentLoaded", () => {
         atualizarResumo();
     }
 
-    function obterIdColaborador() {
-        let usuario = {};
-
-        try {
-            usuario = JSON.parse(
-                localStorage.getItem("usuario") ||
-                sessionStorage.getItem("usuario") ||
-                "{}"
-            );
-        } catch {
-            throw new Error("Não foi possível identificar sua sessão.");
-        }
-
-        const id = Number(usuario.colaborador?.id || usuario.colaborador_id);
-
-        if (!Number.isSafeInteger(id) || id <= 0) {
-            throw new Error("Não foi possível identificar seu perfil de colaborador.");
-        }
-
-        return id;
-    }
-
     function fecharSidebar() {
         elementos.sidebar?.classList.remove("aberto");
         elementos.sidebarOverlay?.classList.remove("ativo");
@@ -288,8 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         try {
-            const id = obterIdColaborador();
-            const resposta = await disponibilidadeApi.listar(id);
+            const resposta = await disponibilidadeApi.listar();
             const dados = Array.isArray(resposta)
                 ? resposta
                 : resposta.disponibilidades || [];
@@ -407,6 +384,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function inicializar() {
+        if (modoVisualizacao) {
+            document.getElementById("nomeColaboradorSidebar").textContent = "Carlos Oliveira";
+            document.getElementById("nomeColaboradorHeader").textContent = "Carlos Oliveira";
+        } else {
+            api?.carregarNomeColaborador();
+        }
+
         configurarSidebar();
         configurarEventos();
         atualizarResumo();

@@ -64,6 +64,15 @@ async function listarPorColaborador(colaborador_id) {
     return disponibilidadeModel.listarPorColaborador(colaborador_id);
 }
 
+async function listarMinhasDisponibilidades(usuario_id) {
+    validarId(usuario_id, 'ID do usuário');
+    const colaborador = await colaboradorModel.buscarPorUsuarioId(usuario_id);
+    if (!colaborador) {
+        throw new ErroAplicacao('Perfil de colaborador não encontrado.', CODIGOS_ERRO.NAO_ENCONTRADO);
+    }
+    return disponibilidadeModel.listarPorColaborador(colaborador.id);
+}
+
 async function atualizarDisponibilidade(usuario_id, dias) {
     validarId(usuario_id, 'ID do usuário');
     validarDias(dias);
@@ -136,6 +145,7 @@ async function buscarPorColaboradorEDia(colaborador_id, dia_semana) {
 
 module.exports = {
     listarPorColaborador,
+    listarMinhasDisponibilidades,
     atualizarDisponibilidade,
     buscarPorColaboradorEDia
 };

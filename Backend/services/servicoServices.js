@@ -161,12 +161,11 @@ function validarDadosServico(dados) {
 // Buscar colaborador pelo usuário autenticado
 async function obterColaborador(usuarioId) {
     const id = validarId(usuarioId, 'ID do usuário');
-
     const colaborador = await colaboradorModel.buscarPorUsuarioId(id);
 
     if (!colaborador) {
         throw new ErroAplicacao(
-            'Perfil de colaborador não encontrado.',
+            'Não foi possível identificar seu perfil de colaborador. Entre em contato com o suporte.',
             CODIGOS_ERRO.NAO_ENCONTRADO
         );
     }

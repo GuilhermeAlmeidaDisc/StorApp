@@ -217,6 +217,20 @@ async function listarConversasPorUsuario(
 
     const paginacao = validarPaginacao(limite, deslocamento);
 
+    await conexaoTransacao.execute(
+        `INSERT IGNORE INTO conversas (pedido_id)
+         SELECT p.id
+         FROM pedidos p
+         INNER JOIN colaboradores col ON col.id = p.colaborador_id
+         WHERE (p.cliente_id = ? OR col.usuario_id = ?)
+           AND p.status NOT IN ('cancelado', 'recusado')
+           AND NOT EXISTS (
+               SELECT 1 FROM conversas c_existente
+               WHERE c_existente.pedido_id = p.id
+           )`,
+        [usuarioId, usuarioId]
+    );
+
     const [linhas] = await conexaoTransacao.execute(
         `SELECT
             c.id,
@@ -230,8 +244,8 @@ async function listarConversasPorUsuario(
                 ELSE 'colaborador'
             END AS meu_tipo,
             CASE
-                WHEN p.cliente_id = ? THEN uc.nome
-                ELSE ucl.nome
+                WHEN p.cliente_id = ? THEN ucl.nome
+                ELSE uc.nome
             END AS outro_participante,
             ultima.id AS ultima_mensagem_id,
             ultima.conteudo AS ultima_mensagem,
