@@ -183,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             const resultado = await api.buscarFavoritos();
-            const favoritos = resultado?.dados ?? resultado?.favoritos;
+            const favoritos = resultado?.resultado ?? resultado?.dados ?? resultado?.favoritos;
 
             if (!Array.isArray(favoritos)) {
                 throw new Error('O servidor retornou uma lista de favoritos inválida.');
