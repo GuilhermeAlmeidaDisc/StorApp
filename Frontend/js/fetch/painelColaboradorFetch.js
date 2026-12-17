@@ -121,6 +121,29 @@
         return await requisicao('/usuarios/perfil');
     }
 
+    async function carregarNomeColaborador() {
+        const sidebar = document.getElementById('nomeColaboradorSidebar');
+        const cabecalho = document.getElementById('nomeColaboradorHeader');
+
+        try {
+            const resposta = await buscarPerfilColaborador();
+            const perfil = resposta.usuario || resposta.perfil || resposta;
+            const nome = String(perfil.nome || perfil.nome_completo || '').trim();
+
+            [sidebar, cabecalho].forEach(elemento => {
+                if (elemento) elemento.textContent = nome || 'Colaborador';
+            });
+
+            return perfil;
+        } catch (erro) {
+            [sidebar, cabecalho].forEach(elemento => {
+                if (elemento) elemento.textContent = 'Colaborador';
+            });
+            console.error('Não foi possível carregar o nome do colaborador:', erro);
+            return null;
+        }
+    }
+
 
     // =========================================
     // SOLICITAÇÕES E PEDIDOS
@@ -206,6 +229,7 @@
         obterSessao,
 
         buscarPerfilColaborador,
+        carregarNomeColaborador,
 
         buscarPedidosColaborador,
 
