@@ -28,6 +28,7 @@ const gatewayRoutes = require('../routers/gatewayRoutes.js');
 const mensagemRoutes = require('../routers/mensagemRoutes.js');
 const notificacaoRoutes = require('../routers/notificacaoRoutes.js');
 const contatoRoutes = require('../routers/contatoRoutes.js');
+const pagamentoRoutes = require('../routers/pagamentoRoutes.js');
 
 const app = express();
 
@@ -98,6 +99,7 @@ app.use('/gateway', gatewayRoutes);
 app.use('/mensagens', mensagemRoutes);
 app.use('/notificacoes', notificacaoRoutes);
 app.use('/contato', contatoRoutes);
+app.use('/pagamentos', pagamentoRoutes);
 
 // Rota não encontrada.
 app.use((req, res) => {
