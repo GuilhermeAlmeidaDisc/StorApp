@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!nome) return;
 
             if (nomeSidebar) nomeSidebar.textContent = nome;
-            if (nomeHeader) nomeHeader.textContent = nome.split(/\\s+/)[0];
+            if (nomeHeader) nomeHeader.textContent = nome.split(/\s+/)[0];
         } catch (erro) {
             console.warn('Não foi possível carregar o nome do cliente:', erro.message);
         }
