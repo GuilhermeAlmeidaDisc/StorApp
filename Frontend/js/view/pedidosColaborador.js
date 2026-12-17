@@ -1008,7 +1008,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const sessao = painelApi.obterSessao();
 
-      if (!sessao || sessao.tipo !== "colaborador") {
+      if (!sessao || sessao.usuario?.tipo !== "colaborador") {
         throw new Error("Sessão inválida. Faça login novamente.");
       }
 
