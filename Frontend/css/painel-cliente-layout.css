@@ -327,3 +327,17 @@ body, body.pagina-painel {
     .topbar-usuario .usuario-info, .topbar-perfil > span { display: none; }
     .topbar .notificacoes-painel { position: fixed; top: 84px; right: 12px; }
 }
+
+
+/* PADRÃO ÚNICO DO RODAPÉ DA SIDEBAR */
+.sidebar { padding-bottom: 20px; }
+.sidebar-footer { margin-top: auto; padding: 17px 0 0; }
+.sidebar .btn-sair {
+    min-height: 46px;
+    padding: 0 13px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+.sidebar .btn-sair i { font-size: 14px; }
