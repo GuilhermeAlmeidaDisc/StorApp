@@ -18,18 +18,15 @@ const tipos = {
     '.woff2': 'font/woff2'
 };
 
-let servidor;
-
 function iniciarServidor() {
     return new Promise((resolve, reject) => {
-        servidor = http.createServer((req, res) => {
+        const servidor = http.createServer((req, res) => {
             if (req.method !== 'GET' && req.method !== 'HEAD') {
-            res.writeHead(405, { Allow: 'GET, HEAD' }).end('Método não permitido.');
-            return;
-        }
+                res.writeHead(405, { Allow: 'GET, HEAD' }).end('Método não permitido.');
+                return;
+            }
 
-        let caminho;
-
+            let caminho;
             try {
                 caminho = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
             } catch {
@@ -64,8 +61,7 @@ function iniciarServidor() {
 
         servidor.on('error', reject);
         servidor.listen(0, '127.0.0.1', () => {
-            const porta = servidor.address().port;
-            resolve(`http://localhost:${porta}/html/home.html`);
+            resolve(`http://localhost:${servidor.address().port}/html/home.html`);
         });
     });
 }
