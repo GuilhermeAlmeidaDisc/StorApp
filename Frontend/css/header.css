@@ -211,6 +211,18 @@
     transform: translateY(-2px);
 }
 
+.header .btn-painel {
+    background-color: var(--header-azul);
+    border-color: var(--header-azul);
+}
+
+.header .btn-painel:hover {
+    background-color: var(--header-azul-hover);
+    border-color: var(--header-azul-hover);
+    color: var(--header-branco);
+    transform: translateY(-2px);
+}
+
 /* BOTÃO DO MENU MOBILE */
 
 .header .menu-toggle {
