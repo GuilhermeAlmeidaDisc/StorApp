@@ -429,6 +429,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // SESSÃO
+    if (preview) {
+        $('nomeColaboradorSidebar').textContent = 'Carlos Oliveira';
+        $('nomeColaboradorHeader').textContent = 'Carlos Oliveira';
+    } else {
+        window.painelColaboradorFetch?.carregarNomeColaborador();
+    }
+
     if (!preview) {
         const sessao = window.painelColaboradorFetch?.obterSessao();
 
