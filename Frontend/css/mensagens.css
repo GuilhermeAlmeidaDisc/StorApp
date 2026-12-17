@@ -503,6 +503,18 @@
 
 /* ENVIO DE MENSAGEM */
 
+.mensagem-input-wrapper {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+}
+
+#campoMensagem {
+    width: 100%;
+    box-sizing: border-box;
+}
+
 #formMensagem {
     padding: 15px 20px;
     display: flex;
