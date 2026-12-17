@@ -151,9 +151,55 @@ document.addEventListener('DOMContentLoaded', () => {
         }, () => mensagem('Não foi possível obter sua localização.', true));
     });
 
+    let consultaCep = 0;
+    let ultimoCepConsultado = '';
+
+    async function buscarCep(cep) {
+        const numeroConsulta = ++consultaCep;
+        const erroCep = campo('erroCep');
+        const mostrarErro = texto => {
+            if (erroCep) erroCep.textContent = texto;
+        };
+
+        if (!/^\d{8}$/.test(cep) || cep === ultimoCepConsultado) return;
+        ultimoCepConsultado = cep;
+        mostrarErro('Consultando CEP...');
+
+        try {
+            const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+            if (!resposta.ok) throw new Error('Falha na consulta do CEP.');
+
+            const endereco = await resposta.json();
+            if (numeroConsulta !== consultaCep) return;
+            if (endereco.erro) {
+                ultimoCepConsultado = '';
+                mostrarErro('CEP não encontrado. Verifique os números digitados.');
+                return;
+            }
+
+            campo('rua').value = endereco.logradouro || '';
+            campo('bairro').value = endereco.bairro || '';
+            campo('cidade').value = endereco.localidade || '';
+            campo('uf').value = endereco.uf || '';
+            mostrarErro('');
+            mensagem('Endereço preenchido automaticamente pelo CEP.');
+        } catch {
+            if (numeroConsulta !== consultaCep) return;
+            ultimoCepConsultado = '';
+            mostrarErro('Não foi possível consultar o CEP. Preencha o endereço manualmente.');
+        }
+    }
+
     campo('cep')?.addEventListener('input', evento => {
         const cep = evento.target.value.replace(/\D/g, '').slice(0,8);
         evento.target.value = cep.length > 5 ? cep.slice(0,5) + '-' + cep.slice(5) : cep;
+        if (cep.length !== 8) {
+            consultaCep++;
+            ultimoCepConsultado = '';
+            if (campo('erroCep')) campo('erroCep').textContent = '';
+        } else {
+            buscarCep(cep);
+        }
     });
 
     btnSair?.addEventListener('click', () => {
