@@ -65,7 +65,7 @@
     }
 
     window.disponibilidadeColaboradorFetch = {
-        listar: id => requisicao(`/colaborador/${validarId(id)}`),
+        listar: () => requisicao('/minhas'),
 
         buscarDia: (id, dia) =>
             requisicao(`/colaborador/${validarId(id)}/${validarDia(dia)}`),
