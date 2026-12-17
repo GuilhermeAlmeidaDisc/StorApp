@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
 
                 <div class="favorito-acoes">
-                    <a href="colaborador.html?id=${encodeURIComponent(id)}"
+                    <a href="perfil-profissional.html?id=${encodeURIComponent(id)}"
                         class="btn-ver-profissional">
                         <i class="fa-solid fa-user"></i>
                         Ver profissional
