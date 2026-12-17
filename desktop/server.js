@@ -23,7 +23,12 @@ let servidor;
 function iniciarServidor() {
     return new Promise((resolve, reject) => {
         servidor = http.createServer((req, res) => {
-            let caminho;
+            if (req.method !== 'GET' && req.method !== 'HEAD') {
+            res.writeHead(405, { Allow: 'GET, HEAD' }).end('Método não permitido.');
+            return;
+        }
+
+        let caminho;
 
             try {
                 caminho = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
