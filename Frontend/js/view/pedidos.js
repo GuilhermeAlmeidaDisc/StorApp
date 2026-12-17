@@ -82,6 +82,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let pedidos = [];
     let filtroAtual = 'todos';
+    let favoritosIds = new Set();
+    let pedidosAvaliados = new Set();
 
     // ======================================================
     // DADOS FICTÍCIOS PARA VISUALIZAÇÃO
@@ -114,6 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             id: 104,
+            colaborador_id: 4,
             status: 'concluido',
             servico_titulo: 'Pintura de quarto',
             colaborador_nome: 'Roberto Lima',
@@ -427,6 +430,10 @@ document.addEventListener('DOMContentLoaded', () => {
         );
 
         const permiteCancelar = status === 'pendente';
+        const colaboradorId = Number(pedido.colaborador_id);
+        const permiteInteracao = status === 'concluido' && colaboradorId > 0;
+        const jaFavoritado = favoritosIds.has(colaboradorId);
+        const jaAvaliado = pedidosAvaliados.has(Number(pedido.id));
 
         return `
             <article class="pedido-item">
@@ -469,22 +476,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 </div>
 
-                ${
-                    permiteCancelar
-                        ? `
-                            <div class="pedido-item-acoes">
-                                <button
-                                    type="button"
-                                    class="btn-pedido-acao"
-                                    data-cancelar-pedido="${escaparHTML(pedido.id)}"
-                                >
-                                    <i class="fa-solid fa-xmark"></i>
-                                    Cancelar pedido
-                                </button>
-                            </div>
-                        `
-                        : ''
-                }
+                ${permiteInteracao ? `
+                    <div class="pedido-item-acoes pedido-item-acoes-concluido">
+                        ${jaAvaliado ? `
+                            <span class="pedido-acao-concluida avaliado"><i class="fa-solid fa-star"></i> Avaliação enviada</span>
+                        ` : `
+                            <button type="button" class="btn-pedido-acao avaliar" data-avaliar-pedido="${escaparHTML(pedido.id)}">
+                                <i class="fa-regular fa-star"></i> Avaliar profissional
+                            </button>
+                        `}
+                        ${jaFavoritado ? `
+                            <span class="pedido-acao-concluida favoritado"><i class="fa-solid fa-heart"></i> Nos favoritos</span>
+                        ` : `
+                            <button type="button" class="btn-pedido-acao favoritar" data-favoritar-colaborador="${escaparHTML(colaboradorId)}">
+                                <i class="fa-regular fa-heart"></i> Favoritar profissional
+                            </button>
+                        `}
+                    </div>
+                ` : ''}
+                ${permiteCancelar ? `
+                    <div class="pedido-item-acoes">
+                        <button type="button" class="btn-pedido-acao" data-cancelar-pedido="${escaparHTML(pedido.id)}">
+                            <i class="fa-solid fa-xmark"></i> Cancelar pedido
+                        </button>
+                    </div>
+                ` : ''}
 
             </article>
         `;
@@ -568,11 +584,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (modoVisualizacao) {
                 pedidos = [...pedidosDemo];
-
+                favoritosIds = new Set();
+                pedidosAvaliados = new Set();
             } else {
                 const resultado = await api.buscarPedidos();
-
                 pedidos = obterDados(resultado, 'pedidos');
+                await carregarInteracoesConcluidas();
             }
 
             atualizarResumo();
@@ -674,11 +691,120 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    function controlarAcoesPedidos() {
-        // Os botões de cancelamento são configurados
-        // após cada renderização da lista.
+    async function carregarInteracoesConcluidas() {
+        favoritosIds = new Set();
+        pedidosAvaliados = new Set();
+        const concluidos = pedidos.filter(p => p.status === 'concluido');
+        const colaboradores = [...new Set(concluidos.map(p => Number(p.colaborador_id)).filter(id => id > 0))];
+
+        try {
+            const resultado = await api.buscarFavoritos();
+            const favoritos = resultado?.resultado || resultado?.favoritos || resultado?.dados || [];
+            favoritos.forEach(item => favoritosIds.add(Number(item.colaborador_id)));
+        } catch (erro) {
+            console.warn('Não foi possível consultar os favoritos:', erro);
+        }
+
+        await Promise.all(colaboradores.map(async colaboradorId => {
+            try {
+                const resultado = await api.buscarAvaliacoesColaborador(colaboradorId);
+                (resultado?.avaliacoes || []).forEach(item => {
+                    const pedidoId = Number(item.pedido_id);
+                    if (pedidoId) pedidosAvaliados.add(pedidoId);
+                });
+            } catch (erro) {
+                console.warn('Não foi possível consultar avaliações:', erro);
+            }
+        }));
     }
 
+    function abrirModalAvaliacao(pedido) {
+        document.getElementById('modalAvaliacaoPedido')?.remove();
+        const modal = document.createElement('dialog');
+        modal.id = 'modalAvaliacaoPedido';
+        modal.className = 'modal-avaliacao-pedido';
+        modal.innerHTML = `
+            <form class="form-avaliacao-pedido">
+                <button type="button" class="fechar-modal-avaliacao" aria-label="Fechar">&times;</button>
+                <span class="avaliacao-etiqueta">SERVIÇO CONCLUÍDO</span>
+                <h2>Avaliar profissional</h2>
+                <p>Como foi sua experiência com ${escaparHTML(obterNomeColaborador(pedido))}?</p>
+                <label for="notaAvaliacaoPedido">Sua nota</label>
+                <select id="notaAvaliacaoPedido" required>
+                    <option value="">Selecione uma nota</option>
+                    <option value="5">★★★★★ — Excelente</option>
+                    <option value="4">★★★★ — Muito bom</option>
+                    <option value="3">★★★ — Bom</option>
+                    <option value="2">★★ — Regular</option>
+                    <option value="1">★ — Ruim</option>
+                </select>
+                <label for="comentarioAvaliacaoPedido">Comentário (opcional)</label>
+                <textarea id="comentarioAvaliacaoPedido" maxlength="400" rows="3" placeholder="Conte como foi o atendimento..."></textarea>
+                <button type="submit" class="btn-enviar-avaliacao">Enviar avaliação</button>
+            </form>`;
+        document.body.appendChild(modal);
+        const form = modal.querySelector('form');
+        modal.querySelector('.fechar-modal-avaliacao').addEventListener('click', () => modal.close());
+        modal.addEventListener('click', evento => {
+            if (evento.target === modal) modal.close();
+        });
+        form.addEventListener('submit', async evento => {
+            evento.preventDefault();
+            const botao = form.querySelector('[type="submit"]');
+            const nota = Number(form.querySelector('#notaAvaliacaoPedido').value);
+            const comentario = form.querySelector('#comentarioAvaliacaoPedido').value.trim();
+            if (!nota) return;
+            botao.disabled = true;
+            botao.textContent = 'Enviando...';
+            try {
+                if (modoVisualizacao) {
+                    window.alert('Avaliação simulada com sucesso.');
+                } else {
+                    await api.avaliarPedido(pedido.id, nota, comentario);
+                    window.alert('Sua avaliação foi enviada. Obrigado!');
+                }
+                pedidosAvaliados.add(Number(pedido.id));
+                modal.close();
+                aplicarFiltro();
+            } catch (erro) {
+                window.alert(erro.message || 'Não foi possível enviar sua avaliação.');
+                botao.disabled = false;
+                botao.textContent = 'Enviar avaliação';
+            }
+        });
+        modal.showModal();
+    }
+
+    async function favoritarColaborador(colaboradorId, botao) {
+        if (modoVisualizacao) {
+            favoritosIds.add(Number(colaboradorId));
+            aplicarFiltro();
+            window.alert('Favorito simulado com sucesso.');
+            return;
+        }
+        botao.disabled = true;
+        try {
+            await api.adicionarFavorito(colaboradorId);
+            favoritosIds.add(Number(colaboradorId));
+            aplicarFiltro();
+        } catch (erro) {
+            botao.disabled = false;
+            window.alert(erro.message || 'Não foi possível favoritar o profissional.');
+        }
+    }
+
+    function controlarAcoesPedidos() {
+        listaPedidos?.addEventListener('click', evento => {
+            const avaliar = evento.target.closest('[data-avaliar-pedido]');
+            if (avaliar) {
+                const pedido = pedidos.find(item => Number(item.id) === Number(avaliar.dataset.avaliarPedido));
+                if (pedido) abrirModalAvaliacao(pedido);
+                return;
+            }
+            const favoritar = evento.target.closest('[data-favoritar-colaborador]');
+            if (favoritar) favoritarColaborador(favoritar.dataset.favoritarColaborador, favoritar);
+        });
+    }
     // ======================================================
     // INDICADOR DE NOTIFICAÇÕES
     // ======================================================

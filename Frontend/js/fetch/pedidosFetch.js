@@ -11,7 +11,7 @@
     // REQUISIÇÃO PADRÃO
     // ============================================
 
-    async function requisicaoPedidos(endpoint, metodo = 'GET') {
+    async function requisicaoPedidos(endpoint, metodo = 'GET', dados = null) {
 
         const sessao = window.painelClienteFetch?.obterSessao();
 
@@ -36,7 +36,8 @@
                 headers: {
                     'Authorization': `Bearer ${token}`,
                     'Content-Type': 'application/json'
-                }
+                },
+                body: dados ? JSON.stringify(dados) : undefined
             });
 
         } catch (erro) {
@@ -45,11 +46,11 @@
 
         }
 
-        let dados;
+        let respostaDados;
 
         try {
 
-            dados = await resposta.json();
+            respostaDados = await resposta.json();
 
         } catch (erro) {
 
@@ -60,12 +61,12 @@
         if (!resposta.ok) {
 
             throw new Error(
-                dados.mensagem || 'Não foi possível realizar a operação.'
+                respostaDados.mensagem || 'Não foi possível realizar a operação.'
             );
 
         }
 
-        return dados;
+        return respostaDados;
 
     }
 
@@ -112,6 +113,31 @@
 
     }
 
+    async function avaliarPedido(pedidoId, nota, comentario = '') {
+        return await requisicaoPedidos('/avaliacoes', 'POST', {
+            pedido_id: Number(pedidoId),
+            nota: Number(nota),
+            comentario
+        });
+    }
+
+    async function buscarAvaliacoesColaborador(colaboradorId) {
+        return await requisicaoPedidos(
+            `/avaliacoes/colaborador/${encodeURIComponent(colaboradorId)}`
+        );
+    }
+
+    async function buscarFavoritos() {
+        return await requisicaoPedidos('/favoritos');
+    }
+
+    async function adicionarFavorito(colaboradorId) {
+        return await requisicaoPedidos(
+            `/favoritos/${encodeURIComponent(colaboradorId)}`,
+            'POST'
+        );
+    }
+
     // ============================================
     // DISPONIBILIZAR FUNÇÕES
     // ============================================
@@ -119,7 +145,11 @@
     window.pedidosFetch = {
         buscarPedidos,
         buscarPedido,
-        cancelarPedido
+        cancelarPedido,
+        avaliarPedido,
+        buscarAvaliacoesColaborador,
+        buscarFavoritos,
+        adicionarFavorito
     };
 
 })();

@@ -431,17 +431,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function obterEndereco(pedido) {
     const endereco = pedido.endereco || pedido;
-
     const rua = obterValor(endereco, ["rua", "logradouro"], "");
     const numero = obterValor(endereco, ["numero"], "");
+    const complemento = obterValor(endereco, ["complemento"], "");
     const bairro = obterValor(endereco, ["bairro"], "");
     const cidade = obterValor(endereco, ["cidade"], "");
     const uf = obterValor(endereco, ["uf"], "");
+    const cep = obterValor(endereco, ["cep"], "");
 
     const partes = [
       rua && `${rua}${numero ? `, ${numero}` : ""}`,
+      complemento,
       bairro,
       cidade && `${cidade}${uf ? ` - ${uf}` : ""}`,
+      cep && `CEP: ${cep}`
     ].filter(Boolean);
 
     return partes.length ? partes.join(" • ") : "Endereço não informado";

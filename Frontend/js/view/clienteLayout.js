@@ -4,6 +4,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const abrir = document.getElementById('btnMenuMobile');
     const fechar = document.getElementById('btnFecharSidebar');
     const overlay = document.getElementById('sidebarOverlay');
+    const painelApi = window.painelClienteFetch;
+    const nomeSidebar = document.getElementById('nomeClienteSidebar');
+    const nomeHeader = document.getElementById('nomeClienteHeader');
+
+    async function carregarNomeCliente() {
+        if (new URLSearchParams(window.location.search).get('visualizar') === '1') return;
+        if (!painelApi?.buscarPerfilCliente) return;
+
+        try {
+            const resposta = await painelApi.buscarPerfilCliente();
+            const usuario = resposta?.usuario || resposta?.dados?.usuario ||
+                resposta?.dados || resposta?.perfil || resposta;
+            const nome = String(usuario?.nome || '').trim();
+            if (!nome) return;
+
+            if (nomeSidebar) nomeSidebar.textContent = nome;
+            if (nomeHeader) nomeHeader.textContent = nome.split(/\s+/)[0];
+        } catch (erro) {
+            console.warn('Não foi possível carregar o nome do cliente:', erro.message);
+        }
+    }
+
+    carregarNomeCliente();
+
     if (!sidebar || !abrir) return;
 
     const fecharMenu = () => {

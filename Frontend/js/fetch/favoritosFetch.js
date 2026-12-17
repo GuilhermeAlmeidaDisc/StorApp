@@ -1,4 +1,4 @@
-
+(() => {
 const API_URL = window.CONFIG?.API_URL;
 // ======================================================
 // REQUISIÇÃO AUTENTICADA
@@ -84,3 +84,4 @@ window.favoritosFetch = {
     buscarFavoritos,
     removerFavorito
 };
+})();

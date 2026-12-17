@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
 
                 <div class="favorito-acoes">
-                    <a href="colaborador.html?id=${encodeURIComponent(id)}"
+                    <a href="perfil-profissional.html?id=${encodeURIComponent(id)}"
                         class="btn-ver-profissional">
                         <i class="fa-solid fa-user"></i>
                         Ver profissional
@@ -183,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             const resultado = await api.buscarFavoritos();
-            const favoritos = resultado?.dados ?? resultado?.favoritos;
+            const favoritos = resultado?.resultado ?? resultado?.dados ?? resultado?.favoritos;
 
             if (!Array.isArray(favoritos)) {
                 throw new Error('O servidor retornou uma lista de favoritos inválida.');
