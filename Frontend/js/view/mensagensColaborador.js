@@ -13,8 +13,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const listaConversas = document.getElementById('listaConversas');
     const listaMensagens = document.getElementById('listaMensagens');
+    const conversaInicial = document.getElementById('conversaInicial');
+    const conversaConteudo = document.getElementById('conversaConteudo');
+    const mensagensContainer = document.querySelector('.mensagens-container');
+    const nomeCliente = document.getElementById('nomeCliente');
+    const statusCliente = document.getElementById('statusCliente');
+    const referenciaPedido = document.getElementById('referenciaPedido');
+    const numeroPedido = document.getElementById('numeroPedido');
+    const linkPedido = document.getElementById('linkPedido');
     const formulario = document.getElementById('formMensagem');
     const campoMensagem = document.getElementById('campoMensagem');
+    const btnEnviar = document.getElementById('btnEnviarMensagem');
 
     const btnNotificacoes = document.getElementById('btnNotificacoes');
     const painelNotificacoes = document.getElementById('painelNotificacoes');
@@ -265,6 +274,15 @@ document.addEventListener('DOMContentLoaded', () => {
             id: conversa.id ?? conversa.conversa_id
         };
 
+        if (conversaInicial) conversaInicial.hidden = true;
+        if (conversaConteudo) conversaConteudo.hidden = false;
+        mensagensContainer?.classList.add('conversa-aberta');
+        if (nomeCliente) nomeCliente.textContent = conversa.outro_participante ?? conversa.cliente_nome ?? conversa.nome_cliente ?? 'Cliente';
+        if (statusCliente) statusCliente.textContent = 'Conversa com cliente';
+        if (referenciaPedido) referenciaPedido.hidden = !conversa.pedido_id;
+        if (numeroPedido && conversa.pedido_id) numeroPedido.textContent = `Pedido #${conversa.pedido_id}`;
+        if (linkPedido && conversa.pedido_id) linkPedido.href = `pedidos-colaborador.html?id=${encodeURIComponent(conversa.pedido_id)}`;
+
         renderizarConversas();
 
         const nome = conversa.outro_participante ??
@@ -280,15 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
 
-        const titulo = document.getElementById('nomeConversa');
-        if (titulo) titulo.textContent = nome;
-
-        const pedido = document.getElementById('pedidoConversa');
-        if (pedido) {
-            pedido.textContent = conversa.pedido_id
-                ? `Pedido #${conversa.pedido_id}`
-                : '';
-        }
+        if (nomeCliente) nomeCliente.textContent = nome;
 
         try {
             if (modoVisualizacao) {
@@ -301,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             renderizarMensagens();
             campoMensagem.disabled = false;
-            formulario.querySelector('button[type="submit"]')?.removeAttribute('disabled');
+            atualizarBotaoEnvio();
         } catch (erro) {
             exibirMensagem(
                 listaMensagens,
@@ -354,6 +364,11 @@ document.addEventListener('DOMContentLoaded', () => {
         listaMensagens.scrollTop = listaMensagens.scrollHeight;
     }
 
+    function atualizarBotaoEnvio() {
+        if (!btnEnviar || !campoMensagem) return;
+        btnEnviar.disabled = !conversaAtiva || campoMensagem.disabled || !campoMensagem.value.trim();
+    }
+
     async function enviarMensagem(evento) {
         evento.preventDefault();
 
@@ -388,6 +403,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             campoMensagem.value = '';
             renderizarMensagens();
+            atualizarBotaoEnvio();
             await carregarConversas();
         } catch (erro) {
             exibirMensagem(
@@ -574,6 +590,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     formulario?.addEventListener('submit', enviarMensagem);
+    campoMensagem?.addEventListener('input', atualizarBotaoEnvio);
 
     btnNotificacoes?.addEventListener('click', evento => {
         evento.stopPropagation();
