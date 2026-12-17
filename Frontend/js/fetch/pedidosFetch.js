@@ -46,11 +46,11 @@
 
         }
 
-        let dados;
+        let respostaDados;
 
         try {
 
-            dados = await resposta.json();
+            respostaDados = await resposta.json();
 
         } catch (erro) {
 
@@ -61,12 +61,12 @@
         if (!resposta.ok) {
 
             throw new Error(
-                dados.mensagem || 'Não foi possível realizar a operação.'
+                respostaDados.mensagem || 'Não foi possível realizar a operação.'
             );
 
         }
 
-        return dados;
+        return respostaDados;
 
     }
 
