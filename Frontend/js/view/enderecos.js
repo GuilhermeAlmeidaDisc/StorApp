@@ -55,15 +55,30 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         lista.innerHTML = enderecos.map(e => {
-            const local = [e.rua, e.numero, e.complemento, e.bairro, e.cidade, e.uf, e.cep]
-                .filter(Boolean).map(escapar).join(', ');
-            return `<article class="endereco-card" data-id="${escapar(e.id)}">
-                <div class="endereco-card-icone"><i class="fa-solid fa-house"></i></div>
-                <div class="endereco-card-conteudo"><h3>${escapar(e.rua || 'Endereço')}</h3><p>${local}</p></div>
-                <div class="endereco-card-acoes">
-                    <button type="button" data-editar="${escapar(e.id)}" aria-label="Editar endereço"><i class="fa-solid fa-pen"></i> Editar</button>
-                    <button type="button" data-remover="${escapar(e.id)}" aria-label="Desativar endereço"><i class="fa-solid fa-trash"></i> Remover</button>
+            const id = escapar(e.id);
+            const rua = [e.rua, e.numero].filter(Boolean).map(escapar).join(', ');
+            const complemento = escapar(e.complemento);
+            const bairro = escapar(e.bairro);
+            const cidade = [e.cidade, e.uf].filter(Boolean).map(escapar).join(' - ');
+            const cep = escapar(e.cep);
+            return `<article class="endereco-card" data-id="${id}">
+                <div class="endereco-card-topo">
+                    <div class="endereco-card-identificacao">
+                        <div class="endereco-card-icone"><i class="fa-solid fa-house"></i></div>
+                        <div><h4>Local de atendimento</h4><span>Endereço cadastrado</span></div>
+                    </div>
+                    <div class="endereco-card-acoes">
+                        <button type="button" class="btn-editar-endereco" data-editar="${id}" aria-label="Editar endereço"><i class="fa-solid fa-pen"></i></button>
+                        <button type="button" class="btn-remover-endereco" data-remover="${id}" aria-label="Remover endereço"><i class="fa-solid fa-trash"></i></button>
+                    </div>
                 </div>
+                <div class="endereco-card-corpo">
+                    <p class="endereco-linha-principal">${rua || 'Endereço sem identificação'}</p>
+                    ${complemento ? `<p><i class="fa-solid fa-building"></i> ${complemento}</p>` : ''}
+                    ${bairro ? `<p><i class="fa-solid fa-map"></i> ${bairro}</p>` : ''}
+                    ${cidade ? `<p><i class="fa-solid fa-location-dot"></i> ${cidade}</p>` : ''}
+                </div>
+                <div class="endereco-card-rodape"><i class="fa-solid fa-envelope"></i><span>CEP: ${cep || 'Não informado'}</span></div>
             </article>`;
         }).join('');
     }
